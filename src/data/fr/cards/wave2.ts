@@ -144,7 +144,7 @@ export const cards: CardsByType = {
 			nameEn: "Primordial Fetish",
 			cost: 4,
 			description:
-				"Stabilisez une brècge de n'importe quel joueur.(ou)Détruisez cette carte.<br>Gagnez 3 points de vie.",
+				"Stabilisez une brèche de n'importe quel joueur.(ou)Détruisez cette carte.<br>Gagnez 3 points de vie.",
 			expansion: "Guerre Éternelle",
 		},
 		{
