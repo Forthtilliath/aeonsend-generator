@@ -2,6 +2,7 @@ import { cards as wave6Cards } from "./cards/wave6";
 import { cards as wave7Cards } from "./cards/wave7";
 import { cards as wave8Cards } from "./cards/wave8";
 import { cards as wave9Cards } from "./cards/wave9";
+import { mages as wave6Mages } from "./mages/wave6";
 import { mages as wave7Mages } from "./mages/wave7";
 import { mages as wave8Mages } from "./mages/wave8";
 import { mages as wave9Mages } from "./mages/wave9";
@@ -16,4 +17,9 @@ export const US_CARD_FILES = {
 	"us/cards/wave9.ts": wave9Cards,
 };
 
-export const usMages = [...wave7Mages, ...wave8Mages, ...wave9Mages];
+export const usMages = [
+	...wave6Mages,
+	...wave7Mages,
+	...wave8Mages,
+	...wave9Mages,
+];
