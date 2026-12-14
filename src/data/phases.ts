@@ -11,4 +11,7 @@ export const PHASE_LABELS: Record<PowerPhase, string> = {
 	allyPlayerMain: "Pendant la phase principale d'un allié",
 	allyPlayerCasting: "Pendant la phase d'incantation d'un allié",
 	currentPlayerEndDraw: "À la fin de votre phase de pioche",
+	currentPlayerCasting: "Pendant votre phase d'incantation",
+	currentPlayerTurn: "Pendant votre tour",
+	turnOrderShuffle: "Après le mélange du paquet d'ordre du tour",
 };

@@ -95,7 +95,10 @@ export type PowerPhase =
 	| "currentPlayerMainOrIncantation"
 	| "allyPlayerMain"
 	| "allyPlayerCasting"
-	| "currentPlayerEndDraw";
+	| "currentPlayerEndDraw"
+	| "currentPlayerCasting"
+	| "currentPlayerTurn"
+	| "turnOrderShuffle";
 
 export interface Mage {
 	id: string;
@@ -104,7 +107,8 @@ export interface Mage {
 	nameEn?: string;
 	title: string;
 	breachs: [Breach, Breach, Breach, Breach];
-	complexity: number;
+	/** Absente quand le plateau n'en indique pas (mages des premières boîtes). */
+	complexity?: number;
 	abilityPhase: PowerPhase;
 	abilityTitle: string;
 	abilityDescription: string;
