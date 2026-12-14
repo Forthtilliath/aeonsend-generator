@@ -1,7 +1,18 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { slugify } from "../utils/slug";
-import { allNemeses } from "./catalog";
+import { allMages, allNemeses } from "./catalog";
+
+describe("plateaux des mages", () => {
+	test("chaque plateau correspond à un mage (slug de son nom)", () => {
+		const slugs = new Set(allMages.map((mage) => slugify(mage.name)));
+		const files = readdirSync(new URL("../assets/mages", import.meta.url));
+		const orphans = files.filter(
+			(file) => !slugs.has(file.replace(/\.(jpg|png|webp)$/, "")),
+		);
+		expect(orphans).toEqual([]);
+	});
+});
 
 describe("illustrations des Némésis", () => {
 	const slugs = new Set(
