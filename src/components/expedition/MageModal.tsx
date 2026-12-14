@@ -1,8 +1,10 @@
-import { getMageBoard } from "../../data/artwork";
+import { Fragment } from "react";
+import { getMageBoard, getMageTile } from "../../data/artwork";
 import { PHASE_LABELS } from "../../data/phases";
 import type { Mage } from "../../types";
 import { Modal } from "../ui/Modal";
-import { BreachIcons } from "./BreachIcons";
+import { BreachTiles } from "./BreachTiles";
+import { MageBoard } from "./MageBoard";
 
 interface MageModalProps {
 	mage: Mage | null;
@@ -10,6 +12,9 @@ interface MageModalProps {
 }
 
 const MAX_COMPLEXITY = 10;
+
+/** « … OU … » : le OU passe sur sa propre ligne, comme sur le plateau. */
+const ABILITY_OR = /\s+OU\s+/;
 
 /** Fiche d'un mage : plateau (si scanné), brèches, pouvoir et complexité. */
 export const MageModal = ({ mage, onClose }: MageModalProps) => {
@@ -25,11 +30,18 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 		>
 			<div className="rune-panel">
 				<div className="max-h-[85dvh] overflow-y-auto rune-scroll p-5 md:p-6 space-y-5">
+					{/* Comme en jeu : les brèches se posent au-dessus du plateau. */}
+					<section>
+						<h4 className="rune-title text-sm mb-3">Brèches</h4>
+						<BreachTiles key={mage.id} mage={mage} />
+					</section>
+
 					{board && (
-						<img
-							src={board}
-							alt={`Plateau de ${mage.name}`}
-							className="w-full rounded-[4px]"
+						<MageBoard
+							key={mage.id}
+							board={board}
+							mageName={mage.name}
+							tile={getMageTile(mage.name)}
 						/>
 					)}
 
@@ -46,11 +58,6 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 						</p>
 					</header>
 
-					<section>
-						<h4 className="rune-title text-sm mb-3">Brèches</h4>
-						<BreachIcons breachs={mage.breachs} size="lg" />
-					</section>
-
 					<section className="rune-panel rune-panel--sunken p-4 text-center">
 						<h4 className="font-display text-xl text-aether-200">
 							{mage.abilityTitle}
@@ -58,9 +65,19 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 						<p className="text-xs italic text-bone-400 mb-3">
 							{PHASE_LABELS[mage.abilityPhase]}
 						</p>
-						<p className="font-lore text-bone-100 leading-relaxed mb-4">
-							{mage.abilityDescription}
-						</p>
+						<div className="font-lore text-bone-100 leading-relaxed mb-4">
+							{mage.abilityDescription.split(ABILITY_OR).map((part, idx) => (
+								// biome-ignore lint/suspicious/noArrayIndexKey: parties fixes d'un texte
+								<Fragment key={idx}>
+									{idx > 0 && (
+										<p className="my-1 font-display font-bold tracking-wide text-bone-50">
+											OU
+										</p>
+									)}
+									<p>{part}</p>
+								</Fragment>
+							))}
+						</div>
 						<div
 							className="flex items-center justify-center gap-2 text-sm text-aether-300"
 							role="img"
@@ -74,22 +91,24 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 						</div>
 					</section>
 
-					<section>
-						<div className="flex justify-between text-sm mb-1">
-							<span className="text-bone-400">Complexité</span>
-							<span className="text-bone-100 font-semibold">
-								{mage.complexity} / {MAX_COMPLEXITY}
-							</span>
-						</div>
-						<div className="h-1.5 rounded-full bg-abyss-700 overflow-hidden">
-							<div
-								className="h-full rounded-full bg-linear-to-r from-aether-500 to-ember-500"
-								style={{
-									width: `${(mage.complexity / MAX_COMPLEXITY) * 100}%`,
-								}}
-							/>
-						</div>
-					</section>
+					{mage.complexity !== undefined && (
+						<section>
+							<div className="flex justify-between text-sm mb-1">
+								<span className="text-bone-400">Complexité</span>
+								<span className="text-bone-100 font-semibold">
+									{mage.complexity} / {MAX_COMPLEXITY}
+								</span>
+							</div>
+							<div className="h-1.5 rounded-full bg-abyss-700 overflow-hidden">
+								<div
+									className="h-full rounded-full bg-linear-to-r from-aether-500 to-ember-500"
+									style={{
+										width: `${(mage.complexity / MAX_COMPLEXITY) * 100}%`,
+									}}
+								/>
+							</div>
+						</section>
+					)}
 				</div>
 			</div>
 		</Modal>
