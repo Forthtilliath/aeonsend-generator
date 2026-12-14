@@ -1,0 +1,835 @@
+{
+  "tiles": {
+    "standard-1": {
+      "name": "Brèche I",
+      "numeral": "I",
+      "open": {
+        "file": "Breach_I_Open.jpg",
+        "boxes": [{ "box": [118, 437, 284, 50], "text": "BRÈCHE OUVERTE" }]
+      }
+    },
+    "standard-2": {
+      "name": "Brèche II",
+      "numeral": "II",
+      "open": {
+        "file": "Breach_II_Open.jpg",
+        "boxes": [{ "box": [110, 437, 290, 50], "text": "BRÈCHE OUVERTE" }]
+      },
+      "closed": {
+        "file": "Breach_II_Down.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE FERMÉE"
+      }
+    },
+    "standard-3": {
+      "name": "Brèche III",
+      "numeral": "III",
+      "effect": "+1 dégât à l'incantation.",
+      "open": {
+        "file": "Breach_III_Open.jpg",
+        "boxes": [
+          { "box": [113, 400, 292, 47], "text": "BRÈCHE OUVERTE" },
+          { "box": [75, 449, 367, 47], "text": "+1 DÉGÂT À L'INCANTATION" }
+        ]
+      },
+      "closed": {
+        "file": "Breach_III_Down.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât"
+      }
+    },
+    "standard-4": {
+      "name": "Brèche IV",
+      "numeral": "IV",
+      "effect": "+1 dégât à l'incantation.",
+      "open": {
+        "file": "Breach_IV_Open.jpg",
+        "boxes": [
+          { "box": [111, 404, 294, 45], "text": "BRÈCHE OUVERTE" },
+          { "box": [71, 449, 371, 47], "text": "+1 DÉGÂT À L'INCANTATION" }
+        ]
+      },
+      "closed": {
+        "file": "Breach_IV_Down.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât"
+      }
+    },
+    "ancient": {
+      "name": "Brèche ancienne",
+      "numeral": "I",
+      "open": {
+        "file": "GygarBreach1Open.png",
+        "boxes": [
+          { "box": [21, 448, 456, 43], "text": "BRÈCHE ANCIENNE OUVERTE" }
+        ]
+      }
+    },
+    "celestial": {
+      "name": "Brèche céleste",
+      "numeral": "IV",
+      "effect": "+2 dégâts à l'incantation.",
+      "open": {
+        "file": "SahalaBreach4Open.png",
+        "boxes": [
+          { "box": [13, 395, 469, 43], "text": "BRÈCHE CÉLESTE OUVERTE" },
+          { "box": [13, 448, 469, 48], "text": "+2 DÉGÂTS À L'INCANTATION" }
+        ]
+      },
+      "closed": {
+        "file": "Celestial_Breach_Right.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE CÉLESTE FERMÉE",
+        "effect": "Une fois ouverte : +2 dégâts à l'incantation"
+      }
+    },
+    "defender": {
+      "name": "Brèche du défenseur",
+      "numeral": "IV",
+      "effect": "Gravehold gagne 1 point de vie à l'incantation.",
+      "open": {
+        "file": "TaqrenBreach4Open.png",
+        "boxes": [
+          { "box": [11, 389, 472, 51], "text": "BRÈCHE DU DÉFENSEUR OUVERTE" },
+          {
+            "box": [11, 445, 472, 51],
+            "text": "GRAVEHOLD GAGNE 1 POINT DE VIE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Defender_Breach_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DU DÉFENSEUR FERMÉE",
+        "effect": "Une fois ouverte : Gravehold gagne 1 point de vie à l'incantation"
+      }
+    },
+    "research": {
+      "name": "Brèche de recherche",
+      "numeral": "III",
+      "effect": "Gagnez 1 charge à l'incantation.",
+      "open": {
+        "file": "MazraBreach2Open.png",
+        "boxes": [
+          { "box": [13, 397, 472, 45], "text": "BRÈCHE DE RECHERCHE OUVERTE" },
+          {
+            "box": [13, 451, 472, 48],
+            "text": "GAGNEZ 1 CHARGE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Research_Breach_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DE RECHERCHE FERMÉE",
+        "effect": "Une fois ouverte : gagnez 1 charge à l'incantation"
+      }
+    },
+    "void": {
+      "name": "Brèche du Vide",
+      "numeral": "IV",
+      "effect": "Vous pouvez y préparer autant de sorts que vous le souhaitez. +1 dégât à l'incantation.",
+      "open": {
+        "file": "Dezmodia_Outcasts_Breach4Open.png",
+        "boxes": [
+          { "box": [5, 331, 487, 48], "text": "BRÈCHE DU VIDE OUVERTE" },
+          {
+            "box": [5, 389, 487, 117],
+            "text": "VOUS POUVEZ Y PRÉPARER AUTANT DE SORTS QUE VOUS LE SOUHAITEZ.\n+1 DÉGÂT À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Void_Breach_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DU VIDE FERMÉE",
+        "effect": "Une fois ouverte : préparez-y autant de sorts que vous voulez, +1 dégât"
+      }
+    },
+    "sigil-1": {
+      "name": "Brèche scellée I",
+      "numeral": "I",
+      "effect": "+2 dégâts à l'incantation.",
+      "open": {
+        "file": "Sigil_Breach_1.png",
+        "boxes": [
+          { "box": [61, 403, 403, 43], "text": "BRÈCHE SCELLÉE OUVERTE" },
+          { "box": [88, 448, 363, 43], "text": "+2 DÉGÂTS À L'INCANTATION" }
+        ]
+      }
+    },
+    "sigil-2": {
+      "name": "Brèche scellée II",
+      "numeral": "II",
+      "effect": "+2 dégâts à l'incantation.",
+      "open": {
+        "file": "Sigil_Breach_2.png",
+        "boxes": [
+          { "box": [53, 405, 405, 43], "text": "BRÈCHE SCELLÉE OUVERTE" },
+          { "box": [85, 451, 368, 43], "text": "+2 DÉGÂTS À L'INCANTATION" }
+        ]
+      }
+    },
+    "forged": {
+      "name": "Brèche forgée",
+      "numeral": "I",
+      "effect": "Lorsque vous l'ouvrez, gagnez une carte coûtant 4 Æther ou moins de n'importe quelle pile de la réserve.",
+      "open": {
+        "file": "ThraxirBreach1Open.png",
+        "boxes": [
+          { "box": [5, 328, 485, 45], "text": "BRÈCHE FORGÉE OUVERTE" },
+          {
+            "box": [5, 384, 485, 123],
+            "text": "LORSQUE VOUS L'OUVREZ, GAGNEZ UNE CARTE COÛTANT 4 {E} OU MOINS DE N'IMPORTE QUELLE PILE DE LA RÉSERVE."
+          }
+        ]
+      },
+      "closed": {
+        "file": "Forged_Breach_Closed.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE FORGÉE FERMÉE",
+        "effect": "Une fois ouverte : gagnez une carte coûtant 4 {E} ou moins"
+      }
+    },
+    "honed": {
+      "name": "Brèche affûtée",
+      "numeral": "II",
+      "effect": "Lorsque vous l'ouvrez, gagnez un sort coûtant 5 Æther ou moins de n'importe quelle pile de la réserve.",
+      "open": {
+        "file": "ThraxirBreach2Open.png",
+        "boxes": [
+          { "box": [5, 323, 485, 45], "text": "BRÈCHE AFFÛTÉE OUVERTE" },
+          {
+            "box": [5, 379, 485, 125],
+            "text": "LORSQUE VOUS L'OUVREZ, GAGNEZ UN SORT COÛTANT 5 {E} OU MOINS DE N'IMPORTE QUELLE PILE DE LA RÉSERVE."
+          }
+        ]
+      },
+      "closed": {
+        "file": "Honed_Breach_Closed.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE AFFÛTÉE FERMÉE",
+        "effect": "Une fois ouverte : gagnez un sort coûtant 5 {E} ou moins"
+      }
+    },
+    "refined": {
+      "name": "Brèche raffinée",
+      "numeral": "III",
+      "effect": "Lorsque vous l'ouvrez, mélangez votre carte Ordre du tour dans le paquet d'ordre du tour.",
+      "open": {
+        "file": "ThraxirBreach3Open.png",
+        "boxes": [
+          { "box": [5, 336, 488, 48], "text": "BRÈCHE RAFFINÉE OUVERTE" },
+          {
+            "box": [5, 392, 488, 115],
+            "text": "LORSQUE VOUS L'OUVREZ, MÉLANGEZ VOTRE CARTE ORDRE DU TOUR DANS LE PAQUET D'ORDRE DU TOUR."
+          }
+        ]
+      },
+      "closed": {
+        "file": "Refined_Breach_Closed.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE RAFFINÉE FERMÉE",
+        "effect": "Une fois ouverte : mélangez votre carte Ordre du tour dans le paquet d'ordre du tour"
+      }
+    },
+    "serrated": {
+      "name": "Brèche dentelée",
+      "numeral": "IV",
+      "effect": "Lorsque vous l'ouvrez, gagnez un sort de n'importe quelle pile de la réserve.",
+      "open": {
+        "file": "ThraxirBreach4Open.png",
+        "boxes": [
+          { "box": [3, 365, 493, 48], "text": "BRÈCHE DENTELÉE OUVERTE" },
+          {
+            "box": [3, 421, 493, 85],
+            "text": "LORSQUE VOUS L'OUVREZ, GAGNEZ UN SORT DE N'IMPORTE QUELLE PILE DE LA RÉSERVE."
+          }
+        ]
+      },
+      "closed": {
+        "file": "Serrated_Breach_Closed.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE DENTELÉE FERMÉE",
+        "effect": "Une fois ouverte : gagnez un sort de la réserve"
+      }
+    },
+    "essence": {
+      "name": "Brèche d'essence",
+      "numeral": "IV",
+      "effect": "+1 point de vie à l'incantation.",
+      "open": {
+        "file": "Ulgimor_and_OhatBreach4Open.png",
+        "boxes": [
+          { "box": [5, 395, 485, 48], "text": "BRÈCHE D'ESSENCE OUVERTE" },
+          {
+            "box": [5, 451, 485, 51],
+            "text": "+1 POINT DE VIE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Essence_Breach_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE D'ESSENCE FERMÉE",
+        "effect": "Une fois ouverte : +1 point de vie à l'incantation"
+      }
+    },
+    "channel": {
+      "name": "Brèche de canalisation",
+      "numeral": "II",
+      "effect": "Gagnez 2 Æther et remettez cette brèche dans sa position de départ à l'incantation.",
+      "open": {
+        "file": "LucienBreach2Open.png",
+        "boxes": [
+          {
+            "box": [5, 368, 487, 45],
+            "text": "BRÈCHE DE CANALISATION OUVERTE"
+          },
+          {
+            "box": [5, 421, 487, 85],
+            "text": "GAGNEZ 2 {E} ET REMETTEZ CETTE BRÈCHE DANS SA POSITION DE DÉPART À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Channel_Breach_Closed.jpg",
+        "rotate": 0,
+        "template": "lucien",
+        "name": "BRÈCHE DE CANALISATION FERMÉE",
+        "effect": "Une fois ouverte : gagnez 2 {E} à l'incantation",
+        "open": 2
+      }
+    },
+    "tide": {
+      "name": "Brèche de marée",
+      "numeral": "III",
+      "effect": "Détruisez une carte de votre main ou de votre défausse et remettez cette brèche dans sa position de départ à l'incantation.",
+      "open": {
+        "file": "LucienBreach3Open.png",
+        "boxes": [
+          { "box": [3, 336, 488, 48], "text": "BRÈCHE DE MARÉE OUVERTE" },
+          {
+            "box": [3, 392, 488, 115],
+            "text": "DÉTRUISEZ UNE CARTE DE VOTRE MAIN OU DE VOTRE DÉFAUSSE ET REMETTEZ CETTE BRÈCHE DANS SA POSITION DE DÉPART À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Tide_Breach_Closed.jpg",
+        "rotate": 0,
+        "template": "lucien",
+        "name": "BRÈCHE DE MARÉE FERMÉE",
+        "effect": "Une fois ouverte : détruisez une carte à l'incantation",
+        "open": 4
+      }
+    },
+    "flood": {
+      "name": "Brèche de crue",
+      "numeral": "IV",
+      "effect": "+3 dégâts et remettez cette brèche dans sa position de départ à l'incantation.",
+      "open": {
+        "file": "LucienBreach4Open.png",
+        "boxes": [
+          { "box": [8, 373, 488, 48], "text": "BRÈCHE DE CRUE OUVERTE" },
+          {
+            "box": [8, 429, 488, 79],
+            "text": "+3 DÉGÂTS ET REMETTEZ CETTE BRÈCHE DANS SA POSITION DE DÉPART À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Flood_Breach_Closed.jpg",
+        "rotate": 0,
+        "template": "lucien",
+        "name": "BRÈCHE DE CRUE FERMÉE",
+        "effect": "Une fois ouverte : +3 dégâts à l'incantation",
+        "open": 5
+      }
+    },
+    "unbound": {
+      "name": "Brèche déchaînée",
+      "numeral": "III",
+      "effect": "Vous pouvez y préparer autant de sorts du même nom que vous le souhaitez. +1 dégât à l'incantation pour chaque autre sort préparé ici.",
+      "open": {
+        "file": "RethBreach3Open.png",
+        "boxes": [
+          { "box": [5, 336, 485, 45], "text": "BRÈCHE DÉCHAÎNÉE OUVERTE" },
+          {
+            "box": [5, 389, 485, 118],
+            "text": "VOUS POUVEZ Y PRÉPARER AUTANT DE SORTS DU MÊME NOM QUE VOUS LE SOUHAITEZ. +1 DÉGÂT À L'INCANTATION POUR CHAQUE AUTRE SORT PRÉPARÉ ICI."
+          }
+        ]
+      },
+      "closed": {
+        "file": "Unbound_Breach_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DÉCHAÎNÉE FERMÉE",
+        "effect": "Une fois ouverte : préparez-y autant de sorts que vous voulez"
+      }
+    },
+    "fortified": {
+      "name": "Brèche fortifiée",
+      "numeral": "III",
+      "effect": "Gagnez autant d'Æther que le niveau de la Némésis à l'incantation.",
+      "open": {
+        "file": "Fortified_Breach.jpg",
+        "boxes": [
+          { "box": [24, 344, 460, 43], "text": "BRÈCHE FORTIFIÉE OUVERTE" },
+          {
+            "box": [24, 400, 460, 77],
+            "text": "GAGNEZ AUTANT DE {E} QUE LE NIVEAU DE LA NÉMÉSIS À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Fortified_Breach_Right.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE FORTIFIÉE FERMÉE",
+        "effect": "Une fois ouverte : gagnez autant de {E} que le niveau de la Némésis"
+      }
+    },
+    "garrison": {
+      "name": "Brèche de garnison",
+      "numeral": "IV",
+      "effect": "Autant de dégâts supplémentaires que le niveau de la Némésis à l'incantation.",
+      "open": {
+        "file": "Garrison_Breach.jpg",
+        "boxes": [
+          { "box": [24, 349, 459, 41], "text": "BRÈCHE DE GARNISON OUVERTE" },
+          {
+            "box": [24, 400, 459, 75],
+            "text": "AUTANT DE DÉGÂTS SUPPLÉMENTAIRES QUE LE NIVEAU DE LA NÉMÉSIS À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Garrison_Breach_Right.jpg",
+        "rotate": 90,
+        "name": "BRÈCHE DE GARNISON FERMÉE",
+        "effect": "Une fois ouverte : + autant de dégâts que le niveau de la Némésis"
+      }
+    },
+    "memory": {
+      "name": "Brèche du souvenir",
+      "numeral": "I",
+      "effect": "À l'incantation, stabilisez la brèche d'un joueur ayant le coût de stabilisation le plus faible.",
+      "open": {
+        "file": "Opened_Memory_Breach.jpg",
+        "boxes": [
+          { "box": [11, 347, 475, 48], "text": "BRÈCHE DU SOUVENIR OUVERTE" },
+          {
+            "box": [11, 403, 475, 83],
+            "text": "À L'INCANTATION, STABILISEZ LA BRÈCHE D'UN JOUEUR AYANT LE COÛT DE STABILISATION LE PLUS FAIBLE."
+          }
+        ]
+      }
+    },
+    "incanted-3": {
+      "name": "Brèche incantée III",
+      "numeral": "III",
+      "open": {
+        "file": "YanMagdaLoGBreach3Open.png",
+        "boxes": [
+          { "box": [27, 445, 459, 45], "text": "BRÈCHE INCANTÉE OUVERTE" }
+        ]
+      },
+      "closed": {
+        "file": "Incanted_Breach_III_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE INCANTÉE FERMÉE"
+      }
+    },
+    "incanted-4": {
+      "name": "Brèche incantée IV",
+      "numeral": "IV",
+      "open": {
+        "file": "YanMagdaLoGBreach4Open.png",
+        "boxes": [
+          { "box": [27, 443, 467, 48], "text": "BRÈCHE INCANTÉE OUVERTE" }
+        ]
+      },
+      "closed": {
+        "file": "Incanted_Breach_IV_Closed.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE INCANTÉE FERMÉE",
+        "costs": [4, 5, 2, 3],
+        "focus": 2
+      }
+    },
+    "artificial-2": {
+      "name": "Brèche artificielle II",
+      "numeral": "II",
+      "open": {
+        "file": "Rhy_s_Artificial_Breaches_II_Open.png",
+        "panel": true,
+        "boxes": [
+          { "box": [20, 126, 470, 245], "text": "BRÈCHE ARTIFICIELLE OUVERTE" }
+        ]
+      },
+      "closed": {
+        "file": "Rhy_s_Artificial_Breaches_II_Closed.png",
+        "rotate": 0,
+        "template": "artificial",
+        "boxes": [
+          { "box": [20, 395, 472, 95], "text": "BRÈCHE ARTIFICIELLE FERMÉE" }
+        ]
+      }
+    },
+    "artificial-3": {
+      "name": "Brèche artificielle III",
+      "numeral": "III",
+      "effect": "+1 dégât à l'incantation.",
+      "open": {
+        "file": "Rhy_s_Artificial_Breaches_III_Open.png",
+        "panel": true,
+        "boxes": [
+          {
+            "box": [16, 126, 480, 292],
+            "text": "BRÈCHE ARTIFICIELLE OUVERTE\n+1 DÉGÂT À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Rhy_s_Artificial_Breaches_III_Closed.png",
+        "rotate": 0,
+        "template": "artificial",
+        "boxes": [
+          {
+            "box": [14, 368, 484, 118],
+            "text": "BRÈCHE ARTIFICIELLE FERMÉE\nUNE FOIS OUVERTE : +1 DÉGÂT À L'INCANTATION"
+          }
+        ]
+      }
+    },
+    "artificial-4": {
+      "name": "Brèche artificielle IV",
+      "numeral": "IV",
+      "effect": "+2 dégâts à l'incantation.",
+      "open": {
+        "file": "Rhy_s_Artificial_Breaches_IV_Open.png",
+        "panel": true,
+        "boxes": [
+          {
+            "box": [16, 126, 480, 292],
+            "text": "BRÈCHE ARTIFICIELLE OUVERTE\n+2 DÉGÂTS À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Rhy_s_Artificial_Breaches_IV_Closed.png",
+        "rotate": 0,
+        "template": "artificial",
+        "boxes": [
+          {
+            "box": [14, 368, 484, 118],
+            "text": "BRÈCHE ARTIFICIELLE FERMÉE\nUNE FOIS OUVERTE : +2 DÉGÂTS À L'INCANTATION"
+          }
+        ]
+      }
+    },
+    "consuming": {
+      "name": "Brèche dévorante",
+      "numeral": "I",
+      "effect": "À l'incantation : placez le sort sous cette brèche. S'il y a alors trois sorts ici, défaussez-les tous et infligez 3 dégâts.",
+      "open": {
+        "file": "Consuming_Breach.jpg",
+        "boxes": [
+          {
+            "box": [37, 283, 445, 149],
+            "text": "À l'incantation : placez le sort sous cette brèche. S'il y a alors trois sorts ici, défaussez-les tous et infligez 3 dégâts."
+          },
+          { "box": [37, 440, 445, 45], "text": "BRÈCHE DÉVORANTE OUVERTE" }
+        ]
+      }
+    },
+    "archive-1": {
+      "name": "Brèche d'archive I",
+      "numeral": "I",
+      "effect": "Raven gagne 1 Savoir à l'incantation.",
+      "open": {
+        "file": "Archive_Breach_I.jpg",
+        "boxes": [
+          { "box": [24, 373, 459, 44], "text": "BRÈCHE D'ARCHIVE OUVERTE" },
+          {
+            "box": [24, 429, 459, 48],
+            "text": "RAVEN GAGNE 1 SAVOIR À L'INCANTATION"
+          }
+        ]
+      }
+    },
+    "archive-2": {
+      "name": "Brèche d'archive II",
+      "numeral": "II",
+      "effect": "Raven gagne 1 Savoir à l'incantation.",
+      "open": {
+        "file": "Opened_Archive_Breach_II.jpg",
+        "boxes": [
+          { "box": [27, 379, 453, 45], "text": "BRÈCHE D'ARCHIVE OUVERTE" },
+          {
+            "box": [27, 437, 453, 43],
+            "text": "RAVEN GAGNE 1 SAVOIR À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Archive_Breach_II.jpg",
+        "rotate": 180,
+        "name": "BRÈCHE D'ARCHIVE FERMÉE",
+        "effect": "Une fois ouverte : Raven gagne 1 Savoir"
+      }
+    },
+    "archive-3": {
+      "name": "Brèche d'archive III",
+      "numeral": "III",
+      "effect": "+1 dégât et Raven gagne 1 Savoir à l'incantation.",
+      "open": {
+        "file": "Opened_Archive_Breach_III.jpg",
+        "boxes": [
+          { "box": [24, 355, 451, 45], "text": "BRÈCHE D'ARCHIVE OUVERTE" },
+          {
+            "box": [24, 411, 451, 72],
+            "text": "+1 DÉGÂT ET RAVEN GAGNE 1 SAVOIR À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Archive_Breach_III.jpg",
+        "rotate": 270,
+        "name": "BRÈCHE D'ARCHIVE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât et Raven gagne 1 Savoir"
+      }
+    },
+    "archive-4": {
+      "name": "Brèche d'archive IV",
+      "numeral": "IV",
+      "effect": "+1 dégât et Raven gagne 1 Savoir à l'incantation.",
+      "open": {
+        "file": "Opened_Archive_Breach_IV.jpg",
+        "boxes": [
+          { "box": [24, 352, 453, 45], "text": "BRÈCHE D'ARCHIVE OUVERTE" },
+          {
+            "box": [24, 408, 453, 75],
+            "text": "+1 DÉGÂT ET RAVEN GAGNE 1 SAVOIR À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Archive_Breach_IV.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE D'ARCHIVE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât et Raven gagne 1 Savoir"
+      }
+    },
+    "judgment": {
+      "name": "Brèche du jugement",
+      "numeral": "IV",
+      "effect": "+1 dégât pour chaque autre brèche ouverte de Thraxir.",
+      "open": {
+        "file": "Judgement_Breach__Thraxir__The_Descent__.png",
+        "boxes": [
+          { "box": [8, 296, 475, 45], "text": "BRÈCHE DU JUGEMENT OUVERTE" },
+          {
+            "box": [8, 355, 475, 123],
+            "text": "+1 DÉGÂT POUR CHAQUE AUTRE BRÈCHE OUVERTE DE THRAXIR"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Judgement_Breach_Back.jpg",
+        "rotate": 0,
+        "edges": [240, 232, 216, 228],
+        "name": "BRÈCHE DU JUGEMENT FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât par autre brèche ouverte de Thraxir"
+      }
+    },
+    "spirit": {
+      "name": "Brèche spirituelle",
+      "numeral": "III",
+      "effect": "+1 dégât et un allié gagne 1 jeton Æther à l'incantation.",
+      "open": {
+        "file": "Opened_Spirit_Breach.jpg",
+        "boxes": [
+          { "box": [24, 352, 464, 45], "text": "BRÈCHE SPIRITUELLE OUVERTE" },
+          {
+            "box": [24, 408, 464, 77],
+            "text": "+1 DÉGÂT ET UN ALLIÉ GAGNE 1 JETON {E} À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Spirit_Breach_Down.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE SPIRITUELLE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât et un allié gagne 1 jeton {E} à l'incantation"
+      }
+    },
+    "transfer": {
+      "name": "Brèche de transfert",
+      "numeral": "III",
+      "effect": "+1 dégât et vous pouvez placer ce sort dans la main d'un allié à l'incantation.",
+      "open": {
+        "file": "Opened_Transfer_Breach.jpg",
+        "boxes": [
+          { "box": [32, 331, 456, 45], "text": "BRÈCHE DE TRANSFERT OUVERTE" },
+          {
+            "box": [32, 387, 456, 109],
+            "text": "+1 DÉGÂT ET VOUS POUVEZ PLACER CE SORT DANS LA MAIN D'UN ALLIÉ À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Transfer_Breach.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DE TRANSFERT FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât et donnez le sort à un allié à l'incantation"
+      }
+    },
+    "rift-3": {
+      "name": "Brèche de faille III",
+      "numeral": "III",
+      "effect": "Un allié pioche une carte à l'incantation.",
+      "open": {
+        "file": "Opened_Rift_Breach_III.jpg",
+        "boxes": [
+          { "box": [29, 355, 461, 48], "text": "BRÈCHE DE FAILLE OUVERTE" },
+          {
+            "box": [29, 411, 461, 75],
+            "text": "UN ALLIÉ PIOCHE UNE CARTE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Rift_Breach_III.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DE FAILLE FERMÉE",
+        "effect": "Une fois ouverte : un allié pioche une carte à l'incantation"
+      }
+    },
+    "rift-4": {
+      "name": "Brèche de faille IV",
+      "numeral": "IV",
+      "effect": "Un allié pioche une carte à l'incantation.",
+      "open": {
+        "file": "Opened_Rift_Breach_IV.jpg",
+        "boxes": [
+          { "box": [32, 352, 451, 45], "text": "BRÈCHE DE FAILLE OUVERTE" },
+          {
+            "box": [32, 405, 451, 72],
+            "text": "UN ALLIÉ PIOCHE UNE CARTE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Rift_Breach_IV.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE DE FAILLE FERMÉE",
+        "effect": "Une fois ouverte : un allié pioche une carte à l'incantation"
+      }
+    },
+    "prototype": {
+      "name": "Brèche prototype",
+      "numeral": "IV",
+      "effect": "Stake gagne 1 Savoir à l'incantation.",
+      "open": {
+        "file": "Opened_Prototype_Breach.jpg",
+        "boxes": [
+          { "box": [32, 363, 451, 48], "text": "BRÈCHE PROTOTYPE OUVERTE" },
+          {
+            "box": [32, 416, 451, 75],
+            "text": "STAKE GAGNE 1 SAVOIR À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Prototype_Breach.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE PROTOTYPE FERMÉE",
+        "effect": "Une fois ouverte : Stake gagne 1 Savoir à l'incantation"
+      }
+    },
+    "intoned-3": {
+      "name": "Brèche psalmodiée III",
+      "numeral": "III",
+      "effect": "+1 dégât et un joueur stabilise une brèche à l'incantation.",
+      "open": {
+        "file": "Opened_Intoned_Breach_III.jpg",
+        "boxes": [
+          { "box": [29, 331, 461, 45], "text": "BRÈCHE PSALMODIÉE OUVERTE" },
+          {
+            "box": [29, 387, 461, 96],
+            "text": "+1 DÉGÂT ET UN JOUEUR STABILISE UNE BRÈCHE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Intoned_Breach_III.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE PSALMODIÉE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât et un joueur stabilise une brèche à l'incantation"
+      }
+    },
+    "intoned-4": {
+      "name": "Brèche psalmodiée IV",
+      "numeral": "IV",
+      "effect": "+1 dégât et un joueur stabilise une brèche à l'incantation.",
+      "open": {
+        "file": "Opened_Intoned_Breach_IV.jpg",
+        "boxes": [
+          { "box": [27, 325, 456, 48], "text": "BRÈCHE PSALMODIÉE OUVERTE" },
+          {
+            "box": [27, 384, 456, 96],
+            "text": "+1 DÉGÂT ET UN JOUEUR STABILISE UNE BRÈCHE À L'INCANTATION"
+          }
+        ]
+      },
+      "closed": {
+        "file": "Intoned_Breach_IV.jpg",
+        "rotate": 0,
+        "name": "BRÈCHE PSALMODIÉE FERMÉE",
+        "effect": "Une fois ouverte : +1 dégât et un joueur stabilise une brèche à l'incantation"
+      }
+    }
+  },
+  "mages": {
+    "UEN02": { "breaches": { "1": "ancient" } },
+    "UEN05": { "breaches": { "4": "celestial" } },
+    "UEN08": { "breaches": { "4": "defender" } },
+    "DVS02": { "breaches": { "3": "research" } },
+    "LOG12": { "breaches": { "3": "research" } },
+    "P07": { "breaches": { "4": "void" } },
+    "GE01": { "extras": ["sigil-1", "sigil-2"] },
+    "P06": {
+      "breaches": {
+        "1": "forged",
+        "2": "honed",
+        "3": "refined",
+        "4": "serrated"
+      }
+    },
+    "RAG02": { "breaches": { "4": "essence" } },
+    "VDS01": { "breaches": { "2": "channel", "3": "tide", "4": "flood" } },
+    "VDS02": { "breaches": { "3": "unbound" } },
+    "LOG18": { "breaches": { "3": "fortified", "4": "garrison" } },
+    "LOG19": { "breaches": { "1": "memory" } },
+    "LOG21": { "breaches": { "3": "incanted-3", "4": "incanted-4" } },
+    "PF08": { "extras": ["artificial-2", "artificial-3", "artificial-4"] },
+    "PF09": { "breaches": { "1": "consuming" } },
+    "LC05": {
+      "breaches": {
+        "1": "archive-1",
+        "2": "archive-2",
+        "3": "archive-3",
+        "4": "archive-4"
+      }
+    },
+    "LC06": { "breaches": { "4": "judgment" } },
+    "TOG01": { "breaches": { "3": "spirit" } },
+    "BTB02": { "breaches": { "3": "transfer" } },
+    "BTB04": { "breaches": { "3": "rift-3", "4": "rift-4" } },
+    "BTB05": { "breaches": { "4": "prototype" } },
+    "TR02": { "breaches": { "3": "intoned-3", "4": "intoned-4" } }
+  }
+}
