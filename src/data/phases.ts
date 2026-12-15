@@ -1,17 +1,21 @@
 import type { PowerPhase } from "../types";
 
-/** Moment où le pouvoir d'un mage peut être utilisé, tel qu'affiché dans sa fiche. */
+/**
+ * Moment où le pouvoir d'un mage peut être utilisé, tel qu'écrit sur les
+ * plateaux français (« S'active durant votre phase principale »). Les trois
+ * dernières phases n'apparaissent que sur des plateaux anglais : même tournure.
+ */
 export const PHASE_LABELS: Record<PowerPhase, string> = {
-	nemesesDraw: "Pendant le tour de la Némésis, quand elle pioche une carte",
-	currentPlayerMain: "Pendant votre phase principale",
-	anyPlayerMain: "Pendant la phase principale de n'importe quel joueur",
-	turnOrderDraw: "Quand une carte d'ordre du tour est piochée",
+	nemesesDraw: "S'active durant la phase de pioche de la némésis",
+	currentPlayerMain: "S'active durant votre phase principale",
+	anyPlayerMain: "S'active durant la phase principale d'un joueur",
+	turnOrderDraw: "S'active au moment où une carte Ordre du tour est révélée",
 	currentPlayerMainOrIncantation:
-		"Pendant votre phase principale ou d'incantation",
-	allyPlayerMain: "Pendant la phase principale d'un allié",
-	allyPlayerCasting: "Pendant la phase d'incantation d'un allié",
-	currentPlayerEndDraw: "À la fin de votre phase de pioche",
-	currentPlayerCasting: "Pendant votre phase d'incantation",
-	currentPlayerTurn: "Pendant votre tour",
-	turnOrderShuffle: "Après le mélange du paquet d'ordre du tour",
+		"S'active durant votre phase principale ou d'incantation",
+	allyPlayerMain: "S'active durant la phase principale d'un allié",
+	currentPlayerEndDraw: "S'active à la fin de votre phase de pioche",
+	currentPlayerCasting: "S'active durant votre phase d'incantation",
+	allyPlayerCasting: "S'active durant la phase d'incantation d'un allié",
+	currentPlayerTurn: "S'active durant votre tour",
+	turnOrderShuffle: "S'active après le mélange du paquet d'ordre du tour",
 };
