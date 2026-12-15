@@ -19,6 +19,33 @@ describe("mages", () => {
 		}
 	});
 
+	test("main et pioche de départ, saisies pour chaque mage, comptent 5 cartes chacune", () => {
+		for (const mage of allMages) {
+			const { startingHand, startingDeck } = mage;
+			expect({
+				mage: mage.name,
+				entered: !!startingHand && !!startingDeck,
+			}).toEqual({
+				mage: mage.name,
+				entered: true,
+			});
+			for (const cards of [startingHand, startingDeck]) {
+				if (!cards) continue;
+				for (const card of cards) {
+					expect(Number.isInteger(card.count)).toBe(true);
+					expect(card.count).toBeGreaterThan(0);
+					expect(card.name.trim()).toBe(card.name);
+					expect(card.name).toBeTruthy();
+				}
+				const total = cards.reduce((sum, card) => sum + card.count, 0);
+				expect({ mage: mage.name, total }).toEqual({
+					mage: mage.name,
+					total: 5,
+				});
+			}
+		}
+	});
+
 	test("la complexité, quand elle est connue, va de 1 à 10", () => {
 		for (const { complexity } of allMages) {
 			if (complexity === undefined) continue;

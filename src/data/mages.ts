@@ -12,6 +12,12 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Après qu'une carte Attaque ou Pouvoir a été piochée, mais avant qu'elle soit résolue, vous pouvez la défausser sans appliquer son effet. (La némésis ne pioche pas de nouvelle carte à la place.)",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Éclat d'améthyste" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [{ count: 5, name: "Cristal" }],
 		expansion: "Aeon's End",
 	},
 	{
@@ -22,8 +28,16 @@ export const mages: Mage[] = [
 		complexity: 1,
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Siphon de bordure",
-		abilityDescription: "Un joueur gagne 4 points de vie.",
+		abilityDescription: "Un joueur gagne 4 Vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Lumière enterrée" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	{
@@ -35,8 +49,17 @@ export const mages: Mage[] = [
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Miroir noir",
 		abilityDescription:
-			"Lancez le sort préparé d'un joueur sans le défausser. Puis lancez ce sort à nouveau.",
+			"Lancez le sort préparé d'un joueur sans le défausser. Puis lancez ce sort à nouveau. (Défaussez-le ensuite.)",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 1, name: "Éclat de pierre de lune" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	{
@@ -45,11 +68,20 @@ export const mages: Mage[] = [
 		title: "Mage de la brèche, chercheuse",
 		breachs: ["open", "left", "bottom", "left"],
 		complexity: 3,
-		abilityPhase: "currentPlayerMain",
+		abilityPhase: "anyPlayerMain",
 		abilityTitle: "Porte vers l'autre-monde",
 		abilityDescription:
 			"Ce joueur peut reprendre en main jusqu'à trois sorts de sa défausse. Durant ce tour, ce joueur peut préparer jusqu'à deux sorts sur chacune de ses brèches ouvertes.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Éclat d'émeraude" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	{
@@ -61,8 +93,17 @@ export const mages: Mage[] = [
 		abilityPhase: "anyPlayerMain",
 		abilityTitle: "Accélération mentale",
 		abilityDescription:
-			"Mélangez la carte Ordre du tour d'un joueur dans le paquet d'ordre du tour. Ce joueur subit 1 dégât.",
+			"Mélangez la carte Ordre du tour d'un joueur dans le paquet d'ordre du tour. Ce joueur subit 1 dégât. (Vous ne pouvez pas choisir la carte Ordre du tour Joker.)",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Éclat de quartz" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	{
@@ -75,6 +116,15 @@ export const mages: Mage[] = [
 		abilityTitle: "Prédiction divine",
 		abilityDescription: "Un allié pioche quatre cartes.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Éclat de grenat" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	{
@@ -88,6 +138,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Tous les dégâts que les joueurs ou Gravehold devraient subir ce tour-ci sont annulés.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Éclat de Tourmaline" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	{
@@ -101,6 +160,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Les alliés reçoivent collectivement 4 charges. Révélez puis replacez les cartes de la pioche d'ordre du tour dans l'ordre de votre choix.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Flash" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Aeon's End",
 	},
 	// Les Profondeurs, À l'État Sauvage, Retour à Gravehold, Le Village du Sud et
@@ -113,23 +180,40 @@ export const mages: Mage[] = [
 		title: "Mage de la brèche, apprenti",
 		breachs: ["open", "right", "bottom", "bottom"],
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Barrière terminale",
+		abilityTitle: "Barrière définitive",
 		abilityDescription:
-			"Défaussez la première carte du paquet Némésis. Si vous avez défaussé une carte Attaque, défaussez une carte supplémentaire.",
+			"Défaussez la première carte de la pioche Némésis. S'il s'agit d'une carte Attaque, défaussez une carte supplémentaire de la pioche Némésis.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Cendre" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Les Profondeurs",
 	},
 	{
 		id: "LP02",
 		name: "Reeve",
 		nameEn: "Reeve",
-		title: "Mage de la brèche, élite",
+		title: "Mage de la brèche d'élite",
 		breachs: ["open", "left", "bottom", "left"],
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Lame pacificatrice",
+		abilityTitle: "Lame de répression",
 		abilityDescription:
 			"Infligez 5 dégâts à un serviteur. Infligez 3 dégâts à un autre serviteur.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 1, name: "Éclat d'obsidienne" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Les Profondeurs",
 	},
 	{
@@ -139,9 +223,17 @@ export const mages: Mage[] = [
 		title: "Mage de la brèche, renégate",
 		breachs: ["none", "right", "bottom", "top"],
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Glyphe du sanctuaire",
+		abilityTitle: "Glyphe du Sanctum",
 		abilityDescription: "Gravehold gagne 7 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Braise éternelle" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Profondeurs",
 	},
 	{
@@ -155,6 +247,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Révélez les trois premières cartes de votre pioche. Prenez en main un sort révélé de cette façon. Si aucun sort n'est préparé sur votre Brèche céleste, préparez jusqu'à deux sorts en main sur votre Brèche céleste ouverte.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Météorite étincelante" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -168,6 +269,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Placez un jeton Énergie sur la brèche d'un joueur qui n'en présente pas. OU Défaussez un jeton Énergie présent sur la brèche d'un joueur. Ce joueur gagne 4 points de vie.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Pièce fétiche" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Étincelle" },
+			{ count: 4, name: "Cristal" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -181,6 +291,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Stabilisez la brèche d'un joueur. Un joueur gagne 1 point de vie par brèche ouverte que vous possédez.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Don de l'esprit" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -192,8 +310,16 @@ export const mages: Mage[] = [
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Nuage de cendres",
 		abilityDescription:
-			"Détruisez deux Étincelles de votre main. Puis, remettre votre carte Ordre du tour dans le paquet d'ordre du tour et mélangez-le.",
+			"Détruisez deux Étincelles de votre main. Puis, remettez votre carte Ordre du tour dans le paquet d'ordre du tour et mélangez-le. OU Gravehold gagne 5 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Embrasium" },
+			{ count: 4, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Étincelle" },
+			{ count: 1, name: "Embrasium" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -207,6 +333,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Cet allié gagne 2 Ether. Ce tour, la prochaine fois que cet allié acquiert une carte d'une pile de la réserve, vous acquérez un exemplaire d'une carte de cette même pile. OU Cet allié gagne 5 Ether.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étherscope" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -218,8 +352,17 @@ export const mages: Mage[] = [
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Masque éphémère",
 		abilityDescription:
-			"Un allié choisit deux cartes de sa défausse qu'il reprend en main. OU Gravehold gagne 5 points de vie.",
+			"Un allié choisit deux cartes de sa défausse qu'il reprend en main. OU Gravehold gagne 5 Vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Éclat de vide" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Ténèbres d'Ailleurs",
 	},
 	{
@@ -233,6 +376,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez autant de sorts que vous le voulez de votre main. Chacun de ces sorts inflige 1 dégât supplémentaire. Vous pouvez détruire une carte de votre défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Opales jumelles" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Opales jumelles" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Ténèbres d'Ailleurs",
 	},
 	{
@@ -246,6 +399,11 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Gagnez un sort de n'importe quelle pile de la réserve. Vous pouvez préparer ce sort sur une brèche ouverte de n'importe quel joueur.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 1, name: "Immolation" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [{ count: 5, name: "Cristal" }],
 		expansion: "Les Sans-Noms",
 	},
 	{
@@ -259,6 +417,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez le sort préparé d'un joueur. Ce sort inflige 3 dégâts supplémentaires.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Convergence" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -272,6 +439,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Gravehold gagne 5 points de vie. Placez deux jetons Glyphe sur une carte de la réserve.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Graveur de glyphes" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Graveur de glyphes" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -285,6 +461,18 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Reprenez en main jusqu'à deux gemmes ou reliques jouées ce tour-ci. Un allié pioche une carte et peut préparer un sort de sa main sur une brèche ouverte ou fermée.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Améthyste entrelacée" },
+			{ count: 1, name: "Sororitine d'énergie" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Améthyste entrelacée" },
+			{ count: 1, name: "Sororitine d'énergie" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -298,6 +486,18 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez tous vos sorts préparés sans les défausser. Un allié reprend en main une carte de sa défausse.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Cristal" },
+			{ count: 1, name: "Améthyste entrelacée" },
+			{ count: 1, name: "Sororitine de force" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Cristal" },
+			{ count: 1, name: "Améthyste entrelacée" },
+			{ count: 1, name: "Sororitine de force" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -311,6 +511,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez jusqu'à trois sorts préparés par les joueurs. Si vous possédez trois brèches ouvertes, ces sorts infligent 1 dégât supplémentaire. Si vous possédez quatre brèches ouvertes, vous pouvez lancer jusqu'à quatre sorts. Ceux-ci infligent 2 dégâts supplémentaires à la place.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Siphon de Sans-Nom" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -324,6 +533,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Si vous n'êtes pas épuisé, gagnez 3 points de vie. Sinon, Gravehold gagne 3 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Amplificateur ésotérique" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -334,8 +552,16 @@ export const mages: Mage[] = [
 		complexity: 7,
 		abilityPhase: "currentPlayerEndDraw",
 		abilityTitle: "Combustion d'éther",
-		abilityDescription: "Piochez trois cartes",
-		abilityCharge: 5,
+		abilityDescription: "Piochez trois cartes.",
+		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Appel du Vide" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -345,10 +571,18 @@ export const mages: Mage[] = [
 		breachs: ["none", "none", "none", "bottom"],
 		complexity: 7,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Vortex du vide",
+		abilityTitle: "Vortex du Vide",
 		abilityDescription:
 			"Un allié pioche trois cartes. Puis, placez le nombre de cartes de votre main de votre choix dans sa main. Puis, cet allié place ce même nombre de cartes de sa main dans votre main.",
-		abilityCharge: 5,
+		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Tornade de ténèbres" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Les Parias",
 	},
 	{
@@ -362,6 +596,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Vous pouvez acquérir une gemme coûtant 4 Ether ou moins de la réserve. Gravehold gagne 4 points de vie.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 1, name: "Cœur du monde" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -375,6 +618,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Gagnez 6 points de vie. Si vous êtes épuisé, n'importe quel allié gagne 5 points de vie à la place.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 1, name: "Tesson de charbon" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -384,10 +636,20 @@ export const mages: Mage[] = [
 		breachs: ["open", "open", "right", "bottom"],
 		complexity: 6,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Voeu de quiétude",
+		abilityTitle: "Vœu de quiétude",
 		abilityDescription:
 			"Infligez 2 dégâts pour chaque jeton Trophée en votre possession.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Extinction" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Extinction" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -401,6 +663,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez jusqu'à trois sorts différents préparés par n'importe quel nombre de joueurs. Chaque sort ainsi lancé est placé dans la main de n'importe quel allié.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 1, name: "Écrin d'améthyste" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -414,6 +685,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Détruisez jusqu'à deux cartes de votre défausse coûtant 0 Ether. N'importe quel allié pioche une carte et gagne 2 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Géode brisée" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -427,6 +707,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Défaussez jusqu'à quatre de vos sorts préparés. Infligez 2 dégâts plus 4 dégâts supplémentaires pour chaque sort défaussé, librement répartis entre la némésis et n'importe quel nombre de serviteurs.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Torche" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -440,6 +729,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Acquérez n'importe quelle carte de la réserve. Si vous avez quatre brèches ouvertes, un allié acquiert n'importe quelle carte de la réserve et la place au-dessus de sa pioche.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Illumination" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -453,6 +750,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"N'importe quel joueur détruit une brèche ouverte I ou II et reprend en main chaque sort qui y était préparé. Ce joueur gagne une brèche scellée qu'il place à la place de la brèche détruite. Il peut ensuite préparer un sort de sa main sur la brèche scellée.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 1, name: "Tesson de l'oubli" },
+			{ count: 2, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Guerre Éternelle",
 	},
 	{
@@ -466,6 +772,11 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Stabilisez la brèche de n'importe quel joueur. Répétez ceci trois fois. OU Un allié n'ayant aucune brèche fermée pioche trois cartes et prépare jusqu'à trois sorts de sa main.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Consumer" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [{ count: 5, name: "Cristal" }],
 		expansion: "Le Vide",
 	},
 	{
@@ -479,6 +790,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Détruisez une carte de votre main dont le nom finit par « Mazra ». Acquérez une carte du paquet Amélioration de Mazra coûtant 3 Ether de plus que la carte détruite, puis placez la carte acquise dans votre main. OU Reprenez en main toutes les cartes dont le nom finit par « Mazra » qui se trouvent dans votre défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Travaux de Mazra" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Travaux de Mazra" },
+		],
 		expansion: "De Vieux Souvenirs",
 	},
 	{
@@ -490,8 +809,16 @@ export const mages: Mage[] = [
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Halo prétorien",
 		abilityDescription:
-			"Un allié gagne 1 charge et défausse au hasard une carte de sa main. Stabilisez une de vos brèches. Gagnez 1 point de vie. Détruisez une carte de votre main ou de votre défausse.",
+			"Un allié gagne 1 charge et défausse au hasard une carte de sa main. Stabilisez une de vos brèches. Gagnez 1 Vie. Détruisez une carte de votre main ou de votre défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 1, name: "Bûcher" },
+			{ count: 4, name: "Cristal" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Le Vide",
 	},
 	{
@@ -505,6 +832,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Si vous êtes dans la forme Destruction, lancez jusqu'à deux sorts différents préparés par les joueurs, puis retournez la tuile Forme. Sinon, un joueur prépare jusqu'à deux sorts de sa défausse sur ses brèches ouvertes, puis retournez la tuile Forme.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Changement de forme" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 2, name: "Étincelle" },
+			{ count: 1, name: "Radite fusionnée" },
+			{ count: 2, name: "Cristal" },
+		],
 		expansion: "De Vieux Souvenirs",
 	},
 	{
@@ -518,6 +855,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Vous pouvez détruire une carte de votre main ou de votre défausse. Gagnez 4 Ether. Vous pouvez placer le prochain sort que vous acquérez ce tour dans votre main.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Orbe mystique" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Orbe mystique" },
+		],
 		expansion: "Rêves Brisés",
 	},
 	{
@@ -531,6 +876,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Reprenez en main jusqu'à quatre cartes de coût 0 Ether présentes dans votre défausse.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Forge du cœur" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -544,6 +898,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Placez un jeton Vague sur votre Brèche ancienne. OU Lancez un sort préparé sur votre Brèche ancienne. Gagnez 2 charges.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Raz-de-marée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Raz-de-marée" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
@@ -555,36 +919,61 @@ export const mages: Mage[] = [
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Sublimation",
 		abilityDescription:
-			"Remettez une carte de votre main ou de votre défausse dans la réserve, à sa place. Si c'est une relique, acquérez une carte d'une pile qui coûte 3 Ether de plus que votre ancienne carte. Sinon, acquérez une carte d'une pile qui coûte 2 Ether de plus que votre ancienne carte. Ensuite, prenez la carte acquise en main.",
+			"Remettez une carte de votre main ou de votre défausse dans la réserve, à sa place. Si c'est une relique, acquérez une carte d'une pile qui coûte jusqu'à 3 Ether de plus que votre ancienne carte. Sinon, acquérez une carte d'une pile qui coûte jusqu'à 2 Ether de plus que votre ancienne carte. Ensuite, prenez la carte acquise en main.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Poche planaire" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [{ count: 5, name: "Cristal" }],
 		expansion: "Une Ère Nouvelle",
 	},
 	{
 		id: "AES01",
 		name: "Inco",
 		nameEn: "Inco",
-		title: "Enfant de verdure",
+		title: "Enfant de la forêt",
 		breachs: ["open", "bottom", "bottom", "bottom"],
 		complexity: 4,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Croissance massive",
+		abilityTitle: "Croissance rapide",
 		abilityDescription:
-			"Lancez autant d'Épines de rose préparées par n'importe quel nombre de joueurs que vous le souhaitez. Ces sorts infligent 2 dégâts supplémentaires.",
+			"Lancez le nombre d'Épines de rose de votre choix préparées par les joueurs. Ces sorts infligent 2 dégâts supplémentaires.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Émeraude verdoyante" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Émeraude verdoyante" },
+		],
 		expansion: "À l'État Sauvage",
 	},
 	{
 		id: "AES02",
 		name: "Razra",
 		nameEn: "Razra",
-		title: "La dresseuse",
+		title: "Dresseuse",
 		breachs: ["open", "bottom", "right", "right"],
 		complexity: 7,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Dresser Rip",
+		abilityTitle: "Dressage",
 		abilityDescription:
-			"Détruisez une carte de votre main dont le nom contient « Rip ». Acquérez une carte dont le nom contient « Rip » du paquet Amélioration personnel coûtant 3 Ether de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes dont le nom contient « Rip » jouées ce tour ou présentes dans votre défausse.",
+			"Détruisez une carte de votre main dont le nom commence par « Rip ». Acquérez une carte du paquet Dressage coûtant 3 Ether de plus que la carte détruite, puis placez la carte acquise dans votre main. OU Reprenez en main toutes les cartes dont le nom commence par « Rip » que vous avez jouées ce tour ou qui se trouvent dans votre défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Rip, apporte !" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Rip, apporte !" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "À l'État Sauvage",
 	},
 	{
@@ -595,59 +984,94 @@ export const mages: Mage[] = [
 		breachs: ["open", "top", "left", "bottom"],
 		complexity: 4,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Dynamiser",
+		abilityTitle: "Surcharge d'énergie",
 		abilityDescription:
-			"Acquérez un sort coûtant 5 Ether ou moins d'une pile de la réserve. Vous pouvez perdre deux charges pour acquérir à la place n'importe quel sort d'une pile de la réserve. Vous pouvez perdre une charge pour préparer un sort de votre défausse sur l'une de vos brèches ouvertes. (Cairna a 6 emplacements de charge : la capacité en dépense 3.)",
+			"Acquérez un sort d'une pile de la réserve coûtant 5 Ether ou moins. Vous pouvez perdre deux charges pour acquérir un sort de n'importe quelle pile de la réserve à la place. Vous pouvez perdre une charge pour préparer un sort de votre défausse sur une de vos brèches ouvertes. (Cairna a 6 emplacements de charge : la capacité en dépense 3.)",
 		abilityCharge: 3,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Revigoration" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Retour à Gravehold",
 	},
 	{
 		id: "RAG02",
 		name: "Ohat et Ulgimor",
 		nameEn: "Ohat and Ulgimor",
-		title: "Âme double",
+		title: "",
 		breachs: ["open", "bottom", "bottom", "bottom"],
 		complexity: 4,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Ravissement",
+		abilityTitle: "Éblouissement",
 		abilityDescription:
-			"Mode Ohat (5 points de vie ou plus) : subissez 2 dégâts ; un allié pioche cinq cartes puis défausse deux cartes de sa main. Mode Ulgimor (4 points de vie ou moins) : lancez le sort préparé sur la brèche IV d'Ulgimor sans le défausser.",
+			"Mode Ohat : Subissez 2 dégâts. Un allié pioche cinq cartes, puis défausse deux cartes de sa main. Mode Ulgimor : Lancez un sort préparé sur votre brèche IV sans le défausser.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Pluie de charbons" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Étincelle" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Retour à Gravehold",
 	},
 	{
 		id: "VDS01",
 		name: "Lucien",
 		nameEn: "Lucien",
-		title: "Tisseur d'eau",
+		title: "",
 		breachs: ["open", "top", "top", "top"],
 		complexity: 7,
 		abilityPhase: "currentPlayerCasting",
 		abilityTitle: "Magnétisme",
 		abilityDescription:
-			"Ouvrez toutes vos brèches. Préparez autant de sorts de votre main que vous le souhaitez sur vos brèches ouvertes.",
+			"Ouvrez toutes vos brèches. Préparez le nombre de sorts de votre choix sur vos brèches ouvertes.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+			{ count: 1, name: "Éclat de soleil" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Le Village du Sud",
 	},
 	{
 		id: "VDS02",
 		name: "Reth",
 		nameEn: "Reth",
-		title: "Force de la nature",
+		title: "",
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 5,
-		abilityPhase: "currentPlayerCasting",
+		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Moitié manquante",
 		abilityDescription:
-			"Révélez votre pioche. Prenez en main jusqu'à deux sorts portant le même nom de votre pioche, et jusqu'à deux sorts portant ce même nom de votre défausse. Remettez votre pioche dans le même ordre.",
+			"Révélez votre pioche. Prenez en main jusqu'à deux sorts du même nom de votre pioche et jusqu'à deux sorts de ce même nom de votre défausse. Replacez les cartes de votre pioche dans le même ordre.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Rose fossilisée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Le Village du Sud",
 	},
 	{
 		id: "LC01",
 		name: "Brama (Le Commencement)",
 		nameEn: "Brama (The Descent)",
-		title: "La meneuse",
+		title: "La guide",
 		breachs: ["open", "bottom", "right", "bottom"],
 		complexity: 2,
 		abilityPhase: "anyPlayerMain",
@@ -655,20 +1079,37 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Gagnez 4 points de vie. Vous pouvez subir 2 dégâts. Si vous le faites, Gravehold gagne 4 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Rage attisée" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Abnégatium" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Le Commencement",
 	},
 	{
 		id: "LC02",
 		name: "Janti",
 		nameEn: "Janti",
-		title: "La voix de la brèche",
+		title: "La murmure-brèche",
 		breachs: ["none", "bottom", "left", "left"],
 		complexity: 5,
 		abilityPhase: "currentPlayerMain",
 		abilityTitle: "Entrelacement",
 		abilityDescription:
-			"Acquérez la première carte du paquet Infusion et prenez-la en main. OU Détruisez une Infusion en jeu. Si vous le faites, infligez 8 dégâts.",
+			"Acquérez la première carte de la pioche des infusions et prenez-la en main. OU Détruisez une infusion en jeu. Si vous le faites, infligez 8 dégâts.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Redirection" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Le Commencement",
 	},
 	{
@@ -679,10 +1120,19 @@ export const mages: Mage[] = [
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 6,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Manifestation monstrueuse",
+		abilityTitle: "Bestialité manifeste",
 		abilityDescription:
-			"Placez le jeton Manifestation sur cette capacité : gagnez 4 points de vie (14 au maximum), puis révélez les trois premières cartes du paquet Forme ultime et prenez-en une. Cette capacité ne peut plus être activée de la partie. Désormais, vos points de vie maximum sont de 14, vous subissez à la place tout dégât que « n'importe quel joueur » devrait subir, et votre capacité devient ÉCRASER (5 charges) : gagnez 4 points de vie et reprenez en main la carte acquise du paquet Forme ultime, depuis votre défausse ou même si elle a été détruite.",
+			"Placez la tuile Bestialité sur votre plateau Joueur pour recouvrir cette capacité et appliquez ses effets « IMMÉDIATEMENT ». Vous ne pouvez plus utiliser cette capacité pendant cette partie.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Essence condensée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Le Commencement",
 	},
 	{
@@ -693,24 +1143,47 @@ export const mages: Mage[] = [
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 3,
 		abilityPhase: "anyPlayerMain",
-		abilityTitle: "Mantra de la Terre",
+		abilityTitle: "Mantra tellurique",
 		abilityDescription:
-			"Acquérez une carte coûtant 4 Ether ou moins de n'importe quelle pile de la réserve. Un allié gagne un jeton Destinée. OU Un joueur remet un jeton Destinée dans la réserve et pioche cinq cartes.",
+			"Acquérez une carte d'une pile de la réserve coûtant 4 Ether ou moins. Un allié gagne un jeton Destin. OU Un joueur replace un jeton Destin dans la réserve de jetons et pioche cinq cartes.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Fragment de terre" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		boardNote:
+			"Lorsqu'un joueur gagne un jeton Destin, il place ce jeton devant lui. Jusqu'à la fin de la partie, ce joueur applique tous les effets de ses jetons Destin à la fin de sa phase de pioche.",
 		expansion: "Le Commencement",
 	},
 	{
 		id: "LC05",
 		name: "Raven",
 		nameEn: "Raven",
-		title: "La dernière survivante",
+		title: "La seule survivante",
 		breachs: ["open", "top", "left", "bottom"],
 		complexity: 8,
 		abilityPhase: "currentPlayerMain",
-		abilityTitle: "Exhumer",
+		abilityTitle: "Exhumation",
 		abilityDescription:
-			"Gagnez 4 Savoir. Révélez les trois premières cartes du paquet Rituel oublié. Vous pouvez acquérir autant de cartes révélées que vous le souhaitez en payant leur coût en Savoir. Prenez en main les cartes acquises et placez les autres sous le paquet Rituel oublié.",
+			"Gagnez 4 jetons Savoir. Révélez les trois premières cartes du paquet des rituels oubliés. Vous pouvez acquérir le nombre de cartes révélées de votre choix en payant leur coût avec des jetons Savoir. Prenez les cartes acquises en main. Placez les cartes restantes sous le paquet des rituels oubliés.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Œil de Raven" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Lumière de la chercheuse" },
+			{ count: 1, name: "Étincelle" },
+		],
+		boardNote:
+			"La première carte du paquet des rituels oubliés est toujours face visible. Vous ne pouvez acquérir ces cartes qu'en utilisant les cartes et la capacité de Raven.",
 		expansion: "Le Commencement",
 	},
 	{
@@ -723,8 +1196,17 @@ export const mages: Mage[] = [
 		abilityPhase: "anyPlayerMain",
 		abilityTitle: "Distorsion de la réalité",
 		abilityDescription:
-			"Ce joueur stabilise une brèche. Puis acquérez une carte de la réserve coûtant jusqu'à deux fois le coût de stabilisation de sa brèche ouverte au coût de stabilisation le plus élevé. OU Si ce joueur n'a aucune brèche fermée, infligez 8 dégâts.",
+			"Ce joueur stabilise une brèche. Puis, consultez la brèche ouverte ayant le coût de stabilisation le plus élevé de ce joueur. Acquérez une carte de la réserve coûtant jusqu'à deux fois le coût de stabilisation de cette brèche. OU Si ce joueur ne possède aucune brèche fermée, infligez 8 dégâts.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Insuffline" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Le Commencement",
 	},
 ];

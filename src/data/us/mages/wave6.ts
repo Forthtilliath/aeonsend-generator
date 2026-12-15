@@ -16,6 +16,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Reprenez en main jusqu'à trois cartes coûtant 4 Ether ou moins de votre défausse. OU Un joueur gagne 3 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Toile d'araignée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -30,6 +39,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Un joueur gagne 3 points de vie. OU La prochaine fois que vous acquérez une carte ce tour, vous pouvez la placer dans la main d'un allié. Puis un allié acquiert un exemplaire de la même carte et le prend en main.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Auréole jubilatoire" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Éclat de miroir" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -44,6 +63,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Reprenez en main jusqu'à deux sorts de votre défausse. Ce tour, vous pouvez préparer deux sorts supplémentaires sur chacune de vos brèches ouvertes.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle du vide dévorante" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle du vide revigorante" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -57,6 +84,15 @@ export const mages: Mage[] = [
 		abilityTitle: "Explosion contenue",
 		abilityDescription: "Lancez deux de vos sorts préparés sans les défausser.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Attendre" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -71,6 +107,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Révélez les quatre premières cartes de votre pioche. Prenez en main autant de sorts révélés ainsi que vous le souhaitez. Ce tour, vous pouvez préparer des sorts sur des brèches fermées, et jusqu'à deux sorts sur chacune de vos brèches.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Cœur partagé" },
+		],
+		startingDeck: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Tourmaline enchevêtrée" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -85,6 +130,20 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Récoltez jusqu'à deux cartes de votre main ou de votre défausse. Appliquez deux fois leurs effets de Récolte. OU Gravehold gagne 5 points de vie.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Iris" },
+			{ count: 1, name: "Tulipe" },
+			{ count: 1, name: "Dahlia" },
+			{ count: 1, name: "Rose" },
+			{ count: 1, name: "Violette" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Tulipe" },
+			{ count: 1, name: "Iris" },
+			{ count: 1, name: "Dahlia" },
+			{ count: 1, name: "Tournesol" },
+			{ count: 1, name: "Rose" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -99,6 +158,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez jusqu'à deux sorts de votre défausse. Vous pouvez détruire une carte de votre défausse.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+			{ count: 1, name: "Lueur éthérée" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Opale magnifique" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -113,6 +182,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Choisissez une face d'un jeton Voie absent de votre plateau et placez-le sur votre plateau, ou retournez l'un des jetons Voie de votre plateau. Puis, si vous avez quatre jetons Voie sur votre plateau, mettez-en un de côté. Appliquez tous les jetons Voie de votre plateau dans l'ordre de votre choix.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Émeraude ancienne" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -127,6 +205,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Un allié place jusqu'à deux cartes de sa main ou de sa défausse dans votre défausse. Puis, si votre défausse contient dix cartes ou plus, mélangez la carte Ordre du tour d'un joueur dans le paquet d'ordre du tour.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Tourmaline enchevêtrée" },
+			{ count: 1, name: "Étincelle" },
+			{ count: 1, name: "Âme scindée" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -141,6 +229,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Infligez autant de dégâts que de sorts dans votre défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Forge en fusion" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Lingot de bronze" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -155,6 +253,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Piochez une carte du dessus ou du dessous du paquet Inventions et placez-la dans la main d'un allié.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Zanite perfectionnée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -169,6 +276,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Détruisez une carte de votre main dont le nom contient « Mazra ». Acquérez une carte dont le nom contient « Mazra » du paquet Amélioration personnel coûtant jusqu'à 3 Ether de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes de votre défausse dont le nom contient « Mazra ».",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Travaux de Mazra" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Travaux de Mazra" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -183,6 +298,19 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Remettez dans le paquet Régularité jusqu'à trois Cristaux de votre main ou de votre défausse. Prenez en main jusqu'à trois cartes Anomalie du paquet Régularité.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Anomalie de Zeronia" },
+			{ count: 1, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+			{ count: 1, name: "Anomalie photonique" },
+			{ count: 1, name: "Anomalie mécanique" },
+		],
+		startingDeck: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+			{ count: 1, name: "Anomalie éternelle" },
+			{ count: 1, name: "Anomalie du néant" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -197,6 +325,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Un allié pioche deux cartes. Un joueur détruit jusqu'à deux cartes de sa main ou de sa défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Filon de l'oubli" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+			{ count: 1, name: "Veine corrompue" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -211,6 +349,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Détruisez une carte de votre main dont le nom contient « Rip ». Acquérez une carte dont le nom contient « Rip » du paquet Amélioration personnel coûtant 3 Ether de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes dont le nom contient « Rip » jouées ce tour ou présentes dans votre défausse.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Rip, apporte !" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Rip, apporte !" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -225,6 +373,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Les joueurs reprennent collectivement en main jusqu'à deux cartes de leur défausse. Révélez le paquet d'ordre du tour et replacez-le dans l'ordre de votre choix.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Manœuvre aveuglante" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Silex de protection" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -239,6 +397,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez autant de vos Étincelles préparées que vous le souhaitez. Ces sorts infligent 2 dégâts supplémentaires. Vous pouvez détruire une Étincelle de votre défausse.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 1, name: "Cristal" },
+			{ count: 1, name: "Poudre infinie" },
+			{ count: 3, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Cristal" },
+			{ count: 3, name: "Étincelle" },
+			{ count: 1, name: "Poudre infinie" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -253,6 +421,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Stabilisez la brèche d'un joueur, ou un allié prépare un sort sur l'une de ses brèches ouvertes ou fermées. Répétez ceci trois fois.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Pierre protectrice" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -267,6 +444,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Révélez autant de cartes du dessus du paquet d'ordre du tour que vous avez de brèches ouvertes. Replacez-les sur le dessus du paquet dans l'ordre de votre choix. Vous pouvez placer la première carte du paquet d'ordre du tour dans sa défausse.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Quartz purifiant" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -281,6 +467,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Regardez et acquérez la première carte du paquet Jugement, puis placez-la sur le dessus de votre pioche. OU Reprenez en main une carte Jugement de votre défausse.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Vampire d'essence" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 	{
@@ -295,6 +490,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez trois fois un sort préparé sur une brèche Intonée ouverte, puis remettez cette brèche dans sa position de départ.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Œil surnaturel" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Legacy of Gravehold",
 	},
 ];
