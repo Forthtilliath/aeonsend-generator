@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import type { MageCard, MageCardType } from "../../types";
 import { allMages } from "../catalog";
-import { BASE_CARDS, getStartingCards, MAGE_CARDS } from ".";
+import {
+	BASE_CARDS,
+	expandStartingCards,
+	getStartingCards,
+	MAGE_CARDS,
+} from ".";
 
 const TYPES: ReadonlySet<MageCardType> = new Set<MageCardType>([
 	"gem",
@@ -49,6 +54,25 @@ describe("cartes des mages", () => {
 					mage: mage.name,
 					name,
 					known: true,
+				});
+			}
+		}
+	});
+
+	test("main et pioche dépliées : 5 cartes chacune, dans l'ordre du plateau", () => {
+		for (const mage of allMages) {
+			for (const cards of [mage.startingHand, mage.startingDeck]) {
+				const names = expandStartingCards(mage, cards).map((card) => card.name);
+				const expected = (cards ?? []).flatMap(({ count, name }) =>
+					Array.from({ length: count }, () => name),
+				);
+				expect({ mage: mage.name, names }).toEqual({
+					mage: mage.name,
+					names: expected,
+				});
+				expect({ mage: mage.name, total: names.length }).toEqual({
+					mage: mage.name,
+					total: 5,
 				});
 			}
 		}

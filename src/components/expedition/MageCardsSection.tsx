@@ -1,23 +1,19 @@
 import { US_ONLY_EXPANSIONS } from "../../data/expansions";
-import { getStartingCards, MAGE_CARDS } from "../../data/mageCards";
+import { MAGE_CARDS } from "../../data/mageCards";
 import type { Mage } from "../../types";
 import { MageCardGrid } from "./MageCardGrid";
-
-/** « 1 en main », « 4 en pioche » : seulement les lignes non nulles. */
-const startingTags = (inHand: number, inDeck: number): string[] => [
-	...(inHand > 0 ? [`${inHand} en main`] : []),
-	...(inDeck > 0 ? [`${inDeck} en pioche`] : []),
-];
+import { MageStartingCards } from "./MageStartingCards";
 
 /**
- * Cartes du mage : ses cartes de départ (cartes propres, puis Cristal et
- * Étincelle) avec leur nombre en main et en pioche, puis ses paquets mis de
- * côté (améliorations, zone d'échange…), et l'encadré de son plateau.
+ * Cartes du mage : l'encadré de son plateau, sa main et sa pioche de départ
+ * carte par carte, puis ses paquets mis de côté (améliorations, zone
+ * d'échange…).
  */
 export const MageCardsSection = ({ mage }: { mage: Mage }) => {
 	const entry = MAGE_CARDS[mage.id];
-	const starting = getStartingCards(mage);
-	if (!entry && starting.length === 0 && !mage.boardNote) return null;
+	const hasStarting =
+		!!mage.startingHand?.length || !!mage.startingDeck?.length;
+	if (!entry && !hasStarting && !mage.boardNote) return null;
 	const houseTranslated =
 		entry?.houseTranslation || US_ONLY_EXPANSIONS.has(mage.expansion);
 
@@ -31,15 +27,7 @@ export const MageCardsSection = ({ mage }: { mage: Mage }) => {
 				</p>
 			)}
 
-			{starting.length > 0 && (
-				<MageCardGrid
-					title="Cartes de départ"
-					items={starting.map(({ card, inHand, inDeck }) => ({
-						card,
-						tags: startingTags(inHand, inDeck),
-					}))}
-				/>
-			)}
+			<MageStartingCards mage={mage} />
 
 			{entry?.decks?.map((deck) => (
 				<MageCardGrid
