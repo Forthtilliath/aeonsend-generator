@@ -21,6 +21,23 @@
 	--type-soft: var(--color-bone-300);
 	--type-deep: var(--color-abyss-700);
 }
+/* Cartes propres à certains mages, hors marché. */
+[data-type="minion"] {
+	--type: var(--color-ember-400);
+	--type-soft: var(--color-ember-300);
+	--type-deep: var(--color-abyss-700);
+}
+[data-type="ability"],
+[data-type="upgrade"] {
+	--type: var(--color-aether-400);
+	--type-soft: var(--color-aether-300);
+	--type-deep: var(--color-aether-900);
+}
+[data-type="treasure"] {
+	--type: var(--color-bone-400);
+	--type-soft: var(--color-bone-300);
+	--type-deep: var(--color-abyss-700);
+}
 
 .type-tile {
 	border: 1px solid color-mix(in oklab, var(--type) 45%, transparent);

@@ -5,7 +5,11 @@ import { formatCost } from "../../utils/helpers";
  * Coût dans son fanion, et coût pour développer en dessous s'il existe.
  * À placer dans un parent positionné (le fanion pend de son bord haut).
  */
-export const CostBanner = ({ card }: { card: Card }) => (
+export const CostBanner = ({
+	card,
+}: {
+	card: Pick<Card, "cost" | "developCost" | "conditionalCost">;
+}) => (
 	<span
 		className="cost-banner"
 		title={
