@@ -15,6 +15,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Détruisez jusqu'à trois cartes de votre main et piochez une carte par carte détruite. OU Ce tour, chaque sort lancé inflige 1 dégât supplémentaire par carte coûtant 1 Ether ou plus dans votre main. Cette capacité peut aussi être activée durant la phase d'incantation d'un allié.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Géode" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "The Caverns",
 	},
 	{
@@ -29,6 +38,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Placez la première carte du paquet Adversaire sur le dessus du paquet Némésis. Puis appliquez les effets ajoutés à votre capacité par les serviteurs de votre zone de capacité.",
 		abilityCharge: 6,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Coup dans le dos" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "The Caverns",
 	},
 	{
@@ -43,6 +61,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Gagnez 3 Ether. Vous pouvez prendre en main les cartes que vous acquérez ce tour. Vous pouvez placer une carte Ordre du tour de la némésis de la défausse d'ordre du tour sous le paquet d'ordre du tour. Si vous le faites, gagnez 7 Ether supplémentaires.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Siphonite" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "The Abyss",
 	},
 	{
@@ -57,6 +84,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Si Gravehold a 15 points de vie ou plus, Gravehold subit 2 dégâts et un joueur gagne 6 jetons Éther. Sinon, Gravehold gagne 5 points de vie.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Lumière éclatée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Lumière éclatée" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Tales of Old Gravehold",
 	},
 ];

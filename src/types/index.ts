@@ -113,7 +113,22 @@ export interface Mage {
 	abilityTitle: string;
 	abilityDescription: string;
 	abilityCharge: number;
+	/** Main de départ, dans l'ordre du plateau. */
+	startingHand?: StartingCard[];
+	/** Pioche de départ, dans l'ordre du plateau. */
+	startingDeck?: StartingCard[];
+	/**
+	 * Encadré du plateau, hors capacité : mise en place propre au mage (cartes
+	 * placées dans la zone d'échange…) ou règle qui lui est propre.
+	 */
+	boardNote?: string;
 	expansion: Expansion;
+}
+
+/** Carte de départ d'un mage, comme sur son plateau (« 2x Cristal »). */
+export interface StartingCard {
+	count: number;
+	name: string;
 }
 
 export type CardType = "gem" | "relic" | "spell";

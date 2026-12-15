@@ -16,6 +16,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Révélez les deux premières cartes de la Cachette de Dezmodia : mettez-en une en jeu et placez l'autre sous ce paquet. OU Un joueur gagne 3 points de vie.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Éclat de vision" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Pierre énergisée" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -30,6 +40,14 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez un sort de la main d'un allié sans le défausser, puis lancez-le à nouveau. OU Gagnez 5 Ether utilisables uniquement pour acquérir un sort.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Opale fusionnée" },
+		],
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -44,6 +62,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Placez dans la zone d'échange jusqu'à trois cartes de votre main ou de votre défausse dont le nom contient Cristal ou Étincelle. Acquérez une carte de la zone d'échange dont le nom contient Cristal ou Étincelle.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 1, name: "Cristal supérieur" },
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Étincelle supérieure" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -58,6 +86,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Reprenez en main jusqu'à deux sorts de votre défausse. Ce tour, vous pouvez préparer un sort supplémentaire sur vos brèches III et IV. OU Gravehold gagne 4 points de vie.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 2, name: "Cristal" },
+			{ count: 1, name: "Éclat violet" },
+			{ count: 2, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -72,6 +109,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Reprenez en main un sort de votre défausse ; jusqu'à la fin du tour, vous pouvez préparer autant de sorts que vous le souhaitez sur votre brèche. OU Choisissez une amélioration de brèche mise de côté, dépensez autant de Savoir que son coût, puis ajoutez cette carte et son effet à la brèche Prototype.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 1, name: "Pierre de sagesse" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Lumière perçante" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Pierre de sagesse" },
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Lumière perçante" },
+		],
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -86,6 +133,16 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Perdez tous vos jetons Fatalité. Un allié pioche une carte ; répétez autant de fois que de jetons Fatalité perdus ainsi.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Pierre funeste" },
+			{ count: 1, name: "Hurlement funeste" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Pierre funeste" },
+			{ count: 1, name: "Hurlement funeste" },
+		],
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -100,6 +157,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Lancez le sort préparé d'un joueur. Deux joueurs différents révèlent leur pioche : chacun prend en main jusqu'à deux Ronces ardentes de sa pioche et de sa défausse, puis remet sa pioche dans le même ordre.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Émeraude de genèse" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 4, name: "Cristal" },
+			{ count: 1, name: "Étincelle" },
+		],
 		expansion: "The Surface",
 	},
 	{
@@ -114,6 +180,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"En forme Don : les alliés piochent collectivement trois cartes. Sinon : lancez le sort préparé d'un allié et prenez-le en main. Dans les deux cas, retournez la carte Forme.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Valite moulée" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "The Surface",
 	},
 	{
@@ -128,6 +203,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Un allié gagne 2 charges et peut détruire une carte de sa main ou de sa défausse. Vous pouvez placer l'un de vos trésors de niveau 3 en jeu sous le Coffre de Tressa. Si vous le faites, mettez en jeu la première carte du Coffre ; si elle a un effet « Au début de votre premier tour de la partie », appliquez-le maintenant.",
 		abilityCharge: 4,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Transmatérium" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 1, name: "Translocation" },
+			{ count: 4, name: "Cristal" },
+		],
 		expansion: "The Returned",
 	},
 	{
@@ -142,6 +226,15 @@ export const mages: Mage[] = [
 		abilityDescription:
 			"Acquérez une carte de n'importe quelle pile de la réserve. Un allié peut remettre l'une de ses brèches III ou IV ouvertes dans sa position de départ. S'il le fait, il acquiert une carte de n'importe quelle pile de la réserve et la place sur le dessus de sa pioche.",
 		abilityCharge: 5,
+		startingHand: [
+			{ count: 3, name: "Cristal" },
+			{ count: 1, name: "Flamme prédite" },
+			{ count: 1, name: "Étincelle" },
+		],
+		startingDeck: [
+			{ count: 3, name: "Cristal" },
+			{ count: 2, name: "Étincelle" },
+		],
 		expansion: "The Returned",
 	},
 ];
