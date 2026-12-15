@@ -28,7 +28,7 @@ interface ThumbProps {
 	onToggle: () => void;
 }
 
-/** Carte réduite à son coût, son nom et son type : cinq tiennent de front. */
+/** Carte réduite à son nom et son type : cinq tiennent de front. */
 const MageCardThumb = ({ card, selected, onToggle }: ThumbProps) => (
 	<button
 		type="button"
@@ -38,7 +38,9 @@ const MageCardThumb = ({ card, selected, onToggle }: ThumbProps) => (
 		onClick={onToggle}
 		className={`mage-card-thumb ${selected ? "ring-2 ring-aether-300" : ""}`}
 	>
-		<span className="mage-card-thumb__cost">{card.cost ?? ""}</span>
+		{/* Presque toutes les cartes de départ coûtent 0 : seul un autre coût
+		    se signale (Anomalies de Nook). Le grand visuel le montre toujours. */}
+		{!!card.cost && <span className="mage-card-thumb__cost">{card.cost}</span>}
 		<span className="mage-card-thumb__panel">
 			<span className="mage-card-thumb__name">{card.name}</span>
 		</span>
