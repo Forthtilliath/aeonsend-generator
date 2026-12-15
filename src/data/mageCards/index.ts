@@ -49,3 +49,18 @@ export const getStartingCards = (mage: Mage): StartingCardView[] => {
 		}))
 		.filter(({ inHand, inDeck }) => inHand + inDeck > 0);
 };
+
+/**
+ * Main ou pioche de départ dépliée, une entrée par exemplaire et dans l'ordre
+ * du plateau (« 2x Cristal, 1x Étincelle » donne trois cartes).
+ */
+export const expandStartingCards = (
+	mage: Mage,
+	cards: Mage["startingHand"],
+): MageCard[] => {
+	const known = [...(MAGE_CARDS[mage.id]?.starters ?? []), ...BASE_CARDS];
+	return (cards ?? []).flatMap(({ count, name }) => {
+		const card = known.find((candidate) => candidate.name === name);
+		return card ? Array.from({ length: count }, () => card) : [];
+	});
+};
