@@ -1,7 +1,7 @@
-import { X } from "lucide-react";
 import { useState } from "react";
 import type { MageCard } from "../../types";
 import { MageCardFace } from "./MageCardFace";
+import { MageCardZoom } from "./MageCardZoom";
 
 export interface MageCardItem {
 	card: MageCard;
@@ -51,22 +51,11 @@ export const MageCardGrid = ({ title, note, items }: MageCardGridProps) => {
 				))}
 			</div>
 			{zoomed && (
-				<figure className="mage-card-zoom rune-panel rune-panel--sunken relative px-4 pb-4 pt-9">
-					<button
-						type="button"
-						onClick={() => setSelected(null)}
-						aria-label="Fermer la carte agrandie"
-						className="absolute right-2 top-2 z-10 rounded-full p-1 text-bone-400 hover:text-bone-100 focus-visible:outline-2 focus-visible:outline-aether-300"
-					>
-						<X className="size-4" />
-					</button>
-					<div
-						data-type={zoomed.card.type}
-						className="game-card game-card--large shadow-[0_0_60px_-20px_var(--type)]"
-					>
-						<MageCardFace card={zoomed.card} tags={zoomed.tags} />
-					</div>
-				</figure>
+				<MageCardZoom
+					card={zoomed.card}
+					tags={zoomed.tags}
+					onClose={() => setSelected(null)}
+				/>
 			)}
 		</section>
 	);
