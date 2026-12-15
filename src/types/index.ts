@@ -131,6 +131,54 @@ export interface StartingCard {
 	name: string;
 }
 
+/**
+ * Type d'une carte propre à un mage : ceux du marché, plus les cartes hors
+ * normes de certains mages (serviteurs de Quilius, cartes Capacité d'Ona,
+ * trésors de Dezmodia et Tressa, améliorations de brèche de Stake).
+ */
+export type MageCardType =
+	| CardType
+	| "minion"
+	| "ability"
+	| "treasure"
+	| "upgrade";
+
+/** Carte propre à un mage, hors marché : de départ ou d'un paquet mis de côté. */
+export interface MageCard {
+	name: string;
+	/** Nom anglais, pour retrouver la carte sur le wiki. */
+	nameEn: string;
+	type: MageCardType;
+	/** Absent pour les cartes sans coût imprimé (trésors, cartes Capacité). */
+	cost?: number;
+	/** Même syntaxe que `Card.description` (cf. utils/cardText.ts). */
+	description: string;
+	keyword?: CardKeywordId;
+	/** Points de vie d'un serviteur. */
+	life?: number;
+	/** Exemplaires dans un paquet annexe, quand il y en a plusieurs. */
+	count?: number;
+}
+
+/** Paquet mis de côté à la mise en place (améliorations, zone d'échange…). */
+export interface MageDeck {
+	name: string;
+	/** Mise en place ou règle du paquet, en une ou deux phrases. */
+	note?: string;
+	cards: MageCard[];
+}
+
+export interface MageCards {
+	/** Cartes de départ propres au mage (hors Cristal et Étincelle). */
+	starters: MageCard[];
+	decks?: MageDeck[];
+	/**
+	 * Boîte sortie en VF, mais textes traduits du wiki anglais en attendant le
+	 * texte officiel (les noms des cartes de départ, eux, viennent du plateau).
+	 */
+	houseTranslation?: true;
+}
+
 export type CardType = "gem" | "relic" | "spell";
 export type CardTypeMarket = CardType | "any";
 

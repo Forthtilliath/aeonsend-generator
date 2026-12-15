@@ -93,6 +93,8 @@ describe("getTypeLabel", () => {
 		expect(getTypeLabel("gem")).toBe("Gemme");
 		expect(getTypeLabel("relic")).toBe("Relique");
 		expect(getTypeLabel("spell")).toBe("Sort");
+		expect(getTypeLabel("minion")).toBe("Serviteur");
+		expect(getTypeLabel("treasure")).toBe("Trésor");
 	});
 });
 

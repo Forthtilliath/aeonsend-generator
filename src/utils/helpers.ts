@@ -33,12 +33,20 @@ export const formatCardCost = (card: Card): string =>
 		? formatCost(card, card.cost)
 		: `${formatCost(card, card.cost)} (développer : ${formatCost(card, card.developCost)})`;
 
-export const getTypeLabel = (type: string): string => {
-	if (type === "gem") return "Gemme";
-	if (type === "relic") return "Relique";
-	if (type === "any") return "Tout";
-	return "Sort";
+const TYPE_LABELS: Record<string, string> = {
+	gem: "Gemme",
+	relic: "Relique",
+	spell: "Sort",
+	any: "Tout",
+	// Cartes propres à certains mages, hors marché.
+	minion: "Serviteur",
+	ability: "Capacité",
+	treasure: "Trésor",
+	upgrade: "Amélioration",
 };
+
+export const getTypeLabel = (type: string): string =>
+	TYPE_LABELS[type] ?? "Sort";
 
 export const getCriteriaLabel = (criteria: MarketCondition): string => {
 	if (!criteria) return "";
