@@ -1,0 +1,51 @@
+/*
+ * Cartes propres aux mages, dans leur fiche : même visuel que les cartes du
+ * marché (game-card.css), au format d'une vraie carte et avec un en-tête plus
+ * court (le nombre d'exemplaires à la place de l'emplacement du tirage).
+ */
+
+/* Types hors marché (serviteur, capacité, trésor, amélioration de brèche). */
+/* Cartes propres à certains mages (serviteur, capacité, trésor, amélioration). */
+[data-type="minion"] {
+	--panel-a: #fbe7dd;
+	--panel-b: #ecb79c;
+}
+[data-type="ability"],
+[data-type="upgrade"] {
+	--panel-a: #e0f8f2;
+	--panel-b: #a8e2d5;
+}
+[data-type="treasure"] {
+	--panel-a: #f3eee4;
+	--panel-b: #d6cab4;
+}
+
+.game-card.game-card--mage {
+	--banner: 1.9rem;
+	aspect-ratio: 63 / 88;
+}
+
+.game-card--mage .game-card__head {
+	min-height: 2.6rem;
+	padding-bottom: 0.35rem;
+}
+
+.game-card--mage .game-card__slot {
+	padding: 0.1rem 0.45rem;
+	white-space: normal;
+}
+
+.game-card--mage .game-card__slot-cost {
+	font-size: 0.7rem;
+	white-space: nowrap;
+}
+
+.game-card--mage .game-card__name {
+	margin: 0.1rem 0 0.4rem;
+	font-size: 1.05rem;
+}
+
+/* Carte agrandie sous la grille : la croix reste au-dessus du fanion. */
+.mage-card-zoom .game-card--large {
+	max-width: min(20rem, calc(85dvh * 63 / 76));
+}

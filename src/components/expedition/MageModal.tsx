@@ -5,6 +5,7 @@ import type { Mage } from "../../types";
 import { Modal } from "../ui/Modal";
 import { BreachTiles } from "./BreachTiles";
 import { MageBoard } from "./MageBoard";
+import { MageCardsSection } from "./MageCardsSection";
 
 interface MageModalProps {
 	mage: Mage | null;
@@ -90,6 +91,8 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 							<span className="ml-1">{mage.abilityCharge} charges</span>
 						</div>
 					</section>
+
+					<MageCardsSection key={mage.id} mage={mage} />
 
 					{mage.complexity !== undefined && (
 						<section>
