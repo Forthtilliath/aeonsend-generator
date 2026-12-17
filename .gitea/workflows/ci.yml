@@ -1,0 +1,58 @@
+# CI du projet, sur le runner Gitea du NAS (aucune minute GitHub Actions consommée).
+# Modèle : asks/nas/modeles/gitea-workflows/ci-node.yml, adapté à bun.
+# Prérequis : bun dans l'image du runner (asks, nas/docker/gitea-runner/Dockerfile).
+# Ne pas renommer « CI » ni le job « verifier » : le signal exigé sur main est
+# « CI / verifier (pull_request) ».
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verifier:
+    name: verifier
+    runs-on: nas-host
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Récupérer le code (historique complet)
+        env:
+          TOKEN: ${{ secrets.GITEA_TOKEN }}
+          SERVER: ${{ github.server_url }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          rm -rf repo && mkdir repo && cd repo
+          git init -q
+          git remote add origin "${SERVER%/}/${REPO}.git"
+          AUTH="Authorization: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraHeader="$AUTH" fetch -q --no-tags origin \
+            '+refs/heads/*:refs/remotes/origin/*' "+${REF}:refs/ci/head"
+          git checkout -q --detach refs/ci/head
+          git log --oneline -1
+
+      - name: Secrets (gitleaks)
+        run: cd repo && gitleaks git --no-banner --redact -v .
+
+      # --ignore-scripts : les scripts d'installation des dépendances ne s'exécutent pas
+      # (runner partagé entre plusieurs projets).
+      - name: Dépendances
+        run: cd repo && bun --version && bun install --frozen-lockfile --ignore-scripts
+
+      - name: Audit des dépendances
+        run: cd repo && bun audit --audit-level=high
+
+      - name: Lint
+        run: cd repo && bun run lint
+
+      - name: Tests
+        run: cd repo && bun test
+
+      # « build » lance aussi la vérification des types (tsc -b).
+      - name: Build
+        run: cd repo && bun run build
