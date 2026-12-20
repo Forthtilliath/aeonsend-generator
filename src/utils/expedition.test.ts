@@ -64,12 +64,26 @@ describe("buildExpedition", () => {
 
 	test("warns when a tier has no nemesis in the owned boxes", () => {
 		const { warnings } = buildExpedition(setup, market, new Set());
-		expect(warnings.length).toBeGreaterThan(0);
+		expect(warnings.some((w) => w.includes("némésis"))).toBe(true);
+	});
+
+	test("warns when mages come from boxes not owned", () => {
+		const { warnings } = buildExpedition(setup, market, new Set());
+		expect(warnings.some((w) => w.startsWith("Aucun mage"))).toBe(true);
+		const full = buildExpedition(setup, market, owned);
+		expect(full.warnings.some((w) => w.startsWith("Aucun mage"))).toBe(false);
 	});
 });
 
 describe("drawMages", () => {
 	test("never draws more mages than available", () => {
-		expect(drawMages(500, owned).length).toBeLessThan(500);
+		expect(drawMages(500, owned).mages.length).toBeLessThan(500);
+	});
+
+	test("falls back to every box when the owned ones have no mage", () => {
+		const { mages, fallback } = drawMages(4, new Set(["Secrets Enfouis"]));
+		expect(fallback).toBe(true);
+		expect(mages.length).toBe(4);
+		expect(drawMages(4, owned).fallback).toBe(false);
 	});
 });

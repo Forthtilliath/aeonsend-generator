@@ -37,16 +37,24 @@ export const pickNemesis = (
 		: { nemesis: pickRandomItem(pool), fallback: true };
 };
 
-/** Tire `count` mages distincts (limité au nombre disponible). */
+/**
+ * Tire `count` mages distincts (limité au nombre disponible) parmi les boîtes
+ * possédées. S'il n'y en a aucun, pioche dans toutes les boîtes et le signale
+ * (`fallback`).
+ */
 export const drawMages = (
 	count: number,
 	ownedExpansions: ReadonlySet<Expansion>,
-): Mage[] => {
+): { mages: Mage[]; fallback: boolean } => {
 	const owned = allMages.filter((m) =>
 		isExpansionOwned(m.expansion, ownedExpansions),
 	);
-	const pool = owned.length > 0 ? owned : allMages;
-	return shuffle(pool, secureRandom).slice(0, Math.max(0, count));
+	const fallback = owned.length === 0;
+	const pool = fallback ? allMages : owned;
+	return {
+		mages: shuffle(pool, secureRandom).slice(0, Math.max(0, count)),
+		fallback,
+	};
 };
 
 export const buildExpedition = (
@@ -58,15 +66,18 @@ export const buildExpedition = (
 	const warnings: string[] = [];
 	const missingTiers: Tier[] = [];
 	const wanted = setup.numPlayers + setup.extraMages;
+	let magesFallback = false;
 
 	const battles: Battle[] = getTiers(setup).map((tier, index) => {
 		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions);
 		if (fallback) missingTiers.push(tier);
+		const drawn = drawMages(wanted, ownedExpansions);
+		if (drawn.fallback) magesFallback = true;
 		return {
 			number: index + 1,
 			tier,
 			nemesis,
-			mages: drawMages(wanted, ownedExpansions),
+			mages: drawn.mages,
 			supply: generateSupply(marketConfig, {
 				ownedExpansions,
 				xaxosOutcast: setup.xaxosOutcast,
@@ -80,6 +91,12 @@ export const buildExpedition = (
 	if (missingTiers.length > 0) {
 		warnings.push(
 			`Aucune némésis de palier ${missingTiers.join(", ")} dans les boîtes sélectionnées : une némésis d'une autre boîte a été utilisée.`,
+		);
+	}
+
+	if (magesFallback) {
+		warnings.push(
+			"Aucun mage dans les boîtes sélectionnées : les mages ont été tirés parmi toutes les boîtes.",
 		);
 	}
 
