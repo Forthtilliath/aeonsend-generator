@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Récupère l'illustration de chaque Némésis sur les wikis Aeon's End.
 
@@ -18,6 +18,7 @@
 param([switch]$Force)
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'download-guard.ps1')
 Add-Type -AssemblyName System.Drawing
 
 # Nom dans l'appli => titre de la page sur le wiki anglais.
@@ -101,8 +102,10 @@ foreach ($entry in $Nemeses.GetEnumerator()) {
 		$url += if ($url.Contains('?')) { '&format=original' } else { '?format=original' }
 	}
 	# curl.exe (fourni avec Windows) : le CDN de fandom refuse le client HTTP de PowerShell.
-	curl.exe -sSfL -A $UserAgent -o $tmp $url
+	Assert-WikiUrl $url
+	curl.exe -sSfL --proto '=https' --max-redirs 3 --max-filesize 20M -A $UserAgent -o $tmp $url
 	if ($LASTEXITCODE -ne 0) { $missing += "$($entry.Key) (téléchargement refusé)"; continue }
+	Assert-ImageFile $tmp
 
 	$src = [System.Drawing.Image]::FromFile($tmp)
 	try {

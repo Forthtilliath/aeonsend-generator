@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Génère les tuiles de brèche traduites en français.
 
@@ -18,6 +18,7 @@
 param([string[]]$Only)
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'download-guard.ps1')
 $Root = Join-Path $PSScriptRoot '..'
 $Data = Get-Content (Join-Path $Root 'src\data\breachTiles.json') -Raw -Encoding utf8 | ConvertFrom-Json
 $OutDir = Join-Path $Root 'src\assets\breaches'
@@ -39,12 +40,14 @@ Add-Type -ReferencedAssemblies (@($refs) + 'System.Collections') -Path (Get-Chil
 # --- Téléchargement des images du wiki ---
 function Get-WikiFile([string]$Name) {
 	$path = Join-Path $Cache ($Name -replace '[^\w\.\-]', '_')
-	if (Test-Path $path) { return $path }
+	if (Test-Path $path) { Assert-ImageFile $path; return $path }
 	$query = "action=query&format=json&prop=imageinfo&iiprop=url&titles=$([uri]::EscapeDataString("File:$Name"))"
 	$res = Invoke-RestMethod -Uri "${Api}?$query" -UserAgent $UserAgent
 	$info = ($res.query.pages.PSObject.Properties.Value | Select-Object -First 1).imageinfo
 	if (-not $info) { throw "Image introuvable sur le wiki : $Name" }
-	Invoke-WebRequest -Uri $info[0].url -UserAgent $UserAgent -OutFile $path
+	Assert-WikiUrl $info[0].url
+	Invoke-WebRequest -Uri $info[0].url -UserAgent $UserAgent -OutFile $path -MaximumRedirection 3
+	Assert-ImageFile $path
 	return $path
 }
 
