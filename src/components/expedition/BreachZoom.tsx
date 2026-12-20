@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import { getBreachFace } from "../../data/artwork";
 import type { BreachFace, PlacedBreach } from "../../data/breachTiles";
+import { useEscapeLayer } from "../../hooks/useEscapeLayer";
 
 const FACE_LABELS: Record<BreachFace, string> = {
 	open: "ouverte",
@@ -49,6 +50,7 @@ interface BreachZoomProps {
 /** Tuile agrandie : texte lisible, et retournement si elle a deux faces. */
 export const BreachZoom = ({ placed, onClose }: BreachZoomProps) => {
 	const [flipped, setFlipped] = useState(false);
+	useEscapeLayer(onClose);
 	const startFace = placed.face;
 	const otherFace: BreachFace = startFace === "open" ? "closed" : "open";
 	const twoSided = Boolean(placed.tile.closed);
