@@ -1,0 +1,146 @@
+import { describe, expect, test } from "bun:test";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { ALL_CARDS } from "../../utils/cardBans";
+import GenExpedition from "./GenExpedition";
+
+const results = () => document.getElementById("expedition-results");
+const generateButton = () => screen.getByRole("button", { name: /^Générer/ });
+const stored = (key: string): unknown =>
+	JSON.parse(localStorage.getItem(key) ?? "null");
+
+describe("GenExpedition", () => {
+	test("générer affiche les résultats, libellé selon le nombre de combats", async () => {
+		const user = userEvent.setup();
+		render(<GenExpedition />);
+		expect(generateButton().textContent).toContain(
+			"campagne de 4 affrontements",
+		);
+		expect(results()).toBeNull();
+		await user.click(generateButton());
+		expect(results()).not.toBeNull();
+	});
+
+	test("libellé d'un affrontement seul, avec son palier", () => {
+		localStorage.setItem(
+			"setupConfig",
+			JSON.stringify({
+				numPlayers: 2,
+				extraMages: 2,
+				battleCount: 1,
+				tier: 3,
+				marketResets: 1,
+				cardRerolls: 2,
+				removeExcess: true,
+			}),
+		);
+		render(<GenExpedition />);
+		expect(generateButton().textContent).toContain("affrontement de palier 3");
+	});
+
+	test("sans boîte cochée : bouton désactivé et lien vers les boîtes", async () => {
+		const user = userEvent.setup();
+		localStorage.setItem("ownedExpansions", "[]");
+		render(<GenExpedition />);
+		expect((generateButton() as HTMLButtonElement).disabled).toBe(true);
+		await user.click(
+			screen.getByRole("button", { name: "Choisir mes boîtes" }),
+		);
+		expect(screen.getByRole("dialog")).toBeTruthy();
+	});
+
+	test("avertissement affiché puis fermé", async () => {
+		const user = userEvent.setup();
+		localStorage.setItem(
+			"cardBans",
+			JSON.stringify({ banned: ALL_CARDS.map((card) => card.id) }),
+		);
+		render(<GenExpedition />);
+		await user.click(generateButton());
+		const alert = screen.getByRole("alert");
+		expect(alert.textContent).toContain("Marché incomplet");
+		await user.click(
+			within(alert).getByRole("button", { name: "Fermer l'avertissement" }),
+		);
+		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	test("les réglages modifiés sont enregistrés", async () => {
+		const user = userEvent.setup();
+		render(<GenExpedition />);
+		await user.click(screen.getByRole("button", { name: "Réglages" }));
+		await user.click(screen.getByRole("button", { name: "Tout décocher" }));
+		expect(stored("ownedExpansions")).toEqual([]);
+	});
+
+	describe("localStorage corrompu ou hostile : démarrage par défaut", () => {
+		const hostile: Record<string, string[]> = {
+			setupConfig: [
+				"{pas du json",
+				'{"numPlayers":99,"extraMages":2,"battleCount":4,"tier":1,"marketResets":1,"cardRerolls":2,"removeExcess":true}',
+				'"<img src=x onerror=alert(1)>"',
+			],
+			ownedExpansions: ['["Boîte inventée"]', '{"length":3}', "42"],
+			cardBans: ['{"banned":"AE01"}', `{"banned":["${"x".repeat(500)}"]}`],
+			customMarket: ['[{"type":"gem"}]', '{"__proto__":{"polluted":1}}'],
+			userMarketPresets: [
+				'[{"id":"a","name":"","config":[]}]',
+				JSON.stringify(Array.from({ length: 51 }, () => ({}))),
+			],
+			selectedMarket: [
+				'"../../etc/passwd"',
+				'"<script>"',
+				"null",
+				'"preset-supprime"',
+			],
+		};
+		for (const [key, values] of Object.entries(hostile)) {
+			for (const value of values) {
+				test(`${key} = ${value.slice(0, 40)}`, async () => {
+					const user = userEvent.setup();
+					localStorage.setItem(key, value);
+					render(<GenExpedition />);
+					expect(generateButton().textContent).toContain("campagne de 4");
+					await user.click(generateButton());
+					expect(results()).not.toBeNull();
+					expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+				});
+			}
+		}
+	});
+
+	describe("changer de boîtes pendant une expédition", () => {
+		const startAndChange = async () => {
+			const user = userEvent.setup();
+			render(<GenExpedition />);
+			await user.click(generateButton());
+			await user.click(screen.getByRole("button", { name: "Réglages" }));
+			await user.click(screen.getByRole("button", { name: "Tout décocher" }));
+			return user;
+		};
+
+		test("affiche la confirmation, focus sur « Annuler »", async () => {
+			await startAndChange();
+			const confirm = screen.getByRole("alertdialog");
+			expect(confirm.textContent).toContain("Effacer l'expédition en cours");
+			expect(document.activeElement?.textContent).toContain("Annuler");
+		});
+
+		test("« Annuler » ne change rien", async () => {
+			const user = await startAndChange();
+			await user.click(screen.getByRole("button", { name: "Annuler" }));
+			expect(screen.queryByRole("alertdialog")).toBeNull();
+			expect(localStorage.getItem("ownedExpansions")).toBeNull();
+			expect(results()).not.toBeNull();
+		});
+
+		test("« Effacer et appliquer » efface l'expédition", async () => {
+			const user = await startAndChange();
+			await user.click(
+				screen.getByRole("button", { name: "Effacer et appliquer" }),
+			);
+			expect(stored("ownedExpansions")).toEqual([]);
+			expect(results()).toBeNull();
+		});
+	});
+});
