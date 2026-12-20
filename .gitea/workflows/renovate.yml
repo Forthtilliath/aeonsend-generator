@@ -12,7 +12,9 @@
 #   renseignés), droits repository lecture/écriture, issue lecture/écriture,
 #   user et organization lecture ;
 # - secret GH_READ_TOKEN (facultatif) : jeton GitHub en lecture seule, pour lire
-#   les notes de version sans être limité par GitHub.
+#   les notes de version sans être limité par GitHub. Son expiration est
+#   surveillée à chaque passage : à moins de 30 jours, un ticket est ouvert
+#   dans le dépôt ; une fois expiré, le job échoue.
 
 name: Renovate
 
@@ -30,6 +32,66 @@ jobs:
       run:
         shell: bash
     steps:
+      # GitHub renvoie la date d'expiration du jeton dans l'en-tête
+      # GitHub-Authentication-Token-Expiration (401 s'il a expiré).
+      - name: Expiration du jeton GitHub
+        id: token
+        # Un incident chez GitHub ou Gitea ne doit pas empêcher Renovate de tourner.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GH_READ_TOKEN }}
+          GITEA_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "expired=false" >> "$GITHUB_OUTPUT"
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "GH_READ_TOKEN absent : vérification sautée."
+            exit 0
+          fi
+          headers="$(mktemp)"
+          trap 'rm -f "$headers"' EXIT
+          status="$(curl -sS -o /dev/null -D "$headers" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/rate_limit || echo 000)"
+          if [ "$status" = "000" ]; then
+            echo "GitHub injoignable : vérification sautée."
+            exit 0
+          elif [ "$status" = "401" ]; then
+            days=-1
+            state="a expiré (ou a été révoqué)"
+          else
+            expiration="$(grep -i '^github-authentication-token-expiration:' "$headers" \
+              | cut -d' ' -f2- | tr -d '\r' || true)"
+            if [ -z "$expiration" ]; then
+              echo "Jeton GitHub sans date d'expiration."
+              exit 0
+            fi
+            days=$(( ($(date -d "$expiration" +%s) - $(date +%s)) / 86400 ))
+            state="expire le $(date -d "$expiration" +%d/%m/%Y)"
+          fi
+          echo "Jeton GitHub de Renovate : $state ($days jours)."
+          if [ "$days" -lt 0 ]; then
+            echo "expired=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$days" -ge 30 ]; then
+            exit 0
+          fi
+
+          title="Renouveler le jeton GitHub de Renovate"
+          auth="Authorization: token $GITEA_TOKEN"
+          if curl -sSf -H "$auth" "$API/issues?state=open&type=issues&limit=50" \
+            | grep -qF "\"title\":\"$title\""; then
+            echo "Ticket de renouvellement déjà ouvert."
+            exit 0
+          fi
+          body="Le jeton GitHub GH_READ_TOKEN utilisé par Renovate $state.\n\n"
+          body+="1. github.com, Settings, Developer settings, Personal access tokens, Fine-grained tokens : générer un nouveau jeton (Public repositories, aucune permission, expiration d'un an au plus).\n"
+          body+="2. Gitea, dépôt, Paramètres, Actions, Secrets : remplacer la valeur de GH_READ_TOKEN.\n"
+          body+="3. Supprimer l'ancien jeton sur GitHub, puis fermer ce ticket."
+          curl -sSf -X POST -H "$auth" -H "Content-Type: application/json" \
+            -d "{\"title\":\"$title\",\"body\":\"$body\"}" "$API/issues" > /dev/null
+          echo "Ticket de renouvellement ouvert."
+
       - name: Renovate
         env:
           RENOVATE_PLATFORM: gitea
@@ -44,3 +106,9 @@ jobs:
           set -euo pipefail
           node --version
           npx --yes renovate@45.32.4
+
+      - name: Jeton GitHub expiré
+        if: ${{ !cancelled() && steps.token.outputs.expired == 'true' }}
+        run: |
+          echo "GH_READ_TOKEN a expiré : le renouveler (voir le ticket ouvert dans le dépôt)."
+          exit 1
