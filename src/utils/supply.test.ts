@@ -5,6 +5,7 @@ import {
 	drawCard,
 	generateSupply,
 	getExcessBySlotType,
+	getIncompleteMarketWarning,
 	getMarketComposition,
 	isCardAllowed,
 	removeSupplyCard,
@@ -135,5 +136,21 @@ describe("getMarketComposition", () => {
 	test("counts each slot type", () => {
 		expect(getMarketComposition(config)).toBe("2 💎 · 1 🔮 · 1 ✨");
 		expect(getMarketComposition([any("any")])).toBe("1 ❓");
+	});
+});
+
+describe("getIncompleteMarketWarning", () => {
+	test("silent when every market is full", () => {
+		expect(getIncompleteMarketWarning([9, 9], 9)).toBeNull();
+		expect(getIncompleteMarketWarning([], 9)).toBeNull();
+	});
+
+	test("reports the emptiest market", () => {
+		expect(getIncompleteMarketWarning([9, 7, 8], 9)).toStartWith(
+			"Marché incomplet : seulement 7 cartes pour 9 emplacements.",
+		);
+		expect(getIncompleteMarketWarning([1], 9)).toStartWith(
+			"Marché incomplet : seulement 1 carte pour 9 emplacements.",
+		);
 	});
 });

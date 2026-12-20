@@ -7,7 +7,12 @@ import type {
 	MarketCondition,
 	SupplyCard,
 } from "../types";
-import { isExpansionOwned, matchesCondition, pickRandomItem } from "./helpers";
+import {
+	isExpansionOwned,
+	matchesCondition,
+	pickRandomItem,
+	plural,
+} from "./helpers";
 
 const CARD_TYPES: CardType[] = ["gem", "relic", "spell"];
 const SLOT_TYPES: CardTypeMarket[] = [...CARD_TYPES, "any"];
@@ -79,6 +84,20 @@ export const generateSupply = (
 		}
 	}
 	return sortSupply(supply);
+};
+
+/**
+ * Avertissement quand des emplacements n'ont trouvé aucune carte (boîtes
+ * décochées, cartes bannies, coûts trop restrictifs), `null` sinon.
+ * `cardCounts` : nombre de cartes de chaque marché tiré.
+ */
+export const getIncompleteMarketWarning = (
+	cardCounts: readonly number[],
+	slotCount: number,
+): string | null => {
+	const fewest = Math.min(slotCount, ...cardCounts);
+	if (fewest >= slotCount) return null;
+	return `Marché incomplet : seulement ${fewest} ${plural(fewest, "carte")} pour ${slotCount} emplacements. Cochez d'autres boîtes, réautorisez des cartes bannies ou élargissez les coûts du marché.`;
 };
 
 /**

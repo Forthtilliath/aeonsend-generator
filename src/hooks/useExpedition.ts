@@ -9,6 +9,7 @@ import type {
 import { buildExpedition } from "../utils/expedition";
 import {
 	generateSupply,
+	getIncompleteMarketWarning,
 	removeSupplyCard,
 	rerollSupplyCard,
 } from "../utils/supply";
@@ -46,20 +47,30 @@ export const useExpedition = (
 		setWarnings(result.warnings);
 	};
 
-	const resetMarket = (index: number) =>
-		updateBattle(index, (battle, { marketConfig, xaxosOutcast }) =>
-			battle.remainingResets > 0
-				? {
-						...battle,
-						supply: generateSupply(marketConfig, {
-							ownedExpansions,
-							xaxosOutcast,
-							bannedCards,
-						}),
-						remainingResets: battle.remainingResets - 1,
-					}
+	const resetMarket = (index: number) => {
+		const battle = expedition?.battles[index];
+		if (!expedition || !battle || battle.remainingResets <= 0) return;
+		// Tiré hors de la mise à jour d'état, qui doit rester pure.
+		const supply = generateSupply(expedition.marketConfig, {
+			ownedExpansions,
+			xaxosOutcast: expedition.xaxosOutcast,
+			bannedCards,
+		});
+		updateBattle(index, (current) =>
+			current.remainingResets > 0
+				? { ...current, supply, remainingResets: current.remainingResets - 1 }
 				: null,
 		);
+		const warning = getIncompleteMarketWarning(
+			[supply.length],
+			expedition.marketConfig.length,
+		);
+		if (warning) {
+			setWarnings((prev) =>
+				prev.includes(warning) ? prev : [...prev, warning],
+			);
+		}
+	};
 
 	const rerollCard = (index: number, position: number, replace: boolean) =>
 		updateBattle(index, (battle, { xaxosOutcast }) => {

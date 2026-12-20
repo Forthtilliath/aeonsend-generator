@@ -12,7 +12,7 @@ import type {
 } from "../types";
 import { isExpansionOwned, pickRandomItem, secureRandom } from "./helpers";
 import { generateStory } from "./story";
-import { generateSupply } from "./supply";
+import { generateSupply, getIncompleteMarketWarning } from "./supply";
 
 export const ALL_TIERS: Tier[] = [1, 2, 3, 4];
 
@@ -107,6 +107,12 @@ export const buildExpedition = (
 			`Seulement ${drawn} mages disponibles (${wanted} demandés par affrontement).`,
 		);
 	}
+
+	const marketWarning = getIncompleteMarketWarning(
+		battles.map((battle) => battle.supply.length),
+		marketConfig.length,
+	);
+	if (marketWarning) warnings.push(marketWarning);
 
 	return {
 		expedition: {

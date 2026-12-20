@@ -73,6 +73,14 @@ describe("buildExpedition", () => {
 		const full = buildExpedition(setup, market, owned);
 		expect(full.warnings.some((w) => w.startsWith("Aucun mage"))).toBe(false);
 	});
+
+	test("warns when the market cannot be filled", () => {
+		const { expedition, warnings } = buildExpedition(setup, market, new Set());
+		expect(at(expedition.battles, 0).supply.length).toBeLessThan(9);
+		expect(warnings.some((w) => w.startsWith("Marché incomplet"))).toBe(true);
+		const full = buildExpedition(setup, market, owned);
+		expect(full.warnings).toEqual([]);
+	});
 });
 
 describe("drawMages", () => {
