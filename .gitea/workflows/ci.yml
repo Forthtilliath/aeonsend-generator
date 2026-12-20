@@ -56,3 +56,7 @@ jobs:
       # « build » lance aussi la vérification des types (tsc -b).
       - name: Build
         run: cd repo && bun run build
+
+      # Build sans script ni style en ligne, ni adresse externe inattendue.
+      - name: Contrôle du build
+        run: cd repo && bun run check:dist
