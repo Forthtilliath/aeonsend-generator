@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
 
+// En centièmes entiers : 1,4 − 13 × 0,05 ne tombe pas pile sur 0,75 en
+// virgule flottante, et le dernier pas jusqu'à 0,70 serait refusé.
 /** Plus grand agrandissement : un texte court remplit mieux son cadre. */
-const MAX_FIT = 1.4;
+const MAX_FIT = 140;
 /** Plus petite réduction du texte : en dessous, il devient illisible. */
-const MIN_FIT = 0.7;
-const STEP = 0.05;
+const MIN_FIT = 70;
+const STEP = 5;
 
 /**
  * Ajuste le texte à un cadre de hauteur fixe (une carte au format imposé) :
@@ -25,10 +27,10 @@ export const useFitText = <T extends HTMLElement>(content: unknown) => {
 		const overflows = () => el.scrollHeight > el.clientHeight + 1;
 		const fit = () => {
 			let scale = MAX_FIT;
-			el.style.setProperty("--fit", String(scale));
+			el.style.setProperty("--fit", (scale / 100).toFixed(2));
 			while (overflows() && scale - STEP >= MIN_FIT) {
 				scale -= STEP;
-				el.style.setProperty("--fit", scale.toFixed(2));
+				el.style.setProperty("--fit", (scale / 100).toFixed(2));
 			}
 			el.toggleAttribute("data-overflow", overflows());
 		};
