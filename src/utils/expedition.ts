@@ -1,4 +1,4 @@
-import { shuffle } from "@forthtilliath/ts-kit";
+import { randomId, shuffle } from "@forthtilliath/ts-kit";
 import { allMages, allNemeses as nemeses } from "../data/catalog";
 import type {
 	Battle,
@@ -116,6 +116,7 @@ export const buildExpedition = (
 
 	return {
 		expedition: {
+			id: randomId(),
 			battles,
 			marketConfig: [...marketConfig],
 			xaxosOutcast: setup.xaxosOutcast,

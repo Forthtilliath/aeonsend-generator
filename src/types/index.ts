@@ -236,6 +236,8 @@ export interface Story {
 }
 
 export interface Expedition {
+	/** Propre à chaque tirage : un nouveau tirage recrée l'affichage (animations). */
+	id: string;
 	battles: Battle[];
 	/** Marché utilisé au tirage, réutilisé par les réinitialisations. */
 	marketConfig: MarketCondition[];

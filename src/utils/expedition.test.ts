@@ -81,6 +81,12 @@ describe("buildExpedition", () => {
 		const full = buildExpedition(setup, market, owned);
 		expect(full.warnings).toEqual([]);
 	});
+
+	test("gives each draw its own id", () => {
+		const first = buildExpedition(setup, market, owned).expedition;
+		const second = buildExpedition(setup, market, owned).expedition;
+		expect(first.id).not.toBe(second.id);
+	});
 });
 
 describe("drawMages", () => {

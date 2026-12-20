@@ -53,8 +53,9 @@ export const ExpeditionResults = ({
 			{battles.map((battle, idx) => {
 				const transition = idx > 0 ? story.transitions[idx - 1] : undefined;
 				return (
-					// Clé liée à la Némésis : un nouveau tirage remonte la carte et rejoue ses animations.
-					<Fragment key={`-${battle.nemesis.name}`}>
+					// Clé liée au tirage : un nouveau tirage remonte la carte et rejoue ses
+					// animations, même s'il retombe sur la même Némésis.
+					<Fragment key={`${expedition.id}-${battle.number}`}>
 						{transition && (
 							<StoryBlock
 								title={`Avant l'affrontement ${battle.number}`}
