@@ -1,0 +1,87 @@
+import { describe, expect, test } from "bun:test";
+
+// Garde-fou : une modification de vercel.json ne doit pas affaiblir les
+// en-têtes de sécurité sans que les tests le signalent.
+
+interface HeaderRule {
+	source: string;
+	headers: { key: string; value: string }[];
+}
+interface VercelConfig {
+	ignoreCommand?: string;
+	headers: HeaderRule[];
+}
+
+const config: VercelConfig = await Bun.file(
+	new URL("../../vercel.json", import.meta.url),
+).json();
+
+const globalRule = config.headers.find((rule) => rule.source === "/(.*)");
+const header = (key: string): string | undefined =>
+	globalRule?.headers.find((h) => h.key.toLowerCase() === key.toLowerCase())
+		?.value;
+
+/** Directives de la CSP : nom → sources. */
+const csp = new Map(
+	(header("Content-Security-Policy") ?? "")
+		.split(";")
+		.map((part) => part.trim().split(/\s+/))
+		.filter(([name]) => name)
+		.map(([name = "", ...sources]) => [name, sources]),
+);
+
+describe("en-têtes de sécurité (vercel.json)", () => {
+	test("s'appliquent à toutes les pages", () => {
+		expect(globalRule).toBeDefined();
+	});
+
+	test("CSP stricte : rien que le site lui-même", () => {
+		expect(csp.get("default-src")).toEqual(["'self'"]);
+		expect(csp.get("script-src")).toEqual(["'self'"]);
+		expect(csp.get("style-src")).toEqual(["'self'"]);
+		expect(csp.get("connect-src")).toEqual(["'self'"]);
+		expect(csp.get("object-src")).toEqual(["'none'"]);
+		expect(csp.get("base-uri")).toEqual(["'self'"]);
+		expect(csp.get("form-action")).toEqual(["'none'"]);
+		expect(csp.get("frame-ancestors")).toEqual(["'none'"]);
+	});
+
+	test("CSP sans source dangereuse", () => {
+		const sources = [...csp.values()].flat();
+		for (const source of sources) {
+			expect(source).not.toMatch(/^'unsafe-|^\*$|^https?:$|^http:\/\//);
+		}
+	});
+
+	test("autres en-têtes", () => {
+		expect(header("X-Content-Type-Options")).toBe("nosniff");
+		expect(header("Referrer-Policy")).toBe("no-referrer");
+		expect(header("Cross-Origin-Opener-Policy")).toBe("same-origin");
+		expect(header("Cross-Origin-Resource-Policy")).toBe("same-origin");
+		expect(header("Permissions-Policy")).toContain("camera=()");
+		expect(header("Permissions-Policy")).toContain("microphone=()");
+		expect(header("Permissions-Policy")).toContain("geolocation=()");
+	});
+
+	test("HSTS d'au moins un an, sous-domaines compris", () => {
+		const hsts = header("Strict-Transport-Security") ?? "";
+		const maxAge = Number(/max-age=(\d+)/.exec(hsts)?.[1] ?? 0);
+		expect(maxAge).toBeGreaterThanOrEqual(31_536_000);
+		expect(hsts).toContain("includeSubDomains");
+	});
+
+	test("le service worker n'est jamais mis en cache par le navigateur", () => {
+		const rule = config.headers.find((r) => r.source === "/sw.js");
+		expect(rule?.headers).toContainEqual({
+			key: "Cache-Control",
+			value: "no-cache",
+		});
+	});
+
+	// Comparer au seul commit précédent sauterait le déploiement d'une PR dont
+	// le dernier commit ne touche qu'un .md (correctifs compris).
+	test("le build n'est sauté qu'au regard du dernier déploiement", () => {
+		expect(config.ignoreCommand).toContain("$VERCEL_GIT_PREVIOUS_SHA");
+		expect(config.ignoreCommand).not.toContain("HEAD^");
+	});
+});
