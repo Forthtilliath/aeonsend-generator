@@ -1,0 +1,3 @@
+[test]
+# DOM simulé et remplacement de import.meta.glob (cf. src/testing/setup.ts).
+preload = ["./src/testing/setup.ts"]
