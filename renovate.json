@@ -10,14 +10,23 @@
   "schedule": ["* 0-8 1-7 * *"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
+  "rangeStrategy": "bump",
   "labels": ["dependencies"],
   "automerge": false,
   "rebaseWhen": "conflicted",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "enabled": true,
-    "labels": ["dependencies", "security"]
+    "labels": ["dependencies", "security"],
+    "semanticCommitType": "fix"
   },
+  "packageRules": [
+    {
+      "description": "Mises à jour courantes en chore (fix réservé aux failles)",
+      "matchPackageNames": ["*"],
+      "semanticCommitType": "chore"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
