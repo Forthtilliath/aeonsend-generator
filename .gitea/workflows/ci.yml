@@ -45,7 +45,7 @@ jobs:
         run: cd repo && bun --version && bun install --frozen-lockfile --ignore-scripts
 
       - name: Audit des dépendances
-        run: cd repo && bun audit --audit-level=high
+        run: cd repo && bun audit --audit-level=moderate
 
       - name: Lint
         run: cd repo && bun run lint
