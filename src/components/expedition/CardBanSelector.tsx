@@ -115,7 +115,7 @@ export const CardBanSelector = ({
 									return (
 										<button
 											type="button"
-											key={card.name}
+											key={card.id}
 											onClick={() => onToggle(card)}
 											aria-pressed={!isBanned}
 											data-type={type}

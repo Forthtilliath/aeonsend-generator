@@ -127,3 +127,25 @@ describe("cartes des mages", () => {
 		}
 	});
 });
+
+describe("clés d'affichage", () => {
+	// Les noms servent de clé React : un doublon mélangerait les cartes affichées.
+	test("noms de paquets uniques par mage, noms de cartes uniques par paquet", () => {
+		for (const [id, entry] of Object.entries(MAGE_CARDS)) {
+			const decks = entry.decks ?? [];
+			const deckNames = decks.map((deck) => deck.name);
+			expect({ id, deckNames }).toEqual({
+				id,
+				deckNames: [...new Set(deckNames)],
+			});
+			for (const deck of decks) {
+				const names = deck.cards.map((card) => card.name);
+				expect({ id, deck: deck.name, names }).toEqual({
+					id,
+					deck: deck.name,
+					names: [...new Set(names)],
+				});
+			}
+		}
+	});
+});
