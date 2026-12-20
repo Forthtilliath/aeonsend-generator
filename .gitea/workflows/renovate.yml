@@ -1,0 +1,46 @@
+# Mises à jour des dépendances par Renovate, sur le runner Gitea du NAS
+# (aucune minute GitHub Actions consommée). Réglages dans renovate.json :
+# une seule PR groupée par mois (première semaine), versions publiées depuis
+# 7 jours au moins, PR de faille à tout moment, jamais de fusion automatique.
+#
+# Lancé chaque lundi : un seul lundi par mois tombe dans la première semaine
+# (PR mensuelle) ; les autres ne servent qu'aux alertes de faille.
+#
+# Prérequis :
+# - Node >= 24.22.3 et bun dans l'image du runner (nas/docker/gitea-runner/Dockerfile) ;
+# - secret RENOVATE_TOKEN : jeton d'un compte robot Gitea (nom complet et e-mail
+#   renseignés), droits repository lecture/écriture, issue lecture/écriture,
+#   user et organization lecture ;
+# - secret GH_READ_TOKEN (facultatif) : jeton GitHub en lecture seule, pour lire
+#   les notes de version sans être limité par GitHub.
+
+name: Renovate
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  renovate:
+    name: renovate
+    runs-on: nas-host
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Renovate
+        env:
+          RENOVATE_PLATFORM: gitea
+          RENOVATE_ENDPOINT: ${{ github.server_url }}/api/v1
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_READ_TOKEN }}
+          # Aucun script d'installation des dépendances (défaut, rappelé ici).
+          RENOVATE_ALLOW_SCRIPTS: "false"
+          LOG_LEVEL: info
+        run: |
+          set -euo pipefail
+          node --version
+          npx --yes renovate@45.32.4
