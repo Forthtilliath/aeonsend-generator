@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
+import { allCards, allNemeses } from "../data/catalog";
+import { at } from "../testing/at";
+import { makeBattle, makeExpedition, toSupplyCard } from "../testing/fixtures";
 import type { Expedition } from "../types";
-import { expeditionFileName } from "./exportTxt";
+import { buildExpeditionText, expeditionFileName } from "./exportTxt";
+import { formatCost } from "./helpers";
 
 const withBattles = (count: number) =>
 	({ battles: Array.from({ length: count }) }) as unknown as Expedition;
@@ -17,6 +21,81 @@ describe("expeditionFileName", () => {
 	test("names a single battle", () => {
 		expect(expeditionFileName(withBattles(1), date)).toBe(
 			"aeons-end-affrontement-20261108-0905.txt",
+		);
+	});
+});
+
+describe("buildExpeditionText", () => {
+	test("single battle: title, players, nemesis, mages and market", () => {
+		const expedition = makeExpedition({ numPlayers: 1 });
+		const battle = at(expedition.battles, 0);
+		const text = buildExpeditionText(expedition);
+		const lines = text.split("\n");
+
+		expect(lines[0]).toBe("AEON'S END - AFFRONTEMENT UNIQUE");
+		expect(lines).toContain("1 joueur");
+		expect(lines).toContain(
+			`  AFFRONTEMENT 1 (palier 1) : ${battle.nemesis.name.toUpperCase()}`,
+		);
+		expect(lines).toContain(
+			`Difficulté : ${battle.nemesis.difficulty} | Vie : ${battle.nemesis.hp}`,
+		);
+		expect(lines).toContain("MAGES (2 tirés) :");
+		for (const mage of battle.mages) {
+			expect(lines).toContain(`  - ${mage.name} (${mage.title})`);
+		}
+		expect(lines.filter((line) => line.endsWith("(Gemme)")).length).toBe(3);
+		expect(lines.filter((line) => line.endsWith("(Relique)")).length).toBe(2);
+		expect(lines.filter((line) => line.endsWith("(Sort)")).length).toBe(4);
+		expect(lines.at(1)).toBe("=".repeat(63));
+		expect(text.endsWith("Épilogue de test.\n")).toBe(true);
+	});
+
+	test("campaign: title, battle order and transitions between battles", () => {
+		const tiers = [1, 2, 3, 4] as const;
+		const expedition = makeExpedition({
+			numPlayers: 3,
+			battles: tiers.map((tier) =>
+				makeBattle({ number: tier, tier, nemesis: at(allNemeses[tier], 0) }),
+			),
+			story: {
+				intro: "Début.",
+				transitions: ["Vers 2.", "Vers 3.", "Vers 4."],
+				epilogue: "Fin.",
+			},
+		});
+		const text = buildExpeditionText(expedition);
+
+		expect(text.startsWith("AEON'S END - CAMPAGNE DE 4 AFFRONTEMENTS")).toBe(
+			true,
+		);
+		expect(text).toContain("3 joueurs");
+		const positions = [
+			"Début.",
+			"AFFRONTEMENT 1 (palier 1)",
+			"Vers 2.",
+			"AFFRONTEMENT 2 (palier 2)",
+			"Vers 3.",
+			"AFFRONTEMENT 3 (palier 3)",
+			"Vers 4.",
+			"AFFRONTEMENT 4 (palier 4)",
+			"Fin.",
+		].map((part) => text.indexOf(part));
+		expect(positions.every((pos) => pos >= 0)).toBe(true);
+		expect(positions).toEqual([...positions].sort((a, b) => a - b));
+	});
+
+	test("shows the develop cost of cards that have one", () => {
+		const card =
+			allCards.spells.find((c) => c.developCost !== undefined) ??
+			allCards.gems.find((c) => c.developCost !== undefined) ??
+			allCards.relics.find((c) => c.developCost !== undefined);
+		if (!card) throw new Error("no card with a develop cost");
+		const expedition = makeExpedition({
+			battles: [makeBattle({ supply: [toSupplyCard(card, "spell", 1)] })],
+		});
+		expect(buildExpeditionText(expedition)).toContain(
+			`  - ${card.name} - ${formatCost(card, card.cost)} (développer : ${formatCost(card, card.developCost ?? 0)}) Éther (Sort)`,
 		);
 	});
 });
