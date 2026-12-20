@@ -11,8 +11,27 @@ export default defineConfig({
 		VitePWA({
 			registerType: "autoUpdate",
 			includeAssets: ["apple-touch-icon.png", "favicon-32.png"],
-			// Polices du thème mises en cache pour l'usage hors ligne.
-			workbox: { globPatterns: ["**/*.{js,css,html,woff2,ttf}"] },
+			workbox: {
+				// Polices du thème mises en cache pour l'usage hors ligne.
+				globPatterns: ["**/*.{js,css,html,woff2,ttf}"],
+				// Images (plateaux, brèches, Némésis) : trop lourdes pour être
+				// préchargées, gardées une fois vues pour rester visibles hors ligne.
+				// Noms hachés par Vite : une image en cache ne change jamais.
+				runtimeCaching: [
+					{
+						urlPattern: /\/assets\/[^/]+\.(?:jpe?g|png|webp|avif)$/,
+						handler: "CacheFirst",
+						options: {
+							cacheName: "images",
+							expiration: {
+								maxEntries: 250,
+								maxAgeSeconds: 60 * 60 * 24 * 90,
+							},
+							cacheableResponse: { statuses: [200] },
+						},
+					},
+				],
+			},
 			manifest: {
 				name: "Aeon's End - Générateur de rencontres",
 				short_name: "Aeon's End",
