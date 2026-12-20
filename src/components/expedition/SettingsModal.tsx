@@ -7,6 +7,7 @@ import { Modal } from "../ui/Modal";
 import { Tabs } from "../ui/Tabs";
 import { CardBanSelector } from "./CardBanSelector";
 import { ExpansionSelector } from "./ExpansionSelector";
+import { ExpeditionResetConfirm } from "./ExpeditionResetConfirm";
 import { MarketSelector, type MarketState } from "./MarketSelector";
 
 export type SettingsTab = "boxes" | "cards" | "market";
@@ -23,6 +24,12 @@ interface SettingsModalProps {
 	onToggleCardBan: (card: CardData) => void;
 	onSetCardsBanned: (cards: CardData[], banned: boolean) => void;
 	onResetCardBans: () => void;
+	/** Une expédition est affichée : changer boîtes ou cartes l'effacera. */
+	expeditionInProgress: boolean;
+	/** Un changement de boîtes ou de cartes attend la confirmation. */
+	pendingChange: boolean;
+	onConfirmChange: () => void;
+	onCancelChange: () => void;
 	market: MarketState;
 }
 
@@ -38,6 +45,10 @@ export const SettingsModal = ({
 	onToggleCardBan,
 	onSetCardsBanned,
 	onResetCardBans,
+	expeditionInProgress,
+	pendingChange,
+	onConfirmChange,
+	onCancelChange,
 	market,
 }: SettingsModalProps) => (
 	<Modal
@@ -67,6 +78,20 @@ export const SettingsModal = ({
 					<X className="h-6 w-6" />
 				</button>
 			</div>
+			{pendingChange ? (
+				<ExpeditionResetConfirm
+					onConfirm={onConfirmChange}
+					onCancel={onCancelChange}
+				/>
+			) : (
+				expeditionInProgress &&
+				tab !== "market" && (
+					<p className="mb-3 text-center text-xs italic text-ember-300">
+						Expédition en cours : changer de boîtes ou de cartes bannies
+						l'effacera.
+					</p>
+				)
+			)}
 			<Tabs
 				label="Catégories de réglages"
 				value={tab ?? "boxes"}

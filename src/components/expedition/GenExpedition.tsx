@@ -82,8 +82,29 @@ const FormExpedition: FC = () => {
 	);
 
 	const market = useMarket();
-	const { expedition, warnings, dismissWarnings, generate, ...actions } =
+	const { expedition, warnings, dismissWarnings, generate, clear, ...actions } =
 		useExpedition(ownedExpansions, bannedCards);
+
+	// Les relances tirent dans les boîtes et cartes autorisées actuelles : les
+	// changer pendant une expédition l'efface, après confirmation.
+	const [pendingChange, setPendingChange] = useState<{
+		apply: () => void;
+	} | null>(null);
+	const guardChange = (apply: () => void): void => {
+		// Une confirmation est déjà affichée : y répondre d'abord.
+		if (pendingChange) return;
+		if (expedition) setPendingChange({ apply });
+		else apply();
+	};
+	const confirmChange = (): void => {
+		pendingChange?.apply();
+		clear();
+		setPendingChange(null);
+	};
+	const closeSettings = (): void => {
+		setPendingChange(null);
+		setSettingsTab(null);
+	};
 
 	const handleGenerate = (): void => {
 		generate(setup, market.marketConfig);
@@ -172,18 +193,28 @@ const FormExpedition: FC = () => {
 				<SettingsModal
 					tab={settingsTab}
 					onTabChange={setSettingsTab}
-					onClose={() => setSettingsTab(null)}
+					onClose={closeSettings}
 					ownedExpansions={ownedExpansions}
-					onToggleExpansion={toggleExpansion}
-					onSetAllExpansions={setAllExpansions}
+					onToggleExpansion={(expansion) =>
+						guardChange(() => toggleExpansion(expansion))
+					}
+					onSetAllExpansions={(owned) =>
+						guardChange(() => setAllExpansions(owned))
+					}
 					cardBans={cardBans}
 					onToggleCardBan={(card) =>
-						setCardBans((prev) => toggleCardBan(prev, card))
+						guardChange(() => setCardBans((prev) => toggleCardBan(prev, card)))
 					}
 					onSetCardsBanned={(cards, banned) =>
-						setCardBans((prev) => setCardsBanned(prev, cards, banned))
+						guardChange(() =>
+							setCardBans((prev) => setCardsBanned(prev, cards, banned)),
+						)
 					}
-					onResetCardBans={() => setCardBans(NO_CARD_BANS)}
+					onResetCardBans={() => guardChange(() => setCardBans(NO_CARD_BANS))}
+					expeditionInProgress={expedition !== null}
+					pendingChange={pendingChange !== null}
+					onConfirmChange={confirmChange}
+					onCancelChange={() => setPendingChange(null)}
 					market={market}
 				/>
 			</div>

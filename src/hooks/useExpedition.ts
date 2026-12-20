@@ -95,6 +95,11 @@ export const useExpedition = (
 		expedition,
 		warnings,
 		dismissWarnings: () => setWarnings([]),
+		/** Efface l'expédition (boîtes ou cartes bannies changées entre-temps). */
+		clear: () => {
+			setExpedition(null);
+			setWarnings([]);
+		},
 		generate,
 		resetMarket,
 		rerollCard,
