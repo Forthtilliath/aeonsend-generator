@@ -1,5 +1,5 @@
 import { usePersistentState } from "@forthtilliath/react-kit/usePersistentState";
-import { Sparkles } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { type FC, useMemo, useState } from "react";
 import { ALL_EXPANSIONS } from "../../data/expansions";
 import { useExpedition } from "../../hooks/useExpedition";
@@ -152,7 +152,7 @@ const FormExpedition: FC = () => {
 							className="text-ember-300 hover:text-bone-50 shrink-0"
 							aria-label="Fermer l'avertissement"
 						>
-							✕
+							<X className="w-4 h-4" />
 						</button>
 					</div>
 				)}

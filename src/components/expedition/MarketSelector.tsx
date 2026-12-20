@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { marketTemplates } from "../../data/marketTemplates";
 import type { useMarket } from "../../hooks/useMarket";
 import type { MarketCondition } from "../../types";
@@ -83,7 +84,7 @@ export const MarketSelector = ({ market }: { market: MarketState }) => {
 								title="Supprimer ce preset"
 								aria-label={`Supprimer le preset ${preset.name}`}
 							>
-								✕
+								<X className="w-3 h-3" strokeWidth={3} />
 							</button>
 						</div>
 					))}
