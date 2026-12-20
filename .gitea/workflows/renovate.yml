@@ -66,8 +66,15 @@ jobs:
               echo "Jeton GitHub sans date d'expiration."
               exit 0
             fi
-            days=$(( ($(date -d "$expiration" +%s) - $(date +%s)) / 86400 ))
-            state="expire le $(date -d "$expiration" +%d/%m/%Y)"
+            # Node plutôt que `date` : celle du runner (BusyBox) refuse ce format.
+            parsed="$(node -e '
+              const t = Date.parse(process.argv[1].replace(" UTC", "Z").replace(" ", "T"));
+              if (Number.isNaN(t)) process.exit(1);
+              const [y, m, d] = new Date(t).toISOString().slice(0, 10).split("-");
+              console.log(Math.floor((t - Date.now()) / 864e5), `${d}/${m}/${y}`);
+            ' "$expiration")"
+            days="${parsed%% *}"
+            state="expire le ${parsed#* }"
           fi
           echo "Jeton GitHub de Renovate : $state ($days jours)."
           if [ "$days" -lt 0 ]; then
@@ -101,6 +108,9 @@ jobs:
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_READ_TOKEN }}
           # Aucun script d'installation des dépendances (défaut, rappelé ici).
           RENOVATE_ALLOW_SCRIPTS: "false"
+          # La base de failles OSV (osvVulnerabilityAlerts) est chargée en mémoire :
+          # les ~500 Mo par défaut de Node ne suffisent pas.
+          NODE_OPTIONS: --max-old-space-size=3072
           LOG_LEVEL: info
         run: |
           set -euo pipefail
