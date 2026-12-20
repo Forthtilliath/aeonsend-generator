@@ -62,6 +62,7 @@ const FormExpedition: FC = () => {
 				: [...prev, expansion],
 		);
 	};
+	const noBoxSelected = ownedExpansions.size === 0;
 	const setAllExpansions = (owned: boolean): void =>
 		setOwnedExpansionsList(owned ? [...ALL_EXPANSIONS] : []);
 	const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null);
@@ -113,12 +114,27 @@ const FormExpedition: FC = () => {
 					variant="primary"
 					size="lg"
 					className="w-full"
+					disabled={noBoxSelected}
+					aria-describedby={noBoxSelected ? "no-box-hint" : undefined}
 				>
 					<Sparkles className="w-5 h-5" />
 					{setup.battleCount === 4
 						? "Générer une campagne de 4 affrontements"
 						: `Générer un affrontement de palier ${setup.tier}`}
 				</Button>
+
+				{noBoxSelected && (
+					<p id="no-box-hint" className="text-center text-sm text-ember-300">
+						Aucune boîte sélectionnée : rien à tirer.{" "}
+						<button
+							type="button"
+							onClick={() => setSettingsTab("boxes")}
+							className="underline text-aether-300 hover:text-aether-200"
+						>
+							Choisir mes boîtes
+						</button>
+					</p>
+				)}
 
 				{warnings.length > 0 && (
 					<div
