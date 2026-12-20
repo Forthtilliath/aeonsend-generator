@@ -26,21 +26,32 @@ export const BreachFaceImage = ({
 	face,
 	upright = false,
 	className = "",
-}: BreachFaceImageProps) => (
-	<img
-		src={getBreachFace(placed.id, face)}
-		alt=""
-		width={512}
-		height={512}
-		decoding="async"
-		className={`block size-full rounded-[10%] ${className}`}
-		style={
-			!upright && face === "closed" && placed.rotation
-				? { transform: `rotate(${placed.rotation}deg)` }
-				: undefined
-		}
-	/>
-);
+}: BreachFaceImageProps) => {
+	const src = getBreachFace(placed.id, face);
+	// Face sans image : cadre vide plutôt qu'une image cassée.
+	if (!src) {
+		return (
+			<span
+				className={`block size-full rounded-[10%] border border-dashed border-abyss-500 ${className}`}
+			/>
+		);
+	}
+	return (
+		<img
+			src={src}
+			alt=""
+			width={512}
+			height={512}
+			decoding="async"
+			className={`block size-full rounded-[10%] ${className}`}
+			style={
+				!upright && face === "closed" && placed.rotation
+					? { transform: `rotate(${placed.rotation}deg)` }
+					: undefined
+			}
+		/>
+	);
+};
 
 interface BreachZoomProps {
 	placed: PlacedBreach;
