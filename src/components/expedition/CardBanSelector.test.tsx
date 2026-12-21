@@ -48,6 +48,19 @@ describe("CardBanSelector", () => {
 		expect(boxes[0]?.textContent).toContain("toutes tirables");
 	});
 
+	test("cartes d'une boîte rendues à sa première ouverture, puis gardées", async () => {
+		const user = userEvent.setup();
+		render(<Harness />);
+		const summary = screen.getByText(BOX, { selector: "summary" });
+		const details = summary.closest("details") as HTMLElement;
+		expect(within(details).queryAllByRole("button")).toEqual([]);
+		await user.click(summary);
+		const count = within(details).getAllByRole("button").length;
+		expect(count).toBe(boxCards.length + 2);
+		await user.click(summary);
+		expect(within(details).getAllByRole("button").length).toBe(count);
+	});
+
 	test("aucune boîte : le signale", () => {
 		render(<Harness owned={[]} />);
 		expect(screen.getByText("Aucune boîte sélectionnée.")).toBeTruthy();

@@ -1,8 +1,9 @@
+import { useMemo, useState } from "react";
 import { compareCards } from "../../data/cardOrder";
 import { allCards } from "../../data/catalog";
 import { ALL_EXPANSIONS } from "../../data/expansions";
 import type { Card, CardType, Expansion } from "../../types";
-import { type CardBans, isCardBanned } from "../../utils/cardBans";
+import { type CardBans, getBannedIds } from "../../utils/cardBans";
 import { getTypeLabel } from "../../utils/helpers";
 import { TYPE_SYMBOL } from "../../utils/supply";
 import { CardText } from "./CardText";
@@ -52,6 +53,15 @@ export const CardBanSelector = ({
 	onSetBanned,
 	onReset,
 }: CardBanSelectorProps) => {
+	// Un Set : la liste est consultée pour chaque carte de chaque boîte.
+	const bannedIds = useMemo(() => getBannedIds(bans), [bans]);
+	// Le contenu d'une boîte (une centaine de cartes avec leur texte) n'est
+	// rendu qu'à sa première ouverture : l'onglet s'ouvre sans délai.
+	const [opened, setOpened] = useState<ReadonlySet<Expansion>>(() => new Set());
+	const markOpened = (expansion: Expansion): void =>
+		setOpened((prev) =>
+			prev.has(expansion) ? prev : new Set(prev).add(expansion),
+		);
 	const groups = ALL_EXPANSIONS.filter((e) => ownedExpansions.has(e))
 		.map((expansion) => ({
 			expansion,
@@ -80,9 +90,15 @@ export const CardBanSelector = ({
 			<div className="divide-y divide-abyss-700/70">
 				{groups.map(({ expansion, cards }) => {
 					const boxCards = cards.map(({ card }) => card);
-					const banned = boxCards.filter((card) => isCardBanned(card, bans));
+					const banned = boxCards.filter((card) => bannedIds.has(card.id));
 					return (
-						<details key={expansion} className="py-2">
+						<details
+							key={expansion}
+							className="py-2"
+							onToggle={(event) => {
+								if (event.currentTarget.open) markOpened(expansion);
+							}}
+						>
 							<summary className="cursor-pointer text-sm font-semibold text-bone-100">
 								{expansion}
 								<span className="ml-2 font-normal text-bone-500">
@@ -91,57 +107,63 @@ export const CardBanSelector = ({
 										: `${banned.length} / ${cards.length} bannie${banned.length > 1 ? "s" : ""}`}
 								</span>
 							</summary>
-							<div className="mt-2 flex gap-3 text-xs">
-								<button
-									type="button"
-									className={LINK}
-									onClick={() => onSetBanned(boxCards, false)}
-									disabled={banned.length === 0}
-								>
-									Tout autoriser
-								</button>
-								<button
-									type="button"
-									className={LINK}
-									onClick={() => onSetBanned(boxCards, true)}
-									disabled={banned.length === cards.length}
-								>
-									Tout bannir
-								</button>
-							</div>
-							<div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-								{cards.map(({ card, type }) => {
-									const isBanned = isCardBanned(card, bans);
-									return (
+							{opened.has(expansion) && (
+								<>
+									<div className="mt-2 flex gap-3 text-xs">
 										<button
 											type="button"
-											key={card.id}
-											onClick={() => onToggle(card)}
-											aria-pressed={!isBanned}
-											data-type={type}
-											className="rune-toggle ban-card flex flex-col gap-1 px-8 pt-2 pb-3 text-center"
+											className={LINK}
+											onClick={() => onSetBanned(boxCards, false)}
+											disabled={banned.length === 0}
 										>
-											<span className="flex items-baseline gap-1.5 text-xs font-semibold">
-												<span className="ban-card__name min-w-0 flex-1">
-													{card.name}
-												</span>
-												{isBanned && (
-													<span className="text-ember-300">Bannie</span>
-												)}
-											</span>
-											<span
-												className="ban-card__type"
-												title={getTypeLabel(type)}
-											>
-												<span aria-hidden="true">{TYPE_SYMBOL[type]}</span>
-												<span className="sr-only">{getTypeLabel(type)}</span>
-											</span>
-											<CostBanner card={card} />
-											<CardText card={card} />
+											Tout autoriser
 										</button>
-									);
-								})}
-							</div>
+										<button
+											type="button"
+											className={LINK}
+											onClick={() => onSetBanned(boxCards, true)}
+											disabled={banned.length === cards.length}
+										>
+											Tout bannir
+										</button>
+									</div>
+									<div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+										{cards.map(({ card, type }) => {
+											const isBanned = bannedIds.has(card.id);
+											return (
+												<button
+													type="button"
+													key={card.id}
+													onClick={() => onToggle(card)}
+													aria-pressed={!isBanned}
+													data-type={type}
+													className="rune-toggle ban-card flex flex-col gap-1 px-8 pt-2 pb-3 text-center"
+												>
+													<span className="flex items-baseline gap-1.5 text-xs font-semibold">
+														<span className="ban-card__name min-w-0 flex-1">
+															{card.name}
+														</span>
+														{isBanned && (
+															<span className="text-ember-300">Bannie</span>
+														)}
+													</span>
+													<span
+														className="ban-card__type"
+														title={getTypeLabel(type)}
+													>
+														<span aria-hidden="true">{TYPE_SYMBOL[type]}</span>
+														<span className="sr-only">
+															{getTypeLabel(type)}
+														</span>
+													</span>
+													<CostBanner card={card} />
+													<CardText card={card} />
+												</button>
+											);
+										})}
+									</div>
+								</>
+							)}
 						</details>
 					);
 				})}
