@@ -1,6 +1,6 @@
-import { isCreation, US_ONLY_EXPANSIONS } from "../../data/expansions";
 import { MAGE_CARDS } from "../../data/mageCards";
 import type { Mage } from "../../types";
+import { getContentSource } from "../../utils/contentSource";
 import { MageCardGrid } from "./MageCardGrid";
 import { MageStartingCards } from "./MageStartingCards";
 
@@ -15,8 +15,7 @@ export const MageCardsSection = ({ mage }: { mage: Mage }) => {
 		!!mage.startingHand?.length || !!mage.startingDeck?.length;
 	if (!entry && !hasStarting && !mage.boardNote) return null;
 	const houseTranslated =
-		!isCreation(mage.expansion) &&
-		(entry?.houseTranslation || US_ONLY_EXPANSIONS.has(mage.expansion));
+		getContentSource(mage.expansion, entry?.houseTranslation) === "house";
 
 	return (
 		<section className="space-y-4">
