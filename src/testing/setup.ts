@@ -7,6 +7,9 @@ import { dirname, resolve } from "node:path";
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { plugin } from "bun";
 
+// Injecté par Vite au build (`define`) : absent sous bun test.
+(globalThis as { __APP_VERSION__?: string }).__APP_VERSION__ = "0.0.0-test";
+
 /**
  * `import.meta.glob("dossier/*.jpg", { eager: true, query: "?url", ... })` :
  * remplacé par l'objet que Vite produirait, chemin relatif → URL du fichier.

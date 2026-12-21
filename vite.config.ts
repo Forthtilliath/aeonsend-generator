@@ -23,8 +23,14 @@ const productionHeaders = (): Record<string, string> => {
 	return Object.fromEntries(rule.headers.map(({ key, value }) => [key, value]));
 };
 
+const { version } = JSON.parse(
+	readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+) as { version: string };
+
 // https://vite.dev/config/
 export default defineConfig({
+	// Numéro de version affiché en bas de page (voir CHANGELOG.md).
+	define: { __APP_VERSION__: JSON.stringify(version) },
 	preview: { headers: productionHeaders() },
 	build: {
 		rolldownOptions: {

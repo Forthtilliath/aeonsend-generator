@@ -1,0 +1,31 @@
+# Journal des versions
+
+Les changements notables de l'application. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/) : le numéro affiché en bas de l'app est celui de `package.json`.
+
+## [1.0.0] - 2026-12-21
+
+Première version numérotée. Elle reprend tout ce qui existait jusque-là.
+
+### Fonctionnalités
+
+- Génération d'un affrontement (palier au choix) ou d'une campagne de 4 affrontements : Némésis, mages et marché de 9 cartes, avec une histoire qui relie les affrontements.
+- Marchés : modèles fournis, marché personnalisable, presets enregistrés.
+- Relances de carte et réinitialisations du marché, limitées par affrontement. Retrait d'une carte. Export texte de l'expédition.
+- Réglages : boîtes possédées, cartes bannies carte par carte ou par boîte.
+- Fiche de mage : plateau, tuiles de brèches à retourner, capacité, complexité, main et pioche de départ, cartes propres au mage.
+- Application installable (PWA), utilisable hors ligne.
+
+### Ajouté dans cette version
+
+- L'expédition en cours est enregistrée sur l'appareil : un rechargement de la page ne la perd plus. Elle est relue avec validation, et tout contenu altéré est rejeté.
+- Une confirmation est demandée avant de remplacer une expédition par un nouveau tirage.
+- Un retrait ou une relance de carte s'annule pendant 8 secondes.
+- En cas d'erreur, un message s'affiche au lieu d'une page blanche, avec deux boutons : « Recharger » et « Réinitialiser les réglages ».
+- Quand une nouvelle version est disponible, un bandeau le signale : la mise à jour ne recharge plus la page en pleine partie.
+- Le numéro de version est affiché en bas de page.
+- La page a une description et un aperçu pour les liens partagés.
+
+### Amélioré
+
+- Images en AVIF (−35 %), police Charter en WOFF2, JS de démarrage allégé (fenêtres chargées à la demande).
+- Tests de composants, tests visuels et d'accessibilité (Playwright et axe), contrôles de sécurité en CI.
