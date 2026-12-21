@@ -1,6 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { allFoes, allFriends } from "../../data/friendsFoes";
 import { at } from "../../testing/at";
 import { makeBattle } from "../../testing/fixtures";
 import type { Battle } from "../../types";
@@ -13,6 +14,7 @@ const renderBattle = (battle: Battle, excess: Record<string, boolean> = {}) => {
 		onMageClick: mock(),
 		onRemoveCard: mock(),
 		onRerollCard: mock(),
+		onRerollFriendFoe: mock(),
 	};
 	render(
 		<BattleCard
@@ -109,6 +111,23 @@ describe("BattleCard", () => {
 		expect(handlers.onRemoveCard).toHaveBeenCalledWith(gem.position);
 	});
 
+	test("relance de l'ami et de l'ennemi", async () => {
+		const user = userEvent.setup();
+		const friend = at(allFriends, 0);
+		const foe = at(allFoes, 0);
+		const handlers = renderBattle(makeBattle({ friend, foe }));
+		await user.click(
+			screen.getByRole("button", { name: `Relancer ${foe.name}` }),
+		);
+		expect(handlers.onRerollFriendFoe).toHaveBeenCalledWith("foe");
+		await user.click(
+			screen.getByRole("button", {
+				name: `Relancer ${friend.name}, ${friend.title}`,
+			}),
+		);
+		expect(handlers.onRerollFriendFoe).toHaveBeenCalledWith("friend");
+	});
+
 	test("plus de mages que de joueurs : invite à composer l'équipe", () => {
 		const battle = makeBattle();
 		render(
@@ -121,6 +140,7 @@ describe("BattleCard", () => {
 				onMageClick={mock()}
 				onRemoveCard={mock()}
 				onRerollCard={mock()}
+				onRerollFriendFoe={mock()}
 			/>,
 		);
 		expect(screen.getByText(/composez votre équipe/)).toBeTruthy();

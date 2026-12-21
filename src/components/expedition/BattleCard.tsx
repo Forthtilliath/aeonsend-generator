@@ -1,7 +1,7 @@
 import { useIntersectionObserver } from "@forthtilliath/react-kit/useIntersectionObserver";
 import { RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
-import type { Battle, Mage, SupplyCard } from "../../types";
+import type { Battle, FriendFoeKind, Mage, SupplyCard } from "../../types";
 import { plural } from "../../utils/helpers";
 import { Card } from "../ui/Card";
 import { FriendFoePanel } from "./FriendFoePanel";
@@ -18,6 +18,7 @@ interface BattleCardProps {
 	onMageClick: (mage: Mage) => void;
 	onRemoveCard: (cardPosition: number) => void;
 	onRerollCard: (cardPosition: number) => void;
+	onRerollFriendFoe: (kind: FriendFoeKind) => void;
 }
 
 /** Les cartes du premier tirage arrivent après la Némésis et les mages, une à une. */
@@ -35,6 +36,7 @@ export const BattleCard = ({
 	onMageClick,
 	onRemoveCard,
 	onRerollCard,
+	onRerollFriendFoe,
 }: BattleCardProps) => {
 	const canReroll = battle.remainingRerolls > 0;
 	// Les animations démarrent quand l'affrontement entre à l'écran.
@@ -68,7 +70,11 @@ export const BattleCard = ({
 					onMageClick={onMageClick}
 				/>
 
-				<FriendFoePanel friend={battle.friend} foe={battle.foe} />
+				<FriendFoePanel
+					friend={battle.friend}
+					foe={battle.foe}
+					onReroll={onRerollFriendFoe}
+				/>
 
 				<div className="flex flex-wrap items-center justify-between gap-2 mb-3">
 					<h3 className="rune-title text-base">Votre marché</h3>

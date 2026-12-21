@@ -4,6 +4,7 @@ import { ALL_EXPANSIONS } from "../data/expansions";
 import { allFoes, allFriends } from "../data/friendsFoes";
 import { marketTemplates } from "../data/marketTemplates";
 import { at } from "../testing/at";
+import { makeBattle } from "../testing/fixtures";
 import type { SetupConfig } from "../types";
 import {
 	buildExpedition,
@@ -12,6 +13,7 @@ import {
 	getTiers,
 	pickFifthBattleNemesis,
 	pickNemesis,
+	pickReplacementFriendFoe,
 } from "./expedition";
 import { createSeededRandom } from "./seededRandom";
 
@@ -247,5 +249,61 @@ describe("drawMages", () => {
 		expect(fallback).toBe(true);
 		expect(mages.length).toBe(4);
 		expect(drawMages(4, owned).fallback).toBe(false);
+	});
+});
+
+describe("pickReplacementFriendFoe", () => {
+	const friendsOf = (box: string) =>
+		allFriends.filter((item) => item.expansion === box);
+
+	test("un autre ami, absent des autres affrontements tant qu'il en reste", () => {
+		const [a, b, c] = allFriends;
+		if (!a || !b || !c) throw new Error("au moins 3 amis attendus");
+		const battles = [makeBattle({ friend: a }), makeBattle({ friend: b })];
+		for (let seed = 0; seed < 20; seed++) {
+			const next = pickReplacementFriendFoe(
+				battles,
+				0,
+				"friend",
+				owned,
+				createSeededRandom(seed),
+			);
+			expect(next?.kind).toBe("friend");
+			expect([a.id, b.id]).not.toContain(next?.id ?? a.id);
+		}
+	});
+
+	test("reste dans les boîtes possédées, et rien sans autre possibilité", () => {
+		const box = at(friendsOf("Le Commencement"), 0).expansion;
+		const inBox = friendsOf(box);
+		const ownedBox = new Set([box]);
+		const next = pickReplacementFriendFoe(
+			[makeBattle({ friend: at(inBox, 0) })],
+			0,
+			"friend",
+			ownedBox,
+		);
+		expect(next?.expansion).toBe(box);
+		const single = allFoes.filter((f) => f.expansion === "The Caverns");
+		expect(single).toHaveLength(1);
+		expect(
+			pickReplacementFriendFoe(
+				[makeBattle({ foe: at(single, 0) })],
+				0,
+				"foe",
+				new Set(["The Caverns"]),
+			),
+		).toBeNull();
+	});
+
+	test("aucune boîte possédée qui en contient : tiré parmi toutes", () => {
+		const next = pickReplacementFriendFoe(
+			[makeBattle({ foe: at(allFoes, 0) })],
+			0,
+			"foe",
+			new Set(["Aeon's End"]),
+		);
+		expect(next?.kind).toBe("foe");
+		expect(next?.id).not.toBe(at(allFoes, 0).id);
 	});
 });

@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import type { FriendFoe } from "../../types";
 import { getFriendFoeGaps } from "../../utils/boxContents";
@@ -58,24 +59,38 @@ const FriendFoeButton = ({
 interface FriendFoeListProps {
 	items: FriendFoe[];
 	showGaps?: boolean;
+	/** Relance au tirage ; absente dans la page des boîtes. */
+	onReroll?: (friendFoe: FriendFoe) => void;
 }
 
 /** Amis puis ennemis ; un appui ouvre la fiche, comme pour un mage. */
 export const FriendFoeList = ({
 	items,
 	showGaps = false,
+	onReroll,
 }: FriendFoeListProps) => {
 	const [selected, setSelected] = useState<FriendFoe | null>(null);
 	return (
 		<>
 			<ul className="grid gap-2 sm:grid-cols-2">
 				{items.map((friendFoe) => (
-					<li key={friendFoe.id}>
+					<li key={friendFoe.id} className="flex items-stretch gap-1">
 						<FriendFoeButton
 							friendFoe={friendFoe}
 							onClick={() => setSelected(friendFoe)}
 							showGaps={showGaps}
 						/>
+						{onReroll && (
+							<button
+								type="button"
+								onClick={() => onReroll(friendFoe)}
+								className="shrink-0 px-2 rounded-[3px] border border-abyss-600 text-bone-400 hover:text-aether-300 hover:border-aether-600 transition-colors"
+								title={`Relancer ${KIND_LABEL[friendFoe.kind].toLowerCase()}`}
+								aria-label={`Relancer ${friendFoeFullName(friendFoe)}`}
+							>
+								<RefreshCw className="w-4 h-4" aria-hidden="true" />
+							</button>
+						)}
 					</li>
 				))}
 			</ul>

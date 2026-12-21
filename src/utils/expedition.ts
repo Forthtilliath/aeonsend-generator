@@ -11,6 +11,7 @@ import type {
 	Expansion,
 	Expedition,
 	FriendFoe,
+	FriendFoeKind,
 	Mage,
 	MarketCondition,
 	Nemesis,
@@ -118,6 +119,32 @@ export const drawFriendFoes = (
 		(_, i) => source[i % source.length],
 	).filter((item): item is FriendFoe => item !== undefined);
 	return { drawn, fallback, repeated: count > source.length };
+};
+
+/**
+ * Remplace l'ami (ou l'ennemi) de l'affrontement `index` : un autre, des boîtes
+ * possédées (toutes s'il n'y en a aucun), de préférence absent des autres
+ * affrontements de la campagne. `null` s'il n'existe aucune autre possibilité.
+ */
+export const pickReplacementFriendFoe = (
+	battles: Battle[],
+	index: number,
+	kind: FriendFoeKind,
+	ownedExpansions: ReadonlySet<Expansion>,
+	random: Random = secureRandom,
+): FriendFoe | null => {
+	const all = kind === "friend" ? allFriends : allFoes;
+	const owned = all.filter((item) =>
+		isExpansionOwned(item.expansion, ownedExpansions),
+	);
+	const current = battles[index]?.[kind]?.id;
+	const others = (owned.length > 0 ? owned : all).filter(
+		(item) => item.id !== current,
+	);
+	const used = new Set(battles.map((battle) => battle[kind]?.id));
+	const fresh = others.filter((item) => !used.has(item.id));
+	const pool = fresh.length > 0 ? fresh : others;
+	return pool.length > 0 ? pickRandomItem(pool, random) : null;
 };
 
 export const buildExpedition = (
