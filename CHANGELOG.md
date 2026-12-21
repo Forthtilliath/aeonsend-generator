@@ -2,6 +2,16 @@
 
 Les changements notables de l'application. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/) : le numéro affiché en bas de l'app est celui de `package.json`.
 
+## [Non publié]
+
+### Ajouté
+
+- Page « Contenu des boîtes » (icône en haut à gauche, ou lien dans l'onglet Boîtes des réglages) : nombre de mages, de Némésis et de cartes de chaque boîte, puis le détail d'une boîte, avec ce qu'il reste à saisir (plateau, départ ou cartes d'un mage, illustration d'une Némésis).
+
+### Modifié
+
+- Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
+
 ## [1.0.0] - 2026-12-21
 
 Première version numérotée. Elle reprend tout ce qui existait jusque-là.
