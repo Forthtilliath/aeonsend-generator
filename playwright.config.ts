@@ -68,7 +68,9 @@ export default defineConfig({
 			timeout: 180_000,
 		},
 		{
-			command: "bun run dev --port 5174 --strictPort",
+			// --bypass-lock : Vite refuse sinon de démarrer si un `bun run dev`
+			// tourne déjà (port 5173) pour ce projet.
+			command: "bun run dev --port 5174 --strictPort --bypass-lock",
 			url: `${DEV_URL}/gallery.html`,
 			reuseExistingServer: !CI,
 			timeout: 60_000,
