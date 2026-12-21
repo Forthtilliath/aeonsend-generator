@@ -1,6 +1,7 @@
 # Miroir de main vers GitHub, après chaque fusion validée par la CI Gitea.
 # Modèle : asks/nas/modeles/gitea-workflows/miroir-github.yml.
-# Secret requis dans Gitea : GH_DEPLOY_KEY (clé de déploiement GitHub avec écriture).
+# Secrets requis dans Gitea : GH_DEPLOY_KEY (clé de déploiement GitHub avec écriture),
+# VERCEL_TOKEN (suivi du déploiement de production).
 # Envoi SANS --force : si GitHub a divergé, l'envoi échoue au lieu d'écraser.
 
 name: Miroir GitHub
@@ -57,5 +58,10 @@ jobs:
 
       # Vercel déploie main depuis GitHub : le job échoue (et Gitea le signale)
       # si ce déploiement échoue. Rien n'est annulé : main est déjà à jour.
+      # API Vercel plutôt que GitHub : une erreur d'accès y échoue franchement.
       - name: Attendre le déploiement Vercel
-        run: cd repo && bun scripts/wait-vercel.ts "$GITHUB_REPO" "$(git rev-parse HEAD)"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT: aeonsend-generator
+          VERCEL_SCOPE: slug=forthtilliaths-projects
+        run: cd repo && bun scripts/wait-vercel.ts "$(git rev-parse HEAD)"

@@ -26,6 +26,15 @@ export type Deployment = {
 	readyStateReason?: string;
 };
 
+/** Déploiement tel que le liste GET /v7/deployments (`uid` au lieu d'`id`). */
+export type ListedDeployment = {
+	uid: string;
+	url: string | null;
+	readyState?: ReadyState;
+	state?: ReadyState;
+	errorMessage?: string | null;
+};
+
 type ApiError = { code?: string; message?: string; missing?: unknown };
 
 export class VercelApiError extends Error {
@@ -109,6 +118,23 @@ export class VercelClient {
 		return (await this.#request(
 			`/v13/deployments/${encodeURIComponent(id)}`,
 		)) as Deployment;
+	}
+
+	/** Déploiements de production d'un commit, du plus récent au plus ancien. */
+	async listProductionDeployments(
+		project: string,
+		sha: string,
+	): Promise<ListedDeployment[]> {
+		const query = new URLSearchParams({
+			projectId: project,
+			sha,
+			target: "production",
+			limit: "5",
+		});
+		const { deployments } = (await this.#request("/v7/deployments", {
+			query: query.toString(),
+		})) as { deployments?: unknown };
+		return Array.isArray(deployments) ? deployments : [];
 	}
 
 	/** Lignes du journal de build (sans suivi en direct). */
