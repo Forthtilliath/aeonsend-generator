@@ -1,5 +1,9 @@
-import { Settings } from "lucide-react";
+import { Library, Settings } from "lucide-react";
+import { BOXES_ROUTE } from "../../hooks/useHashRoute";
 import { BreachSigil } from "../ui/BreachSigil";
+
+const CORNER_BUTTON =
+	"absolute top-4 md:top-6 p-2 rounded-full text-bone-300 hover:text-aether-300 border border-transparent hover:border-aether-600/60 transition-colors";
 
 interface AppHeaderProps {
 	onOpenSettings: () => void;
@@ -8,10 +12,18 @@ interface AppHeaderProps {
 /** En-tête : le sceau des brèches, en emblème au-dessus du titre. */
 export const AppHeader = ({ onOpenSettings }: AppHeaderProps) => (
 	<header className="relative text-center pt-6 pb-2 md:pt-10">
+		<a
+			href={BOXES_ROUTE}
+			className={`left-0 ${CORNER_BUTTON}`}
+			aria-label="Contenu des boîtes"
+			title="Contenu des boîtes"
+		>
+			<Library className="w-6 h-6" />
+		</a>
 		<button
 			type="button"
 			onClick={onOpenSettings}
-			className="absolute top-4 right-0 md:top-6 p-2 rounded-full text-bone-300 hover:text-aether-300 border border-transparent hover:border-aether-600/60 transition-colors"
+			className={`right-0 ${CORNER_BUTTON}`}
 			aria-label="Réglages"
 			title="Réglages"
 		>

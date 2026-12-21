@@ -1,0 +1,107 @@
+import { EXPANSION_WAVES, isStandalone } from "../../data/expansions";
+import type { Expansion } from "../../types";
+import type { BoxContents } from "../../utils/boxContents";
+
+interface BoxOverviewProps {
+	boxes: BoxContents[];
+	selected: Expansion;
+	onSelect: (expansion: Expansion) => void;
+}
+
+const waveOf = (expansion: Expansion): string =>
+	EXPANSION_WAVES.find(
+		(wave) =>
+			wave.standalone === expansion || wave.expansions.includes(expansion),
+	)?.label ?? "Hors vague";
+
+/** Un zéro saute aux yeux : élément peut-être oublié dans les données. */
+const Count = ({ value }: { value: number }) => (
+	<td
+		className={`px-2 py-1.5 text-right tabular-nums ${value === 0 ? "text-ember-300" : "text-bone-200"}`}
+	>
+		{value}
+	</td>
+);
+
+/** Nombre de mages, de Némésis et de cartes du marché de chaque boîte. */
+export const BoxOverview = ({
+	boxes,
+	selected,
+	onSelect,
+}: BoxOverviewProps) => {
+	// Lignes groupées par vague, dans l'ordre de sortie.
+	const groups = new Map<string, BoxContents[]>();
+	for (const box of boxes) {
+		const wave = waveOf(box.expansion);
+		groups.set(wave, [...(groups.get(wave) ?? []), box]);
+	}
+	return (
+		<div className="rune-panel p-2 md:p-4 overflow-x-auto">
+			<table className="w-full text-sm">
+				<caption className="sr-only">
+					Nombre d'éléments par boîte ; un nom ouvre le détail de la boîte
+				</caption>
+				<thead>
+					<tr className="text-xs uppercase tracking-wider text-bone-400">
+						<th scope="col" className="px-2 py-1.5 text-left font-normal">
+							Boîte
+						</th>
+						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+							Mages
+						</th>
+						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+							Némésis
+						</th>
+						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+							Cartes
+						</th>
+					</tr>
+				</thead>
+				{[...groups].map(([wave, rows]) => (
+					<tbody key={wave} className="border-t border-abyss-700/70">
+						<tr>
+							<th
+								scope="rowgroup"
+								colSpan={4}
+								className="px-2 pt-2 pb-1 text-left font-display text-xs text-aether-300/80"
+							>
+								{wave}
+							</th>
+						</tr>
+						{rows.map((box) => (
+							<tr
+								key={box.expansion}
+								className={
+									box.expansion === selected ? "bg-aether-500/10" : undefined
+								}
+							>
+								<th scope="row" className="px-2 py-0.5 text-left font-normal">
+									<button
+										type="button"
+										onClick={() => onSelect(box.expansion)}
+										aria-current={box.expansion === selected || undefined}
+										className={`text-left underline-offset-2 hover:underline ${
+											box.expansion === selected
+												? "text-aether-200"
+												: "text-bone-100"
+										} ${isStandalone(box.expansion) ? "font-bold" : ""}`}
+									>
+										{isStandalone(box.expansion) && (
+											<span aria-hidden="true" className="text-aether-400">
+												◆{" "}
+											</span>
+										)}
+										{box.expansion}
+									</button>
+								</th>
+								<Count value={box.mages.length} />
+								<Count value={box.nemeses.length} />
+								<Count value={box.cardCount} />
+							</tr>
+						))}
+					</tbody>
+				))}
+			</table>
+		</div>
+	);
+};

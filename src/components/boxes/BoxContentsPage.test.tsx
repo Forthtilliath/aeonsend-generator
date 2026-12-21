@@ -1,0 +1,40 @@
+import { describe, expect, test } from "bun:test";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { BoxContentsPage } from "./BoxContentsPage";
+
+const detail = () => document.getElementById("box-detail") as HTMLElement;
+const detailTitle = () =>
+	document.getElementById("box-detail-title")?.textContent;
+
+describe("BoxContentsPage", () => {
+	test("affiche Aeon's End par défaut, puis la boîte choisie", async () => {
+		const user = userEvent.setup();
+		render(<BoxContentsPage />);
+		expect(detailTitle()).toBe("Aeon's End");
+
+		await user.click(screen.getByRole("button", { name: "Les Parias" }));
+		expect(detailTitle()).toBe("Les Parias");
+		expect(
+			screen
+				.getByRole("button", { name: "Les Parias" })
+				.getAttribute("aria-current"),
+		).toBe("true");
+	});
+
+	test("une boîte vide le dit, une carte s'agrandit", async () => {
+		const user = userEvent.setup();
+		render(<BoxContentsPage />);
+		await user.click(screen.getByRole("button", { name: "Legacy" }));
+		expect(
+			within(detail()).getAllByText("Aucun dans cette boîte.").length,
+		).toBe(2);
+
+		const card = within(detail())
+			.getAllByRole("button")
+			.find((button) => button.textContent?.includes("éther"));
+		if (!card) throw new Error("aucune carte dans Legacy");
+		await user.click(card);
+		expect(screen.getByRole("dialog")).toBeTruthy();
+	});
+});
