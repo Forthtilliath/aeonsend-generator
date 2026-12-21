@@ -109,9 +109,14 @@ const FormExpedition: FC = () => {
 	const handleGenerate = (): void => {
 		generate(setup, market.marketConfig);
 		setTimeout(() => {
-			document
-				.getElementById("expedition-results")
-				?.scrollIntoView({ behavior: "smooth", block: "start" });
+			// Défilement animé, sauf si le système demande de réduire les animations.
+			const reduceMotion = window.matchMedia?.(
+				"(prefers-reduced-motion: reduce)",
+			).matches;
+			document.getElementById("expedition-results")?.scrollIntoView({
+				behavior: reduceMotion ? "auto" : "smooth",
+				block: "start",
+			});
 		}, 100);
 	};
 
