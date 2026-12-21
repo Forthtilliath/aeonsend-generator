@@ -6,6 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Boîte non officielle « Forth – Les Aventuriers » (✦, après les vagues) : 3 mages inventés (Forth, Lyra, Nathalia) et 11 amis et 11 ennemis inventés. Non cochée par défaut ; cochez-la dans l'onglet Boîtes pour les tirer.
 - Page « Contenu des boîtes » (icône en haut à gauche, ou lien dans l'onglet Boîtes des réglages) : nombre de mages, de Némésis et de cartes de chaque boîte, puis le détail d'une boîte, avec ce qu'il reste à saisir (plateau, départ ou cartes d'un mage, illustration d'une Némésis).
 
 - Réglage « Cartes promo » (onglet Cartes) : les 24 cartes promo restent rangées dans la boîte de leur vague, mais ne sont tirées que si on l'active. Désactivé par défaut. La page « Contenu des boîtes » les marque et les compte à part (« 27 +1 »).
