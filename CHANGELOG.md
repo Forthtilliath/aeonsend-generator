@@ -26,6 +26,10 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 - Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
 
+### Sécurité
+
+- Trusted Types imposés par la CSP : le navigateur refuse toute injection de HTML ou de script construite à partir d'une chaîne. Seule l'URL du service worker est autorisée.
+
 ## [1.0.0] - 2026-12-21
 
 Première version numérotée. Elle reprend tout ce qui existait jusque-là.
