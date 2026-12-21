@@ -6,18 +6,26 @@ import { defineConfig } from "@playwright/test";
  *   de production (CSP comprise, cf. vite.config.ts) et son service worker.
  * - La galerie des cartes (gallery.html) n'existe qu'en développement : elle
  *   est servie par `vite` sur un second port.
- * Captures de référence : e2e/__screenshots__, à régénérer après un changement
- * visuel voulu avec `bun run test:e2e --update-snapshots`.
+ * Captures de référence : e2e/__screenshots__, une série par système (suffixe
+ * `-win32`, `-linux`). Après un changement visuel voulu : `bun run test:e2e
+ * --update-snapshots` en local (Windows), et le workflow manuel « Captures
+ * Linux » (.gitea/workflows/captures-linux.yml) pour celles de la CI.
+ * En CI (runner Gitea du NAS, Alpine) : le Chromium d'Alpine
+ * (PLAYWRIGHT_CHROMIUM_EXECUTABLE), celui de Playwright ne tournant pas sous
+ * musl ; un seul worker (conteneur limité à 1 Go) ; build déjà fait par une
+ * étape précédente.
  */
 const PREVIEW_URL = "http://localhost:4173";
 const DEV_URL = "http://localhost:5174";
 const CI = !!process.env.CI;
+const CHROMIUM_PATH = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 
 export default defineConfig({
 	testDir: "e2e",
 	// Suffixe propre à Playwright : `bun test` ignore ces fichiers.
 	testMatch: "**/*.e2e.ts",
 	fullyParallel: true,
+	workers: CI ? 1 : undefined,
 	forbidOnly: CI,
 	reporter: CI ? "line" : [["list"], ["html", { open: "never" }]],
 	snapshotPathTemplate:
@@ -35,6 +43,7 @@ export default defineConfig({
 		// tests : seul le test hors ligne l'active.
 		serviceWorkers: "block",
 		trace: "retain-on-failure",
+		launchOptions: CHROMIUM_PATH ? { executablePath: CHROMIUM_PATH } : {},
 	},
 	projects: [
 		{
@@ -53,7 +62,7 @@ export default defineConfig({
 	],
 	webServer: [
 		{
-			command: "bun run build && bun run preview --port 4173 --strictPort",
+			command: `${CI ? "" : "bun run build && "}bun run preview --port 4173 --strictPort`,
 			url: PREVIEW_URL,
 			reuseExistingServer: !CI,
 			timeout: 180_000,
