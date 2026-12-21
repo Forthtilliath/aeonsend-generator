@@ -1,0 +1,9 @@
+/* Plateau d'ami ou d'ennemi dans la page « Contenu des boîtes ». */
+.friend-foe .card-text {
+	font-size: 0.875rem;
+	color: var(--color-bone-200);
+}
+
+.friend-foe .card-text__aether {
+	color: var(--color-aether-300);
+}

@@ -25,7 +25,7 @@ const toSupply = (card: TypedCard): SupplyCard => ({
 
 /**
  * Page « Contenu des boîtes » : ce que chaque boîte apporte (mages, Némésis,
- * cartes du marché) et ce qu'il reste à saisir, pour vérifier les données.
+ * amis et ennemis, cartes du marché) et ce qu'il reste à saisir, pour vérifier les données.
  */
 export const BoxContentsPage = () => {
 	const boxes = useMemo(() => listBoxes().map(getBoxContents), []);
@@ -60,7 +60,7 @@ export const BoxContentsPage = () => {
 					Contenu des boîtes
 				</h1>
 				<p className="mt-2 text-center font-lore italic text-bone-300">
-					Mages, Némésis et cartes du marché de chaque boîte.
+					Mages, Némésis, amis et ennemis, et cartes du marché de chaque boîte.
 				</p>
 			</header>
 

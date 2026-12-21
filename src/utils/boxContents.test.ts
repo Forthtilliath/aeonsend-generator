@@ -1,8 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import { allCards, allMages, allNemeses } from "../data/catalog";
 import { ALL_EXPANSIONS } from "../data/expansions";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import type { Mage } from "../types";
-import { getBoxContents, getMageGaps, listBoxes } from "./boxContents";
+import {
+	getBoxContents,
+	getFriendFoeGaps,
+	getMageGaps,
+	listBoxes,
+} from "./boxContents";
 
 describe("boxContents", () => {
 	test("chaque élément du jeu apparaît dans une et une seule boîte listée", () => {
@@ -16,6 +22,26 @@ describe("boxContents", () => {
 		expect(total((b) => b.cardCount)).toBe(
 			allCards.gems.length + allCards.relics.length + allCards.spells.length,
 		);
+		expect(total((b) => b.friends.length)).toBe(allFriends.length);
+		expect(total((b) => b.foes.length)).toBe(allFoes.length);
+	});
+
+	test("amis et ennemis rattachés à leur boîte (Le Commencement : 4 et 4)", () => {
+		const box = getBoxContents("Le Commencement");
+		expect(box.friends.map((f) => f.nameEn)).toEqual([
+			"Adelheim, the Blacksmith",
+			"Dalana, the Healer",
+			"Fawn, the Alchemist",
+			"Myrna, the Scholar",
+		]);
+		expect(box.foes).toHaveLength(4);
+		expect(getBoxContents("Aeon's End").friends).toEqual([]);
+	});
+
+	test("manque d'un ami ou d'un ennemi : textes de ses cartes", () => {
+		const [friend] = allFriends;
+		if (!friend) throw new Error("aucun ami");
+		expect(getFriendFoeGaps(friend)).toEqual(["textes des cartes"]);
 	});
 
 	test("boîtes dans l'ordre des vagues, « Inconnue » à la fin si utilisée", () => {

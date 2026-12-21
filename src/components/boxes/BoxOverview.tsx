@@ -31,7 +31,27 @@ const Count = ({ value, extra = 0 }: { value: number; extra?: number }) => (
 	</td>
 );
 
-/** Nombre de mages, de Némésis et de cartes du marché de chaque boîte. */
+/** Amis et ennemis : la plupart des boîtes n'en ont pas, un zéro est normal. */
+const FriendFoeCount = ({
+	friends,
+	foes,
+}: {
+	friends: number;
+	foes: number;
+}) => (
+	<td className="px-2 py-1.5 text-right tabular-nums text-bone-200">
+		{friends + foes === 0 ? (
+			<span className="text-bone-500">
+				<span aria-hidden="true">–</span>
+				<span className="sr-only">aucun</span>
+			</span>
+		) : (
+			`${friends}/${foes}`
+		)}
+	</td>
+);
+
+/** Nombre de mages, de Némésis, d'amis et ennemis et de cartes de chaque boîte. */
 export const BoxOverview = ({
 	boxes,
 	selected,
@@ -61,6 +81,11 @@ export const BoxOverview = ({
 							Némésis
 						</th>
 						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+							<abbr title="Amis / ennemis" className="no-underline">
+								A/E
+							</abbr>
+						</th>
+						<th scope="col" className="px-2 py-1.5 text-right font-normal">
 							Cartes
 						</th>
 					</tr>
@@ -70,7 +95,7 @@ export const BoxOverview = ({
 						<tr>
 							<th
 								scope="rowgroup"
-								colSpan={4}
+								colSpan={5}
 								className="px-2 pt-2 pb-1 text-left font-display text-xs text-aether-300/80"
 							>
 								{wave}
@@ -104,6 +129,10 @@ export const BoxOverview = ({
 								</th>
 								<Count value={box.mages.length} />
 								<Count value={box.nemeses.length} />
+								<FriendFoeCount
+									friends={box.friends.length}
+									foes={box.foes.length}
+								/>
 								<Count
 									value={box.cardCount - box.promoCount}
 									extra={box.promoCount}

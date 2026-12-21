@@ -10,6 +10,8 @@ import {
 import { formatNemesisLife } from "../../utils/helpers";
 import { isPromoCard } from "../../utils/promoCards";
 import { SectionTitle } from "../ui/SectionTitle";
+import { Gaps } from "./BoxGaps";
+import { FriendFoeList } from "./FriendFoeList";
 
 interface BoxDetailProps {
 	box: BoxContents;
@@ -25,14 +27,6 @@ const CARD_GROUPS: { type: CardType; label: string }[] = [
 
 const ITEM_BUTTON =
 	"w-full text-left rounded-[3px] border border-abyss-600 bg-abyss-850/60 px-3 py-2 transition-colors hover:border-aether-600";
-
-/** Données encore absentes, pour repérer ce qu'il reste à saisir. */
-const Gaps = ({ gaps }: { gaps: string[] }) =>
-	gaps.length > 0 ? (
-		<span className="block text-xs text-ember-300">
-			Manque : {gaps.join(", ")}
-		</span>
-	) : null;
 
 const Section = ({
 	title,
@@ -61,7 +55,10 @@ const Section = ({
 	</section>
 );
 
-/** Mages, Némésis et cartes du marché d'une boîte, avec ce qu'il manque. */
+/**
+ * Mages, Némésis, amis et ennemis, et cartes du marché d'une boîte, avec ce
+ * qu'il manque.
+ */
 export const BoxDetail = ({
 	box,
 	onMageClick,
@@ -132,6 +129,15 @@ export const BoxDetail = ({
 				))}
 			</ul>
 		</Section>
+
+		{box.friends.length + box.foes.length > 0 && (
+			<Section
+				title="Amis et ennemis"
+				count={box.friends.length + box.foes.length}
+			>
+				<FriendFoeList items={[...box.friends, ...box.foes]} />
+			</Section>
+		)}
 
 		<Section
 			title="Cartes du marché"

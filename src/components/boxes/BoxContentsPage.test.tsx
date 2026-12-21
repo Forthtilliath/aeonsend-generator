@@ -37,4 +37,19 @@ describe("BoxContentsPage", () => {
 		await user.click(card);
 		expect(screen.getByRole("dialog")).toBeTruthy();
 	});
+
+	test("amis et ennemis : absents d'une boîte qui n'en a pas, dépliables sinon", async () => {
+		const user = userEvent.setup();
+		render(<BoxContentsPage />);
+		expect(within(detail()).queryByText(/Amis et ennemis/)).toBeNull();
+
+		await user.click(screen.getByRole("button", { name: "Le Commencement" }));
+		expect(within(detail()).getByText(/Amis et ennemis/)).toBeTruthy();
+		const summary = within(detail()).getByText("Adelheim, le Forgeron");
+		const item = summary.closest("details");
+		expect(item?.open).toBe(false);
+		await user.click(summary);
+		expect(item?.open).toBe(true);
+		expect(within(detail()).getByText("Adelheim, the Blacksmith")).toBeTruthy();
+	});
 });

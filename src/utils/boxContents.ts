@@ -1,8 +1,16 @@
 import { getMageBoard, getNemesisArt } from "../data/artwork";
 import { allCards, allMages, allNemeses } from "../data/catalog";
 import { ALL_EXPANSIONS } from "../data/expansions";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import { MAGE_CARDS } from "../data/mageCards";
-import type { Card, CardType, Expansion, Mage, Nemesis } from "../types";
+import type {
+	Card,
+	CardType,
+	Expansion,
+	FriendFoe,
+	Mage,
+	Nemesis,
+} from "../types";
 import { isPromoCard } from "./promoCards";
 
 /** Carte du marché avec son type (les fichiers de cartes les rangent par type). */
@@ -15,6 +23,8 @@ export interface BoxContents {
 	expansion: Expansion;
 	mages: Mage[];
 	nemeses: Nemesis[];
+	friends: FriendFoe[];
+	foes: FriendFoe[];
 	cards: Record<CardType, TypedCard[]>;
 	cardCount: number;
 	/** Dont cartes promo (rangées dans la boîte, absentes de son contenu officiel). */
@@ -49,6 +59,8 @@ export const getBoxContents = (expansion: Expansion): BoxContents => {
 		nemeses: ALL_NEMESES.filter(
 			(nemesis) => nemesis.expansion === expansion,
 		).sort((a, b) => a.tier - b.tier || byName(a, b)),
+		friends: allFriends.filter((friend) => friend.expansion === expansion),
+		foes: allFoes.filter((foe) => foe.expansion === expansion),
 		cards,
 		cardCount: cards.gem.length + cards.relic.length + cards.spell.length,
 		promoCount: Object.values(cards)
@@ -62,9 +74,13 @@ export const getBoxContents = (expansion: Expansion): BoxContents => {
  * encore de boîte attribuée (Némésis non confirmées) : à compléter.
  */
 export const listBoxes = (): Expansion[] => {
-	const unknown = [...allMages, ...ALL_NEMESES, ...TYPED_CARDS].some(
-		(item) => item.expansion === "Inconnue",
-	);
+	const unknown = [
+		...allMages,
+		...ALL_NEMESES,
+		...allFriends,
+		...allFoes,
+		...TYPED_CARDS,
+	].some((item) => item.expansion === "Inconnue");
 	return unknown ? [...ALL_EXPANSIONS, "Inconnue"] : [...ALL_EXPANSIONS];
 };
 
@@ -79,3 +95,7 @@ export const getMageGaps = (mage: Mage): string[] => [
 /** Données encore absentes pour une Némésis : illustration du plateau. */
 export const getNemesisGaps = (nemesis: Nemesis): string[] =>
 	getNemesisArt(nemesis.id) ? [] : ["illustration"];
+
+/** Données encore absentes pour un ami ou un ennemi : texte de ses cartes. */
+export const getFriendFoeGaps = (friendFoe: FriendFoe): string[] =>
+	friendFoe.deck.every((card) => card.description) ? [] : ["textes des cartes"];
