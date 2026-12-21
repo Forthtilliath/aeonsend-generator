@@ -6,6 +6,9 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Relance de l'ami ou de l'ennemi d'un affrontement (bouton à côté de chacun, annulable quelques secondes). L'histoire les cite désormais avant chaque affrontement, export texte compris.
+- Lien « … sur le wiki » vers la page anglaise d'une carte, d'un mage, d'une Némésis, d'un ami ou d'un ennemi, et pastille « traduction maison » ou « création » dans leurs fiches.
+- La carte agrandie indique sa boîte. Au survol sur ordinateur, une carte du marché affiche sa boîte, et un mage sa boîte et son pouvoir.
 - Campagne de 5 affrontements (vague 9, Beyond the Breach) : après les paliers 1 à 4, un boss tiré parmi les 19 Némésis prévues pour le 5e affrontement, sans reprendre une Némésis déjà affrontée. Les règles supplémentaires de sa carte de tirage restent à appliquer à la table.
 - Boîte non officielle « Forth – Les Aventuriers » (✦, après les vagues) : 3 mages inventés (Forth, Lyra, Nathalia) et 11 amis et 11 ennemis inventés. Non cochée par défaut ; cochez-la dans l'onglet Boîtes pour les tirer.
 - Page « Contenu des boîtes » (icône en haut à gauche, ou lien dans l'onglet Boîtes des réglages) : nombre de mages, de Némésis et de cartes de chaque boîte, puis le détail d'une boîte, avec ce qu'il reste à saisir (plateau, départ ou cartes d'un mage, illustration d'une Némésis).
