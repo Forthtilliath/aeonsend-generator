@@ -1,0 +1,79 @@
+# Captures de référence Linux des tests Playwright, sur le runner du NAS.
+# Elles ne peuvent être produites qu'ici (Chromium d'Alpine et polices de
+# l'image) : à lancer à la main sur la branche d'une PR qui change l'affichage,
+# AVANT d'ouvrir la PR ou de pousser une dernière fois.
+#   tea actions workflows dispatch captures-linux.yml --ref <branche>
+# Le job régénère les captures `-linux`, puis les commite sur la branche s'il y a
+# du nouveau. Un commit poussé par le jeton du workflow ne relance pas la CI :
+# récupérer le commit en local (git pull --rebase) avant le push suivant.
+# Lancement réservé aux comptes qui ont l'écriture sur le dépôt ; refusé sur main.
+
+name: Captures Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  captures:
+    name: captures
+    runs-on: nas-host
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Récupérer la branche
+        env:
+          TOKEN: ${{ secrets.GITEA_TOKEN }}
+          SERVER: ${{ github.server_url }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          case "$REF" in
+            refs/heads/main) echo "À lancer sur une branche de travail, pas sur main." >&2; exit 1 ;;
+            refs/heads/*) ;;
+            *) echo "Référence inattendue : $REF (branche attendue)." >&2; exit 1 ;;
+          esac
+          rm -rf repo && mkdir repo && cd repo
+          git init -q
+          git remote add origin "${SERVER%/}/${REPO}.git"
+          AUTH="Authorization: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraHeader="$AUTH" fetch -q --no-tags origin "+${REF}:refs/ci/head"
+          git checkout -q --detach refs/ci/head
+          git log --oneline -1
+
+      # --ignore-scripts : les scripts d'installation des dépendances ne s'exécutent pas
+      # (runner partagé entre plusieurs projets).
+      - name: Dépendances
+        run: cd repo && bun install --frozen-lockfile --ignore-scripts
+
+      - name: Build
+        run: cd repo && bun run build
+
+      # Tous les tests e2e tournent : un échec autre qu'une capture (axe, CSP,
+      # parcours) arrête le job, et rien n'est commité.
+      - name: Captures de référence
+        env:
+          CI: "true"
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/chromium-browser
+        run: cd repo && bun run test:e2e --update-snapshots
+
+      - name: Commiter les captures sur la branche
+        env:
+          TOKEN: ${{ secrets.GITEA_TOKEN }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          cd repo
+          git add -- 'e2e/__screenshots__/*-linux.png'
+          if git diff --cached --quiet; then
+            echo "Captures Linux déjà à jour : rien à commiter."
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="Gitea Actions" -c user.email="actions@noreply.localhost" \
+            commit -q -m "test: update linux visual snapshots"
+          AUTH="Authorization: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          # Sans --force : si la branche a bougé entre-temps, l'envoi échoue.
+          git -c http.extraHeader="$AUTH" push -q origin "HEAD:${REF}"
