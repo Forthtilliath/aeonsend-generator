@@ -19,9 +19,7 @@ export type TextToken =
 	| { kind: "aether"; amount?: string };
 
 export type TextBlock =
-	| { kind: "line"; tokens: TextToken[] }
-	| { kind: "or" }
-	| { kind: "rule" };
+	{ kind: "line"; tokens: TextToken[] } | { kind: "or" } | { kind: "rule" };
 
 /** Mot-clé en tête de texte, porté par un champ de la carte. */
 export interface CardKeyword {
