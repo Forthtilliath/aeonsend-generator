@@ -1,4 +1,5 @@
 import type { BattleCount } from "../data/campaign";
+import type { FriendFoe } from "./friendFoe";
 import type { Tuple } from "./helpers";
 
 export type { FriendFoe, FriendFoeCard, FriendFoeKind } from "./friendFoe";
@@ -226,6 +227,9 @@ export interface Battle {
 	nemesis: Nemesis;
 	/** Mages tirés pour cet affrontement (joueurs + mages en trop). */
 	mages: Mage[];
+	/** Ami et ennemi tirés, quand le réglage « Amis et ennemis » est actif. */
+	friend?: FriendFoe;
+	foe?: FriendFoe;
 	supply: SupplyCard[];
 	remainingResets: number;
 	remainingRerolls: number;
@@ -261,6 +265,8 @@ export interface SetupConfig {
 	removeExcess: boolean;
 	/** Xaxos : Paria défend à la place de Gravehold (cartes `requiresXaxos` permises). */
 	xaxosOutcast: boolean;
+	/** Tire un ami et un ennemi par affrontement (module du Commencement). */
+	friendsFoes: boolean;
 }
 
 export interface MarketTemplate {

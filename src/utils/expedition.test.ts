@@ -1,9 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import { ALL_EXPANSIONS } from "../data/expansions";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import { marketTemplates } from "../data/marketTemplates";
 import { at } from "../testing/at";
 import type { SetupConfig } from "../types";
-import { buildExpedition, drawMages, getTiers } from "./expedition";
+import {
+	buildExpedition,
+	drawFriendFoes,
+	drawMages,
+	getTiers,
+} from "./expedition";
 
 const owned = new Set(ALL_EXPANSIONS);
 const market = marketTemplates.get("balanced")?.config ?? [];
@@ -17,6 +23,7 @@ const setup: SetupConfig = {
 	cardRerolls: 3,
 	removeExcess: true,
 	xaxosOutcast: false,
+	friendsFoes: false,
 };
 
 describe("getTiers", () => {
@@ -26,7 +33,63 @@ describe("getTiers", () => {
 	});
 });
 
+describe("drawFriendFoes", () => {
+	test("un par affrontement, sans doublon, dans les boîtes possédées", () => {
+		const { drawn, fallback, repeated } = drawFriendFoes(
+			allFriends,
+			4,
+			new Set(["Le Commencement"]),
+		);
+		expect(drawn).toHaveLength(4);
+		expect(new Set(drawn.map((f) => f.id)).size).toBe(4);
+		expect(drawn.every((f) => f.expansion === "Le Commencement")).toBe(true);
+		expect(fallback).toBe(false);
+		expect(repeated).toBe(false);
+	});
+
+	test("vivier trop petit : les mêmes reviennent, et c'est signalé", () => {
+		const { drawn, repeated } = drawFriendFoes(
+			allFoes,
+			4,
+			new Set(["The Caverns"]),
+		);
+		expect(drawn.map((f) => f.id)).toEqual(Array(4).fill("the-storm"));
+		expect(repeated).toBe(true);
+	});
+
+	test("aucune boîte qui en contient : tirés parmi toutes, et c'est signalé", () => {
+		const { drawn, fallback } = drawFriendFoes(
+			allFriends,
+			1,
+			new Set(["Aeon's End"]),
+		);
+		expect(drawn).toHaveLength(1);
+		expect(fallback).toBe(true);
+	});
+});
+
 describe("buildExpedition", () => {
+	test("amis et ennemis : un de chaque par affrontement si le réglage est actif", () => {
+		const off = buildExpedition(setup, market, owned).expedition;
+		expect(off.battles.some((b) => b.friend || b.foe)).toBe(false);
+
+		const on = buildExpedition({ ...setup, friendsFoes: true }, market, owned);
+		for (const battle of on.expedition.battles) {
+			expect(battle.friend?.kind).toBe("friend");
+			expect(battle.foe?.kind).toBe("foe");
+		}
+		expect(on.warnings).toEqual([]);
+	});
+
+	test("amis et ennemis absents des boîtes cochées : avertissement", () => {
+		const { warnings } = buildExpedition(
+			{ ...setup, friendsFoes: true },
+			market,
+			new Set(["Aeon's End"]),
+		);
+		expect(warnings.some((w) => w.includes("Aucun ami ou ennemi"))).toBe(true);
+	});
+
 	test("campaign: one nemesis per tier, in order", () => {
 		const { expedition } = buildExpedition(setup, market, owned);
 		expect(expedition.battles.map((b) => b.nemesis.tier)).toEqual([1, 2, 3, 4]);

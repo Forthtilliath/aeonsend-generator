@@ -1,10 +1,12 @@
 import { randomId, shuffle } from "@forthtilliath/ts-kit";
 import { CAMPAIGN_LENGTH } from "../data/campaign";
 import { allMages, allNemeses as nemeses } from "../data/catalog";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import type {
 	Battle,
 	Expansion,
 	Expedition,
+	FriendFoe,
 	Mage,
 	MarketCondition,
 	Nemesis,
@@ -58,6 +60,29 @@ export const drawMages = (
 	};
 };
 
+/**
+ * Tire un ami (ou un ennemi) par affrontement parmi les boîtes possédées, sans
+ * doublon tant que le vivier suffit : au-delà, le tirage recommence au début du
+ * vivier mélangé (`repeated`). S'il n'y en a aucun, pioche dans toutes les
+ * boîtes et le signale (`fallback`).
+ */
+export const drawFriendFoes = (
+	pool: FriendFoe[],
+	count: number,
+	ownedExpansions: ReadonlySet<Expansion>,
+): { drawn: FriendFoe[]; fallback: boolean; repeated: boolean } => {
+	const owned = pool.filter((item) =>
+		isExpansionOwned(item.expansion, ownedExpansions),
+	);
+	const fallback = owned.length === 0;
+	const source = shuffle(fallback ? pool : owned, secureRandom);
+	const drawn = Array.from(
+		{ length: Math.max(0, count) },
+		(_, i) => source[i % source.length],
+	).filter((item): item is FriendFoe => item !== undefined);
+	return { drawn, fallback, repeated: count > source.length };
+};
+
 export const buildExpedition = (
 	setup: SetupConfig,
 	marketConfig: MarketCondition[],
@@ -68,17 +93,28 @@ export const buildExpedition = (
 	const missingTiers: Tier[] = [];
 	const wanted = setup.numPlayers + setup.extraMages;
 	let magesFallback = false;
+	const tiers = getTiers(setup);
+	const friends = setup.friendsFoes
+		? drawFriendFoes(allFriends, tiers.length, ownedExpansions)
+		: null;
+	const foes = setup.friendsFoes
+		? drawFriendFoes(allFoes, tiers.length, ownedExpansions)
+		: null;
 
-	const battles: Battle[] = getTiers(setup).map((tier, index) => {
+	const battles: Battle[] = tiers.map((tier, index) => {
 		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions);
 		if (fallback) missingTiers.push(tier);
 		const drawn = drawMages(wanted, ownedExpansions);
 		if (drawn.fallback) magesFallback = true;
+		const friend = friends?.drawn[index];
+		const foe = foes?.drawn[index];
 		return {
 			number: index + 1,
 			tier,
 			nemesis,
 			mages: drawn.mages,
+			...(friend && { friend }),
+			...(foe && { foe }),
 			supply: generateSupply(marketConfig, {
 				ownedExpansions,
 				xaxosOutcast: setup.xaxosOutcast,
@@ -98,6 +134,16 @@ export const buildExpedition = (
 	if (magesFallback) {
 		warnings.push(
 			"Aucun mage dans les boîtes sélectionnées : les mages ont été tirés parmi toutes les boîtes.",
+		);
+	}
+
+	if (friends?.fallback || foes?.fallback) {
+		warnings.push(
+			"Aucun ami ou ennemi dans les boîtes sélectionnées (Le Commencement, The Caverns, The Abyss et vague 9) : ils ont été tirés parmi toutes les boîtes.",
+		);
+	} else if (friends?.repeated || foes?.repeated) {
+		warnings.push(
+			"Pas assez d'amis ou d'ennemis dans les boîtes sélectionnées pour en changer à chaque affrontement : certains reviennent.",
 		);
 	}
 

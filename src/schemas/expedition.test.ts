@@ -20,6 +20,8 @@ const setup: SetupConfig = {
 	cardRerolls: 3,
 	removeExcess: true,
 	xaxosOutcast: false,
+	// Actif : l'aller-retour couvre aussi l'ami et l'ennemi de chaque affrontement.
+	friendsFoes: true,
 };
 const market = marketTemplates.get("balanced")?.config ?? [];
 const { expedition } = buildExpedition(
@@ -55,6 +57,19 @@ describe("expédition enregistrée", () => {
 		expect(json.length).toBeLessThan(12_000);
 	});
 
+	test("expédition sans ami ni ennemi (réglage coupé, ou enregistrée avant) acceptée", () => {
+		expect(
+			accepted(
+				tampered((copy) => {
+					for (const battle of copy.battles) {
+						delete battle.friend;
+						delete battle.foe;
+					}
+				}),
+			),
+		).toBe(true);
+	});
+
 	test("null (aucune expédition) est accepté", () => {
 		expect(accepted(null)).toBe(true);
 	});
@@ -62,6 +77,12 @@ describe("expédition enregistrée", () => {
 	const rejected: Record<string, (copy: StoredExpedition) => void> = {
 		"carte inconnue": (copy) => {
 			at(at(copy.battles, 0).supply, 0).id = "XX99";
+		},
+		"ami inconnu": (copy) => {
+			at(copy.battles, 0).friend = "inconnu";
+		},
+		"ennemi rangé à la place de l'ami": (copy) => {
+			at(copy.battles, 0).friend = at(copy.battles, 0).foe;
 		},
 		"mage inconnu": (copy) => {
 			at(copy.battles, 0).mages[0] = "inconnu";

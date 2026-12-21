@@ -16,6 +16,7 @@ const setup: SetupConfig = {
 	cardRerolls: 1,
 	removeExcess: true,
 	xaxosOutcast: false,
+	friendsFoes: false,
 };
 const market = marketTemplates.get("balanced")?.config ?? [];
 const allOwned = new Set<Expansion>(ALL_EXPANSIONS);

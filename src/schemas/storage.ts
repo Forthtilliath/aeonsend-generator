@@ -109,6 +109,8 @@ export const setupConfigSchema = z.object({
 	removeExcess: z.boolean(),
 	// Absent des réglages enregistrés avant son ajout : Gravehold par défaut.
 	xaxosOutcast: z._default(z.boolean(), false),
+	// Idem : désactivé par défaut.
+	friendsFoes: z._default(z.boolean(), false),
 }) satisfies z.ZodMiniType<SetupConfig>;
 
 const cardKeys = z

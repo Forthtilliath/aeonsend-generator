@@ -62,6 +62,7 @@ const DEFAULT_SETUP: SetupConfig = {
 	cardRerolls: 2,
 	removeExcess: true,
 	xaxosOutcast: false,
+	friendsFoes: false,
 };
 
 const GenExpedition: FC = () => {

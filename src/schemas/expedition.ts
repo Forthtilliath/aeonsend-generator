@@ -1,11 +1,13 @@
 import { z } from "zod/mini";
 import { CAMPAIGN_LENGTH } from "../data/campaign";
 import { allCards, allMages, allNemeses } from "../data/catalog";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import type {
 	Battle,
 	Card,
 	CardType,
 	Expedition,
+	FriendFoe,
 	Mage,
 	Nemesis,
 	SupplyCard,
@@ -30,6 +32,12 @@ const NEMESES = new Map<string, Nemesis>(
 		.map((nemesis) => [nemesis.id, nemesis]),
 );
 
+const byId = (items: FriendFoe[]) =>
+	new Map<string, FriendFoe>(items.map((item) => [item.id, item]));
+// Maps séparées : un ennemi enregistré à la place de l'ami est rejeté.
+const FRIENDS = byId(allFriends);
+const FOES = byId(allFoes);
+
 const knownId = (known: ReadonlyMap<string, unknown>, label: string) =>
 	z.string().check(
 		z.maxLength(80),
@@ -51,6 +59,9 @@ const storedBattleSchema = z.object({
 	mages: z
 		.array(knownId(MAGES, "Mage"))
 		.check(z.minLength(1), z.maxLength(MAX_MAGES)),
+	// Absents quand le réglage « Amis et ennemis » est coupé (et avant son ajout).
+	friend: z.optional(knownId(FRIENDS, "Ami")),
+	foe: z.optional(knownId(FOES, "Ennemi")),
 	supply: z
 		.array(
 			z.object({
@@ -100,6 +111,8 @@ export const toStoredExpedition = (
 		tier: battle.tier,
 		nemesis: battle.nemesis.id,
 		mages: battle.mages.map((mage) => mage.id),
+		...(battle.friend && { friend: battle.friend.id }),
+		...(battle.foe && { foe: battle.foe.id }),
 		supply: battle.supply.map(({ id, position, criteria }) => ({
 			id,
 			position,
@@ -129,6 +142,10 @@ export const fromStoredExpedition = (stored: StoredExpedition): Expedition => ({
 			tier: battle.tier,
 			nemesis: found(NEMESES.get(battle.nemesis), battle.nemesis),
 			mages: battle.mages.map((id) => found(MAGES.get(id), id)),
+			...(battle.friend && {
+				friend: found(FRIENDS.get(battle.friend), battle.friend),
+			}),
+			...(battle.foe && { foe: found(FOES.get(battle.foe), battle.foe) }),
 			supply: battle.supply.map(({ id, position, criteria }): SupplyCard => {
 				const { card, type } = found(CARDS.get(id), id);
 				return { ...card, type, position, criteria };

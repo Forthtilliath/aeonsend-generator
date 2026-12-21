@@ -158,6 +158,16 @@ describe("setupConfigSchema", () => {
 		).toBe(false);
 	});
 
+	test("defaults friendsFoes to false for settings saved before it existed", () => {
+		expect(setupConfigSchema.parse(setup).friendsFoes).toBe(false);
+		expect(
+			setupConfigSchema.parse({ ...setup, friendsFoes: true }).friendsFoes,
+		).toBe(true);
+		expect(
+			setupConfigSchema.safeParse({ ...setup, friendsFoes: 1 }).success,
+		).toBe(false);
+	});
+
 	test("rejects out-of-bounds values", () => {
 		expect(
 			setupConfigSchema.safeParse({ ...setup, numPlayers: 5 }).success,

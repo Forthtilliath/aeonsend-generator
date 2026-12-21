@@ -31,6 +31,7 @@ const validSetup = {
 	cardRerolls: 2,
 	removeExcess: true,
 	xaxosOutcast: false,
+	friendsFoes: false,
 };
 const preset = { id: "a", name: "Mon marché", config: defaultCustomMarket };
 
