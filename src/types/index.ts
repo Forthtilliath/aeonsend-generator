@@ -1,3 +1,4 @@
+import type { BattleCount } from "../data/campaign";
 import type { Tuple } from "./helpers";
 
 /** Nom français quand la boîte est sortie en VF (Matagot), sinon nom anglais. */
@@ -73,6 +74,8 @@ export interface Card {
 export type CardsByType = Record<"gems" | "relics" | "spells", Card[]>;
 
 export interface Nemesis {
+	/** Identifiant stable (slug du nom à l'ajout) : sert à l'expédition enregistrée. */
+	id: string;
 	name: string;
 	/** Nom anglais, pour retrouver la némésis sur le wiki (traductions maison). */
 	nameEn?: string;
@@ -137,11 +140,7 @@ export interface StartingCard {
  * trésors de Dezmodia et Tressa, améliorations de brèche de Stake).
  */
 export type MageCardType =
-	| CardType
-	| "minion"
-	| "ability"
-	| "treasure"
-	| "upgrade";
+	CardType | "minion" | "ability" | "treasure" | "upgrade";
 
 /** Carte propre à un mage, hors marché : de départ ou d'un paquet mis de côté. */
 export interface MageCard {
@@ -204,9 +203,7 @@ type MarketConditionRange = {
 };
 
 export type MarketCondition =
-	| MarketConditionAny
-	| MarketConditionComparison
-	| MarketConditionRange;
+	MarketConditionAny | MarketConditionComparison | MarketConditionRange;
 
 export interface SupplyCard extends Card {
 	/** Type réel de la carte (un emplacement « Tout » reçoit le type tiré). */
@@ -251,7 +248,7 @@ export interface Expedition {
 export interface SetupConfig {
 	numPlayers: number;
 	extraMages: number;
-	battleCount: 1 | 4;
+	battleCount: BattleCount;
 	tier: Tier;
 	marketResets: number;
 	cardRerolls: number;

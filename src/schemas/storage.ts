@@ -1,6 +1,7 @@
 // zod/mini : mêmes contrôles que zod classique, mais seuls ceux utilisés
 // finissent dans le bundle (~80 ko de moins).
 import { z } from "zod/mini";
+import { BATTLE_COUNTS } from "../data/campaign";
 import {
 	ALL_EXPANSIONS,
 	HIDDEN_EXPANSIONS,
@@ -14,7 +15,7 @@ import { ALL_CARDS, type CardBans } from "../utils/cardBans";
 // en bloc et remplacée par la valeur par défaut, et les clés inconnues sont
 // supprimées.
 
-const intBetween = (min: number, max: number) =>
+export const intBetween = (min: number, max: number) =>
 	z.int().check(z.minimum(min), z.maximum(max));
 
 const cardType = z.enum(["gem", "relic", "spell", "any"]);
@@ -93,7 +94,7 @@ export const ownedExpansionsSchema = z.pipe(
 export const setupConfigSchema = z.object({
 	numPlayers: intBetween(1, 4),
 	extraMages: intBetween(0, 3),
-	battleCount: z.union([z.literal(1), z.literal(4)]),
+	battleCount: z.literal(BATTLE_COUNTS),
 	tier: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
 	marketResets: intBetween(0, 2),
 	cardRerolls: intBetween(0, 3),

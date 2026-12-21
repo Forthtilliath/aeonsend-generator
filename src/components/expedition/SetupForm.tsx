@@ -1,7 +1,9 @@
 import { Users } from "lucide-react";
+import { type BattleCount, CAMPAIGN_LENGTH } from "../../data/campaign";
 import { SETUP_LIMITS } from "../../schemas/storage";
 import type { SetupConfig, Tier } from "../../types";
 import { ALL_TIERS } from "../../utils/expedition";
+import { plural } from "../../utils/helpers";
 import { Card } from "../ui/Card";
 import { SectionTitle } from "../ui/SectionTitle";
 import { Segmented } from "../ui/Segmented";
@@ -43,15 +45,15 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 					value={setup.extraMages}
 					options={rangeOptions(SETUP_LIMITS.extraMages)}
 					onChange={(extraMages) => update({ extraMages })}
-					hint={`${totalMages} mage${totalMages > 1 ? "s" : ""} tiré${totalMages > 1 ? "s" : ""} au sort`}
+					hint={`${totalMages} ${plural(totalMages, "mage")} ${plural(totalMages, "tiré")} au sort`}
 				/>
 
-				<Segmented
+				<Segmented<BattleCount>
 					label="Nombre d'affrontements"
 					value={setup.battleCount}
 					options={[
 						{ value: 1, label: "1 affrontement" },
-						{ value: 4, label: "Campagne de 4" },
+						{ value: CAMPAIGN_LENGTH, label: `Campagne de ${CAMPAIGN_LENGTH}` },
 					]}
 					onChange={(battleCount) => update({ battleCount })}
 				/>

@@ -1,4 +1,5 @@
 import { randomId, shuffle } from "@forthtilliath/ts-kit";
+import { CAMPAIGN_LENGTH } from "../data/campaign";
 import { allMages, allNemeses as nemeses } from "../data/catalog";
 import type {
 	Battle,
@@ -18,7 +19,7 @@ export const ALL_TIERS: Tier[] = [1, 2, 3, 4];
 
 /** Paliers joués : 1 → 4 en campagne, ou le seul palier choisi. */
 export const getTiers = (setup: SetupConfig): Tier[] =>
-	setup.battleCount === 4 ? ALL_TIERS : [setup.tier];
+	setup.battleCount === CAMPAIGN_LENGTH ? ALL_TIERS : [setup.tier];
 
 /**
  * Tire une némésis du palier parmi les boîtes possédées. S'il n'y en a aucune,
