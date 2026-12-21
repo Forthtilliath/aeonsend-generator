@@ -38,18 +38,24 @@ describe("BoxContentsPage", () => {
 		expect(screen.getByRole("dialog")).toBeTruthy();
 	});
 
-	test("amis et ennemis : absents d'une boîte qui n'en a pas, dépliables sinon", async () => {
+	test("amis et ennemis : absents d'une boîte qui n'en a pas, fiche en fenêtre sinon", async () => {
 		const user = userEvent.setup();
 		render(<BoxContentsPage />);
 		expect(within(detail()).queryByText(/Amis et ennemis/)).toBeNull();
 
 		await user.click(screen.getByRole("button", { name: "Le Commencement" }));
 		expect(within(detail()).getByText(/Amis et ennemis/)).toBeTruthy();
-		const summary = within(detail()).getByText("Adelheim, le Forgeron");
-		const item = summary.closest("details");
-		expect(item?.open).toBe(false);
-		await user.click(summary);
-		expect(item?.open).toBe(true);
-		expect(within(detail()).getByText("Adelheim, the Blacksmith")).toBeTruthy();
+		expect(screen.queryByRole("dialog")).toBeNull();
+		await user.click(
+			within(detail()).getByRole("button", { name: /Adelheim, le Forgeron/ }),
+		);
+		const dialog = screen.getByRole("dialog", {
+			name: "Adelheim, le Forgeron",
+		});
+		expect(within(dialog).getByText("Adelheim, the Blacksmith")).toBeTruthy();
+		expect(within(dialog).getByText("Paquet")).toBeTruthy();
+
+		await user.keyboard("{Escape}");
+		expect(screen.queryByRole("dialog")).toBeNull();
 	});
 });
