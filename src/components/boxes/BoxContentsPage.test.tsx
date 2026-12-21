@@ -46,6 +46,18 @@ describe("BoxContentsPage", () => {
 		await user.click(screen.getByRole("button", { name: "Le Commencement" }));
 		expect(within(detail()).getByText(/Amis et ennemis/)).toBeTruthy();
 		expect(screen.queryByRole("dialog")).toBeNull();
+		// Une colonne d'amis, une d'ennemis (4 et 4 dans Le Commencement).
+		for (const [column, label] of [
+			["Amis", "Ami"],
+			["Ennemis", "Ennemi"],
+		] as const) {
+			const items = within(
+				within(detail()).getByRole("list", { name: column }),
+			).getAllByRole("listitem");
+			expect(items).toHaveLength(4);
+			for (const item of items)
+				expect(within(item).getByText(label, { exact: true })).toBeTruthy();
+		}
 		await user.click(
 			within(detail()).getByRole("button", { name: /Adelheim, le Forgeron/ }),
 		);
