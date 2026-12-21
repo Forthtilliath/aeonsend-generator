@@ -6,6 +6,7 @@ import type { Nemesis } from "../../types";
 // ROADMAP.md, section 2). Récits résumés à partir des citations du wiki.
 export const nemeses: Nemesis[] = [
 	{
+		id: "marchand-de-pierres",
 		name: "Marchand de pierres",
 		nameEn: "Stonemonger",
 		article: "le",
@@ -17,6 +18,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "mutation-infestee",
 		name: "Mutation infestée",
 		nameEn: "Infested Mutation",
 		article: "la",
@@ -28,6 +30,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "erythiza-devoree",
 		name: "Erythiza dévorée",
 		nameEn: "Erythiza, Consumed",
 		difficulty: 8,
@@ -38,6 +41,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "heraut-de-la-fin",
 		name: "Héraut de la fin",
 		nameEn: "Herald of the End",
 		article: "le",
@@ -49,6 +53,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "nid-des-changelins",
 		name: "Nid des changelins",
 		nameEn: "The Changeling Nest",
 		article: "le",
@@ -60,6 +65,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "coeur-de-la-corruption",
 		name: "Cœur de la corruption",
 		nameEn: "Corruption's Core",
 		article: "le",
@@ -71,6 +77,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "declin-sans-fin",
 		name: "Déclin sans fin",
 		nameEn: "The Endless Decay",
 		article: "le",
@@ -82,6 +89,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Origins",
 	},
 	{
+		id: "hypnotiseur-embrume",
 		name: "Hypnotiseur embrumé",
 		nameEn: "Clouded Mesmer",
 		article: "le",
@@ -93,6 +101,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Evolution",
 	},
 	{
+		id: "spectre-absorbant",
 		name: "Spectre absorbant",
 		nameEn: "Absorbing Wraith",
 		article: "le",
@@ -104,6 +113,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "The Caverns",
 	},
 	{
+		id: "reliquaire",
 		name: "Reliquaire",
 		nameEn: "The Reliquary",
 		article: "le",
@@ -115,6 +125,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "The Abyss",
 	},
 	{
+		id: "terreur-d-airain",
 		name: "Terreur d'airain",
 		nameEn: "The Terror in Brass",
 		article: "la",
@@ -126,6 +137,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Beyond the Breach",
 	},
 	{
+		id: "oracle-de-la-fange",
 		name: "Oracle de la fange",
 		nameEn: "Oracle of Filth",
 		difficulty: 6,
@@ -136,6 +148,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Beyond the Breach",
 	},
 	{
+		id: "prophete-deux-fois-mort",
 		name: "Prophète deux fois mort",
 		nameEn: "Twice-Dead Prophet",
 		article: "le",
@@ -147,6 +160,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Beyond the Breach",
 	},
 	{
+		id: "reflet-egare",
 		name: "Reflet égaré",
 		nameEn: "Wayward Reflection",
 		article: "le",
@@ -158,6 +172,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Beyond the Breach",
 	},
 	{
+		id: "masque-tordu-beyond-the-breach",
 		name: "Masque Tordu (Beyond the Breach)",
 		nameEn: "Crooked Mask (Beyond the Breach)",
 		article: "le",
@@ -169,6 +184,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "Beyond the Breach",
 	},
 	{
+		id: "sans-age",
 		name: "Sans-Âge",
 		nameEn: "The Timeless",
 		article: "le",
@@ -180,6 +196,7 @@ export const nemeses: Nemesis[] = [
 		expansion: "The Surface",
 	},
 	{
+		id: "vin-le-saccageur",
 		name: "Vin le Saccageur",
 		nameEn: "Rampaging Vin",
 		difficulty: 8,

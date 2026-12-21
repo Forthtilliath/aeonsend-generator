@@ -3,6 +3,7 @@ import type { Nemesis, Tier } from "../types";
 export const nemeses: Record<Tier, Nemesis[]> = {
 	1: [
 		{
+			id: "rage-incarnee",
 			name: "Rage Incarnée",
 			difficulty: 5,
 			description: "Un titan de flammes et de fureur",
@@ -13,6 +14,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 		},
 		{
 			// Nom et HP non confirmés auprès des sources consultées (wiki officiel et fan francophone) — à revérifier.
+			id: "haze-queen",
 			name: "Haze Queen",
 			article: "la",
 			difficulty: 6,
@@ -23,6 +25,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 			expansion: "Inconnue",
 		},
 		{
+			id: "masque-tordu",
 			name: "Masque Tordu",
 			article: "le",
 			difficulty: 6,
@@ -35,6 +38,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 	],
 	2: [
 		{
+			id: "prince-des-gloutons",
 			name: "Prince des Gloutons",
 			article: "le",
 			difficulty: 7,
@@ -45,6 +49,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 			expansion: "Aeon's End",
 		},
 		{
+			id: "titan-de-l-ombre",
 			name: "Titan de l'Ombre",
 			article: "le",
 			difficulty: 7,
@@ -55,6 +60,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 			expansion: "Guerre Éternelle",
 		},
 		{
+			id: "reine-carapace",
 			name: "Reine Carapace",
 			article: "la",
 			difficulty: 8,
@@ -67,6 +73,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 	],
 	3: [
 		{
+			id: "seigneur-de-la-desolation",
 			name: "Seigneur de la Désolation",
 			article: "le",
 			difficulty: 9,
@@ -78,6 +85,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 		},
 		{
 			// Nom et HP non confirmés auprès des sources consultées (wiki officiel et fan francophone) — à revérifier.
+			id: "the-darkness",
 			name: "The Darkness",
 			difficulty: 8,
 			description: "L'ombre qui dévore la lumière",
@@ -88,6 +96,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 		},
 		{
 			// Nom et HP non confirmés auprès des sources consultées (wiki officiel et fan francophone) — à revérifier.
+			id: "doom-vortex",
 			name: "Doom Vortex",
 			difficulty: 9,
 			description: "Le tourbillon de destruction ultime",
@@ -99,6 +108,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 	],
 	4: [
 		{
+			id: "the-wailing",
 			name: "The Wailing",
 			difficulty: 10,
 			description: "Le hurlement de la fin des temps",
@@ -108,6 +118,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 			expansion: "Rêves Brisés",
 		},
 		{
+			id: "couronne-creuse",
 			name: "Couronne Creuse",
 			article: "la",
 			difficulty: 10,
@@ -118,6 +129,7 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 			expansion: "Guerre Éternelle",
 		},
 		{
+			id: "maggoth",
 			name: "Maggoth",
 			difficulty: 9,
 			description: "Le fléau primordial dévoreur",
