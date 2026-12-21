@@ -71,7 +71,30 @@ export const waveBoxes = (wave: ExpansionWave): Expansion[] => [
 	...wave.expansions,
 ];
 
-export const ALL_EXPANSIONS: Expansion[] = EXPANSION_WAVES.flatMap(waveBoxes);
+/** Boîtes officielles, dans l'ordre des vagues. */
+export const OFFICIAL_EXPANSIONS: Expansion[] =
+	EXPANSION_WAVES.flatMap(waveBoxes);
+
+/** Première boîte de créations de l'auteur de l'app (d'autres suivront : FORTH_BOX_2…). */
+export const FORTH_BOX_1: Expansion = "Forth – Les Aventuriers";
+
+/**
+ * Créations de l'auteur de l'app (mages, amis et ennemis inventés) : boîtes
+ * non officielles, des extensions rangées après les vagues. Jamais cochées
+ * par défaut, pour ne pas imposer ces créations aux joueurs.
+ */
+export const CREATION_EXPANSIONS: Expansion[] = [FORTH_BOX_1];
+
+const CREATIONS: ReadonlySet<Expansion> = new Set(CREATION_EXPANSIONS);
+
+export const isCreation = (expansion: Expansion): boolean =>
+	CREATIONS.has(expansion);
+
+/** Toutes les boîtes : officielles, puis créations. */
+export const ALL_EXPANSIONS: Expansion[] = [
+	...OFFICIAL_EXPANSIONS,
+	...CREATION_EXPANSIONS,
+];
 
 /** Boîtes autonomes (de base) : il en faut au moins une pour jouer. */
 export const STANDALONE_EXPANSIONS: ReadonlySet<Expansion> = new Set(

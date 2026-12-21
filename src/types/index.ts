@@ -36,6 +36,8 @@ export type Expansion =
 	| "System Overload"
 	| "The Cinderkeep"
 	| "The Wastes"
+	// Création de l'auteur de l'app (boîte non officielle, cf. CREATION_EXPANSIONS).
+	| "Forth – Les Aventuriers"
 	| "Inconnue";
 
 export type CardKeywordId = "duo" | "echo" | "link";
@@ -152,8 +154,8 @@ export type MageCardType =
 /** Carte propre à un mage, hors marché : de départ ou d'un paquet mis de côté. */
 export interface MageCard {
 	name: string;
-	/** Nom anglais, pour retrouver la carte sur le wiki. */
-	nameEn: string;
+	/** Nom anglais, pour retrouver la carte sur le wiki (absent pour une création). */
+	nameEn?: string;
 	type: MageCardType;
 	/** Absent pour les cartes sans coût imprimé (trésors, cartes Capacité). */
 	cost?: number;

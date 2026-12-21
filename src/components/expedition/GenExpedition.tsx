@@ -9,7 +9,7 @@ import {
 	useState,
 } from "react";
 import { CAMPAIGN_LENGTH } from "../../data/campaign";
-import { ALL_EXPANSIONS } from "../../data/expansions";
+import { ALL_EXPANSIONS, OFFICIAL_EXPANSIONS } from "../../data/expansions";
 import { useExpedition } from "../../hooks/useExpedition";
 import { useMarket } from "../../hooks/useMarket";
 import {
@@ -77,7 +77,8 @@ const GenExpedition: FC = () => {
 	const { value: ownedExpansionsList, setValue: setOwnedExpansionsList } =
 		usePersistentState<Expansion[]>(
 			STORAGE_KEYS.ownedExpansions,
-			ALL_EXPANSIONS,
+			// Créations non cochées d'office : elles ne s'imposent à personne.
+			OFFICIAL_EXPANSIONS,
 			{
 				schema: ownedExpansionsSchema,
 			},

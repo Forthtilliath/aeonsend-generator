@@ -1,6 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { allCards, allMages, allNemeses } from "./catalog";
-import { ALL_EXPANSIONS } from "./expansions";
+import {
+	ALL_EXPANSIONS,
+	CREATION_EXPANSIONS,
+	FORTH_BOX_1,
+	isCreation,
+	isStandalone,
+	OFFICIAL_EXPANSIONS,
+} from "./expansions";
 
 describe("EXPANSION_WAVES", () => {
 	test("chaque boîte n'apparaît que dans une seule vague", () => {
@@ -18,5 +25,16 @@ describe("EXPANSION_WAVES", () => {
 				.filter((expansion) => expansion !== "Inconnue"),
 		);
 		for (const expansion of used) expect(ALL_EXPANSIONS).toContain(expansion);
+	});
+
+	test("créations : extensions non officielles, après les boîtes officielles", () => {
+		expect(ALL_EXPANSIONS).toEqual([
+			...OFFICIAL_EXPANSIONS,
+			...CREATION_EXPANSIONS,
+		]);
+		expect(OFFICIAL_EXPANSIONS).not.toContain(FORTH_BOX_1);
+		expect(isCreation(FORTH_BOX_1)).toBe(true);
+		expect(isStandalone(FORTH_BOX_1)).toBe(false);
+		expect(OFFICIAL_EXPANSIONS.some(isCreation)).toBe(false);
 	});
 });

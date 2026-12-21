@@ -7,9 +7,9 @@ export type FriendFoeKind = "friend" | "foe";
 /** Carte d'un ami ou d'un ennemi : de son paquet, ou mise de côté par son plateau. */
 export interface FriendFoeCard {
 	name: string;
-	/** Nom anglais, pour retrouver la carte sur le wiki. */
-	nameEn: string;
-	/** Texte de la carte (même syntaxe que `Card.description`), pas encore saisi. */
+	/** Nom anglais, pour retrouver la carte sur le wiki (absent pour une création). */
+	nameEn?: string;
+	/** Texte de la carte (même syntaxe que `Card.description`), s'il est saisi. */
 	description?: string;
 }
 
@@ -20,12 +20,15 @@ export interface FriendFoeCard {
  * a assez de charges.
  */
 export interface FriendFoe {
-	/** Identifiant stable (slug du nom anglais). */
+	/** Identifiant stable (slug du nom anglais ; « forth-… » pour une création). */
 	id: string;
 	kind: FriendFoeKind;
 	name: string;
-	/** Nom anglais complet du plateau, pour retrouver sa page sur le wiki. */
-	nameEn: string;
+	/**
+	 * Nom anglais complet du plateau, pour retrouver sa page sur le wiki
+	 * (absent pour une création).
+	 */
+	nameEn?: string;
 	/** Titre d'un ami (« le Forgeron ») ; un ennemi n'en a pas. */
 	title?: string;
 	abilityTitle: string;
