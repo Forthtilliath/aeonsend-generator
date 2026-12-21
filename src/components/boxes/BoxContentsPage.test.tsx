@@ -25,7 +25,7 @@ describe("BoxContentsPage", () => {
 	test("une boîte vide le dit, une carte s'agrandit", async () => {
 		const user = userEvent.setup();
 		render(<BoxContentsPage />);
-		await user.click(screen.getByRole("button", { name: "Legacy" }));
+		await user.click(screen.getByRole("button", { name: "Secrets Enfouis" }));
 		expect(
 			within(detail()).getAllByText("Aucun dans cette boîte.").length,
 		).toBe(2);
@@ -33,7 +33,7 @@ describe("BoxContentsPage", () => {
 		const card = within(detail())
 			.getAllByRole("button")
 			.find((button) => button.textContent?.includes("éther"));
-		if (!card) throw new Error("aucune carte dans Legacy");
+		if (!card) throw new Error("aucune carte dans Secrets Enfouis");
 		await user.click(card);
 		expect(screen.getByRole("dialog")).toBeTruthy();
 	});

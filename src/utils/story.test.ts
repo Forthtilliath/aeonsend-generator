@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { allNemeses } from "../data/catalog";
 import { mages } from "../data/mages";
-import { nemeses } from "../data/nemeses";
 import { at } from "../testing/at";
 import type { Battle } from "../types";
 import {
@@ -15,7 +15,7 @@ const battles = ([1, 2, 3, 4] as const).map(
 		({
 			number: tier,
 			tier,
-			nemesis: at(nemeses[tier], 0),
+			nemesis: at(allNemeses[tier], 0),
 			mages: mages.slice(tier * 2, tier * 2 + 2),
 			supply: [],
 			remainingResets: 0,
@@ -33,7 +33,7 @@ describe("joinNames", () => {
 
 describe("nemesisWithArticle", () => {
 	test("adds the article only when there is one", () => {
-		const nemesis = at(nemeses[1], 0);
+		const nemesis = at(allNemeses[1], 0);
 		expect(nemesisWithArticle({ ...nemesis, article: "le", name: "X" })).toBe(
 			"le X",
 		);
@@ -59,7 +59,7 @@ describe("fillTemplate", () => {
 
 	test("capitalizes {Nemesis}", () => {
 		const nemesis = {
-			...at(nemeses[1], 0),
+			...at(allNemeses[1], 0),
 			article: "la" as const,
 			name: "Reine",
 		};

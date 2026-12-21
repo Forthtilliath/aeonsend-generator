@@ -24,10 +24,14 @@ export const allCards: CardsByType = {
 
 export const allMages: Mage[] = [...frMages, ...usMages];
 
-const nemesesOfTier = (tier: Tier): Nemesis[] => [
-	...frNemeses[tier],
-	...usNemeses.filter((nemesis) => nemesis.tier === tier),
-];
+/** Toutes les Némésis, rangées par vague et boîte : FR puis traductions maison. */
+export const NEMESIS_SOURCES: Record<string, Nemesis[]> = {
+	"nemeses.ts": frNemeses,
+	"us/nemeses.ts": usNemeses,
+};
+
+const nemesesOfTier = (tier: Tier): Nemesis[] =>
+	[...frNemeses, ...usNemeses].filter((nemesis) => nemesis.tier === tier);
 
 export const allNemeses: Record<Tier, Nemesis[]> = {
 	1: nemesesOfTier(1),

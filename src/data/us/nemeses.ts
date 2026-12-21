@@ -1,10 +1,135 @@
 import type { Nemesis } from "../../types";
 
-// Némésis des vagues 7 à 9 : traduction maison d'après https://aeonsend.wiki.gg/.
-// Palier = affrontement d'expédition indiqué par le wiki ; celles prévues pour
-// le 4e ou le 5e affrontement sont rangées au palier 4 (5e affrontement : voir
-// ROADMAP.md, section 2). Récits résumés à partir des citations du wiki.
+// Némésis des boîtes inédites en français : traduction maison d'après
+// https://aeonsend.wiki.gg/ (Legacy of Gravehold vérifiée le 2026-12-21).
+// Rangées par vague, boîte (ordre de EXPANSION_WAVES) puis palier : un test
+// vérifie cet ordre. Palier = affrontement d'expédition indiqué par le wiki ;
+// « 4 ou 5 » est rangé au palier 4 (5e affrontement : ROADMAP.md, section 2).
+// Récits résumés à partir des citations du wiki.
 export const nemeses: Nemesis[] = [
+	// Vague 6 : Legacy of Gravehold
+	{
+		id: "bishop-of-scrolls",
+		name: "Bishop of Scrolls",
+		nameEn: "Bishop of Scrolls",
+		difficulty: 2,
+		description: "Le conteur aux serviteurs sans nom",
+		lore: "Le Bishop of Scrolls raconte une cité souterraine dont les expériences ont amené un monstre jusqu'à Gravehold. Les joueurs nomment eux-mêmes ses serviteurs.",
+		tier: 1,
+		hp: 50,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "fate-shepherd",
+		name: "Fate Shepherd",
+		nameEn: "Fate Shepherd",
+		difficulty: 3,
+		description: "Celui qui retourne l'éther contre les mages",
+		lore: "Une curieuse créature qui retourne contre les mages leurs propres armes et leur éther : chaque carte qu'elle leur impose se paie en blessures.",
+		tier: 1,
+		hp: 70,
+		expansion: "Legacy of Gravehold",
+	},
+	// Pas de vie propre : il faut vider son paquet de serviteurs.
+	{
+		id: "mother-of-rust",
+		name: "Mother of Rust",
+		nameEn: "Mother of Rust",
+		difficulty: 4,
+		description: "L'essaim qui prend forme humaine",
+		lore: "De minuscules créatures du Vide grouillent comme un seul être et prennent la forme d'une femme. Sans vie propre, la Mother of Rust tombe quand son paquet de rouillés est vidé.",
+		tier: 2,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "rust-superion",
+		name: "Rust Superion",
+		nameEn: "Rust Superion",
+		difficulty: 5,
+		description: "L'éther mêlé à l'essence du Vide",
+		lore: "Né d'éther mêlé à l'essence du Vide par un mage sauvage de la cité, le Rust Superion pose ses siphons sur les brèches ouvertes des mages.",
+		tier: 2,
+		hp: 50,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "bishop-returned",
+		name: "Bishop: Returned",
+		nameEn: "Bishop: Returned",
+		difficulty: 7,
+		description: "L'évêque déformé par le Vide",
+		lore: "Vaincu et accusé, l'évêque déformé par la magie du Vide revient : une nouvelle cité a beau s'élever sur les ruines, la guerre reprend avec ses serviteurs inconnus.",
+		tier: 3,
+		hp: 60,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "paradox-of-myth-and-bone",
+		name: "Paradox of Myth and Bone",
+		nameEn: "Paradox of Myth and Bone",
+		difficulty: 5,
+		description: "Le masque et les chaînes d'une créature géante",
+		lore: "Un masque et des chaînes lient une créature géante, et le masque la commande. Myth et Bone ont chacun leur paquet et leur vie, et l'un réveille l'autre.",
+		tier: 3,
+		hp: 40,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "rust-amalgam",
+		name: "Rust Amalgam",
+		nameEn: "Rust Amalgam",
+		difficulty: 6,
+		description: "Le fragment de rouille devenu monstre",
+		lore: "Talix accuse les fidèles de Z'hana : un fragment de la Mother of Rust a grandi jusqu'à devenir le Rust Amalgam, qui glisse ses parasites dans les paquets des mages.",
+		tier: 3,
+		hp: 50,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "griefweaver",
+		name: "Griefweaver",
+		nameEn: "Griefweaver",
+		difficulty: 8,
+		description: "La bête avide de magie et de gemmes",
+		lore: "Une bête immense, avide de magie et de gemmes, peut-être un ancien camarade. Le Griefweaver entrave les piles de la réserve.",
+		tier: 4,
+		hp: 60,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "paradox-of-myth",
+		name: "Paradox of Myth",
+		nameEn: "Paradox of Myth",
+		difficulty: 8,
+		description: "Le Portalborn qui enchaîne les mages",
+		lore: "Kel pleure un Portalborn qui use de chaînes pour manipuler ses semblables. Le Paradox of Myth puise dans les villageois et joue avec la vie de Gravehold.",
+		tier: 4,
+		hp: 50,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "paradox-of-bone",
+		name: "Paradox of Bone",
+		nameEn: "Paradox of Bone",
+		difficulty: 8,
+		description: "La folie et la rage à l'état pur",
+		lore: "Xaxos décrit une créature de pure folie et de rage qu'il faut abattre. Plus l'écart grandit sur sa piste d'os, plus Gravehold souffre.",
+		tier: 4,
+		hp: 80,
+		expansion: "Legacy of Gravehold",
+	},
+	{
+		id: "mist-revealed",
+		name: "Mist Revealed",
+		nameEn: "Mist Revealed",
+		difficulty: 10,
+		description: "Mist, au-delà de l'apocalypse",
+		lore: "Après l'apocalypse, Mist accepte d'être haïe et s'adresse à Brama et Z'hana. Ses fragments se déchaînent ensemble : s'ils sont tous en jeu, tout est perdu.",
+		tier: 4,
+		hp: 80,
+		expansion: "Legacy of Gravehold",
+	},
+	// Vague 7 : Past and Future
 	{
 		id: "marchand-de-pierres",
 		name: "Marchand de pierres",
@@ -15,29 +140,6 @@ export const nemeses: Nemesis[] = [
 		lore: "Né de la grande calamité qui changea les marchands en monstres, le Marchand de pierres amasse les gemmes et lâche ses voraces sur ceux qui convoitent son trésor.",
 		tier: 2,
 		hp: 75,
-		expansion: "Past and Future",
-	},
-	{
-		id: "mutation-infestee",
-		name: "Mutation infestée",
-		nameEn: "Infested Mutation",
-		article: "la",
-		difficulty: 6,
-		description: "Une invocatrice de globules et de limons",
-		lore: "Plantes, bêtes et pierres furent elles aussi tordues par la calamité. La Mutation infestée en est le fruit : une masse grouillante qui répand ses globules sur le miasme.",
-		tier: 3,
-		hp: 60,
-		expansion: "Past and Future",
-	},
-	{
-		id: "erythiza-devoree",
-		name: "Erythiza dévorée",
-		nameEn: "Erythiza, Consumed",
-		difficulty: 8,
-		description: "La cité engloutie par la corruption",
-		lore: "La grande cité d'Erythiza disparut en un instant, et ses savants avec elle. Ce qu'il en reste ne peut être blessé qu'une fois la méga-brèche ouverte, et doit tomber en un seul tour.",
-		tier: 4,
-		hp: 30,
 		expansion: "Past and Future",
 	},
 	{
@@ -53,6 +155,18 @@ export const nemeses: Nemesis[] = [
 		expansion: "Past and Future",
 	},
 	{
+		id: "mutation-infestee",
+		name: "Mutation infestée",
+		nameEn: "Infested Mutation",
+		article: "la",
+		difficulty: 6,
+		description: "Une invocatrice de globules et de limons",
+		lore: "Plantes, bêtes et pierres furent elles aussi tordues par la calamité. La Mutation infestée en est le fruit : une masse grouillante qui répand ses globules sur le miasme.",
+		tier: 3,
+		hp: 60,
+		expansion: "Past and Future",
+	},
+	{
 		id: "nid-des-changelins",
 		name: "Nid des changelins",
 		nameEn: "The Changeling Nest",
@@ -62,6 +176,17 @@ export const nemeses: Nemesis[] = [
 		lore: "Au cœur d'un marais du Vide, des cocons tièdes abritent des silhouettes humaines. Briser l'un d'eux réveille le nid tout entier.",
 		tier: 3,
 		hp: 40,
+		expansion: "Past and Future",
+	},
+	{
+		id: "erythiza-devoree",
+		name: "Erythiza dévorée",
+		nameEn: "Erythiza, Consumed",
+		difficulty: 8,
+		description: "La cité engloutie par la corruption",
+		lore: "La grande cité d'Erythiza disparut en un instant, et ses savants avec elle. Ce qu'il en reste ne peut être blessé qu'une fois la méga-brèche ouverte, et doit tomber en un seul tour.",
+		tier: 4,
+		hp: 30,
 		expansion: "Past and Future",
 	},
 	{
@@ -76,6 +201,7 @@ export const nemeses: Nemesis[] = [
 		hp: 60,
 		expansion: "Past and Future",
 	},
+	// Vague 7 : Origins
 	{
 		id: "declin-sans-fin",
 		name: "Déclin sans fin",
@@ -88,6 +214,7 @@ export const nemeses: Nemesis[] = [
 		hp: 70,
 		expansion: "Origins",
 	},
+	// Vague 7 : Evolution
 	{
 		id: "hypnotiseur-embrume",
 		name: "Hypnotiseur embrumé",
@@ -100,6 +227,7 @@ export const nemeses: Nemesis[] = [
 		hp: 60,
 		expansion: "Evolution",
 	},
+	// Vague 8 : The Caverns
 	{
 		id: "spectre-absorbant",
 		name: "Spectre absorbant",
@@ -112,6 +240,7 @@ export const nemeses: Nemesis[] = [
 		hp: 85,
 		expansion: "The Caverns",
 	},
+	// Vague 8 : The Abyss
 	{
 		id: "reliquaire",
 		name: "Reliquaire",
@@ -124,6 +253,7 @@ export const nemeses: Nemesis[] = [
 		hp: 70,
 		expansion: "The Abyss",
 	},
+	// Vague 9 : Beyond the Breach
 	{
 		id: "terreur-d-airain",
 		name: "Terreur d'airain",
@@ -145,6 +275,18 @@ export const nemeses: Nemesis[] = [
 		lore: "Une créature qui se nourrissait de corruption a fusionné avec un jeune garçon. Ce qu'elle aspire désormais suffit à changer un humain en Sans-Nom en un instant.",
 		tier: 2,
 		hp: 80,
+		expansion: "Beyond the Breach",
+	},
+	{
+		id: "masque-tordu-beyond-the-breach",
+		name: "Masque Tordu (Beyond the Breach)",
+		nameEn: "Crooked Mask (Beyond the Breach)",
+		article: "le",
+		difficulty: 5,
+		description: "Le rire derrière le masque",
+		lore: "Version revue du Masque Tordu. Sous le masque perce une humanité tordue, assez corrompue pour la folie : il rit en glissant ses corruptions dans les mains des mages.",
+		tier: 2,
+		hp: 70,
 		expansion: "Beyond the Breach",
 	},
 	{
@@ -171,18 +313,7 @@ export const nemeses: Nemesis[] = [
 		hp: 65,
 		expansion: "Beyond the Breach",
 	},
-	{
-		id: "masque-tordu-beyond-the-breach",
-		name: "Masque Tordu (Beyond the Breach)",
-		nameEn: "Crooked Mask (Beyond the Breach)",
-		article: "le",
-		difficulty: 5,
-		description: "Le rire derrière le masque",
-		lore: "Version revue du Masque Tordu. Sous le masque perce une humanité tordue, assez corrompue pour la folie : il rit en glissant ses corruptions dans les mains des mages.",
-		tier: 2,
-		hp: 70,
-		expansion: "Beyond the Breach",
-	},
+	// Vague 9 : The Surface
 	{
 		id: "sans-age",
 		name: "Sans-Âge",
@@ -195,6 +326,7 @@ export const nemeses: Nemesis[] = [
 		hp: 60,
 		expansion: "The Surface",
 	},
+	// Vague 9 : The Returned
 	{
 		id: "vin-le-saccageur",
 		name: "Vin le Saccageur",
