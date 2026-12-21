@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { z } from "zod";
 import type { Expansion } from "../types";
 import { allCards, allMages, allNemeses } from "./catalog";
-import { ALL_EXPANSIONS, isCreation, US_ONLY_EXPANSIONS } from "./expansions";
+import { ALL_EXPANSIONS, isCreation } from "./expansions";
 import { allFoes, allFriends } from "./friendsFoes";
 import { MAGE_CARDS } from "./mageCards";
 import { PHASE_LABELS } from "./phases";
@@ -57,10 +57,10 @@ const startingCards = z
 	.array(z.strictObject({ count: z.number().int().min(1), name: text }))
 	.min(1);
 
-// Nom anglais exigé pour les seules boîtes US : 46 mages des boîtes VF n'en ont
-// pas encore, ni 11 titres (Les Parias, Retour à Gravehold, Le Village du Sud).
-const mageSchema = z
-	.strictObject({
+// Titre vide toléré : 11 mages n'en ont pas encore (Les Parias, Retour à
+// Gravehold, Le Village du Sud).
+const mageSchema = withNameEn(
+	z.strictObject({
 		id,
 		name: text,
 		nameEn: text.optional(),
@@ -75,11 +75,8 @@ const mageSchema = z
 		startingDeck: startingCards.optional(),
 		boardNote: text.optional(),
 		expansion,
-	})
-	.refine(
-		(mage) => !US_ONLY_EXPANSIONS.has(mage.expansion) || !!mage.nameEn,
-		"nom anglais manquant",
-	);
+	}),
+);
 
 const nemesisSchema = withNameEn(
 	z.strictObject({

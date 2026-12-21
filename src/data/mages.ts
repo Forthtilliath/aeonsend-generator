@@ -4,6 +4,7 @@ export const mages: Mage[] = [
 	{
 		id: "01",
 		name: "Adelheim",
+		nameEn: "Adelheim",
 		title: "Mage de la brèche, armurier",
 		breachs: ["open", "left", "right", "bottom"],
 		complexity: 4,
@@ -23,6 +24,7 @@ export const mages: Mage[] = [
 	{
 		id: "02",
 		name: "Brama",
+		nameEn: "Brama",
 		title: "Mage de la brèche, ancienne",
 		breachs: ["open", "bottom", "right", "left"],
 		complexity: 1,
@@ -43,6 +45,7 @@ export const mages: Mage[] = [
 	{
 		id: "06",
 		name: "Jian",
+		nameEn: "Jian",
 		title: "Mage de la brèche, orpheline",
 		breachs: ["open", "open", "right", "bottom"],
 		complexity: 2,
@@ -65,6 +68,7 @@ export const mages: Mage[] = [
 	{
 		id: "03",
 		name: "Kadir",
+		nameEn: "Kadir",
 		title: "Mage de la brèche, chercheuse",
 		breachs: ["open", "left", "bottom", "left"],
 		complexity: 3,
@@ -87,6 +91,7 @@ export const mages: Mage[] = [
 	{
 		id: "07",
 		name: "Lash",
+		nameEn: "Lash",
 		title: "Mage de la brèche, éclaireur",
 		breachs: ["open", "left", "right", "left"],
 		complexity: 6,
@@ -109,6 +114,7 @@ export const mages: Mage[] = [
 	{
 		id: "05",
 		name: "Mist",
+		nameEn: "Mist",
 		title: "Capitaine de la dague",
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 2,
@@ -130,6 +136,7 @@ export const mages: Mage[] = [
 	{
 		id: "08",
 		name: "Phaedraxa",
+		nameEn: "Phaedraxa",
 		title: "Mage de la brèche, voyante",
 		breachs: ["none", "open", "bottom", "left"],
 		complexity: 6,
@@ -152,6 +159,7 @@ export const mages: Mage[] = [
 	{
 		id: "04",
 		name: "Xaxos",
+		nameEn: "Xaxos",
 		title: "Mage de la brèche, adepte",
 		breachs: ["open", "right", "right", "bottom"],
 		complexity: 4,
@@ -239,6 +247,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN05",
 		name: "Sahala",
+		nameEn: "Sahala",
 		title: "Oracle",
 		breachs: ["open", "left", "right", "right"],
 		complexity: 3,
@@ -261,6 +270,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN06",
 		name: "Soskel",
+		nameEn: "Soskel",
 		title: "Aristocrate",
 		breachs: ["open", "bottom", "right", "right"],
 		complexity: 4,
@@ -283,6 +293,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN08",
 		name: "Taqren",
+		nameEn: "Taqren",
 		title: "Le bouclier",
 		breachs: ["open", "bottom", "right", "bottom"],
 		complexity: 2,
@@ -304,6 +315,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN07",
 		name: "Talix",
+		nameEn: "Talix",
 		title: "La chaîne",
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 6,
@@ -325,6 +337,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN01",
 		name: "Claudia",
+		nameEn: "Claudia",
 		title: "Chercheuse de gemmes",
 		breachs: ["none", "open", "bottom", "top"],
 		complexity: 5,
@@ -346,6 +359,7 @@ export const mages: Mage[] = [
 	{
 		id: "TA02",
 		name: "Vestige",
+		nameEn: "Remnant",
 		title: "Entité étherienne",
 		breachs: ["open", "right", "right", "bottom"],
 		complexity: 4,
@@ -368,6 +382,7 @@ export const mages: Mage[] = [
 	{
 		id: "TA01",
 		name: "Indira",
+		nameEn: "Indira",
 		title: "Apprentie de la brèche",
 		breachs: ["none", "none", "bottom", "none"],
 		complexity: 10,
@@ -391,6 +406,7 @@ export const mages: Mage[] = [
 	{
 		id: "LSN01",
 		name: "Malastar",
+		nameEn: "Malastar",
 		title: "Mage de la brèche, mentor",
 		breachs: ["none", "right", "top", "bottom"],
 		complexity: 4,
@@ -409,6 +425,7 @@ export const mages: Mage[] = [
 	{
 		id: "P03",
 		name: "Arachnos",
+		nameEn: "Arachnos (Outcasts)",
 		title: "",
 		breachs: ["open", "open", "bottom", "bottom"],
 		complexity: 3,
@@ -431,6 +448,7 @@ export const mages: Mage[] = [
 	{
 		id: "P05",
 		name: "Z'hana",
+		nameEn: "Z'hana (Outcasts)",
 		title: "",
 		breachs: ["none", "right", "bottom", "top"],
 		complexity: 3,
@@ -453,6 +471,7 @@ export const mages: Mage[] = [
 	{
 		id: "P08",
 		name: "Kel",
+		nameEn: "Kel",
 		title: "",
 		breachs: ["open", "right", "right", "right"],
 		complexity: 4,
@@ -478,6 +497,7 @@ export const mages: Mage[] = [
 	{
 		id: "P01",
 		name: "Ilya",
+		nameEn: "Ilya",
 		title: "",
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 4,
@@ -503,6 +523,7 @@ export const mages: Mage[] = [
 	{
 		id: "P06",
 		name: "Thraxir",
+		nameEn: "Thraxir",
 		title: "",
 		breachs: ["right", "right", "right", "right"],
 		complexity: 5,
@@ -525,6 +546,7 @@ export const mages: Mage[] = [
 	{
 		id: "P04",
 		name: "Taqren (Les Parias)",
+		nameEn: "Taqren (Outcasts)",
 		title: "",
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 6,
@@ -547,6 +569,7 @@ export const mages: Mage[] = [
 	{
 		id: "P02",
 		name: "Qu",
+		nameEn: "Qu (Outcasts)",
 		title: "",
 		breachs: ["open", "open", "right", "right"],
 		complexity: 7,
@@ -567,6 +590,7 @@ export const mages: Mage[] = [
 	{
 		id: "P07",
 		name: "Dezmodia",
+		nameEn: "Dezmodia (Outcasts)",
 		title: "",
 		breachs: ["none", "none", "none", "bottom"],
 		complexity: 7,
@@ -588,6 +612,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE04",
 		name: "Mazahaedron",
+		nameEn: "Mazahaedron",
 		title: "Chaman mystique",
 		breachs: ["open", "left", "bottom", "bottom"],
 		complexity: 5,
@@ -610,6 +635,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE07",
 		name: "Ulgimor",
+		nameEn: "Ulgimor",
 		title: "Ombre bestiale",
 		breachs: ["open", "left", "right", "bottom"],
 		complexity: 6,
@@ -632,6 +658,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE06",
 		name: "Quilius",
+		nameEn: "Quilius",
 		title: "Mage de la brèche, assassin",
 		breachs: ["open", "open", "right", "bottom"],
 		complexity: 6,
@@ -655,6 +682,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE05",
 		name: "Mist (Guerre Éternelle)",
+		nameEn: "Mist (War Eternal)",
 		title: "Marcheuse du vide",
 		breachs: ["open", "left", "right", "bottom"],
 		complexity: 5,
@@ -677,6 +705,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE03",
 		name: "Gex",
+		nameEn: "Gex",
 		title: "Mage de la brèche, conseillière",
 		breachs: ["none", "open", "bottom", "bottom"],
 		complexity: 5,
@@ -699,6 +728,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE02",
 		name: "Garu",
+		nameEn: "Garu",
 		title: "Protecteur assermenté",
 		breachs: ["open", "right", "bottom", "bottom"],
 		complexity: 3,
@@ -721,6 +751,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE08",
 		name: "Yan Magda",
+		nameEn: "Yan Magda",
 		title: "Exilée clairvoyante",
 		breachs: ["open", "right", "right", "right"],
 		complexity: 3,
@@ -742,6 +773,7 @@ export const mages: Mage[] = [
 	{
 		id: "GE01",
 		name: "Dezmodia (Guerre Éternelle)",
+		nameEn: "Dezmodia",
 		title: "Prodige, fille du vide",
 		breachs: ["open", "bottom", "right", "bottom"],
 		complexity: 7,
@@ -764,6 +796,7 @@ export const mages: Mage[] = [
 	{
 		id: "LV01",
 		name: "Moineau",
+		nameEn: "Sparrow",
 		title: "Mage de la brèche, soldat",
 		breachs: ["none", "bottom", "bottom", "right"],
 		complexity: 3,
@@ -782,6 +815,7 @@ export const mages: Mage[] = [
 	{
 		id: "DVS02",
 		name: "Mazra",
+		nameEn: "Mazra",
 		title: "L'érudite",
 		breachs: ["open", "right", "bottom", "right"],
 		complexity: 6,
@@ -803,6 +837,7 @@ export const mages: Mage[] = [
 	{
 		id: "LV02",
 		name: "Xaxos (Le Vide)",
+		nameEn: "Xaxos (The Void)",
 		title: "Héraut du vide",
 		breachs: ["open", "bottom", "right", "bottom"],
 		complexity: 5,
@@ -824,6 +859,7 @@ export const mages: Mage[] = [
 	{
 		id: "DVS01",
 		name: "Qu (De Vieux Souvenirs)",
+		nameEn: "Qu",
 		title: "Créatrice et destructrice",
 		breachs: ["open", "bottom", "right", "bottom"],
 		complexity: 8,
@@ -847,6 +883,7 @@ export const mages: Mage[] = [
 	{
 		id: "RB01",
 		name: "Nook",
+		nameEn: "Nook",
 		title: "Maître de l'orbe",
 		breachs: ["none", "none", "bottom", "none"],
 		complexity: 9,
@@ -868,6 +905,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN03",
 		name: "Lost",
+		nameEn: "Lost",
 		title: "Forge incarnée",
 		breachs: ["open", "left", "right", "right"],
 		complexity: 5,
@@ -890,6 +928,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN02",
 		name: "Gygar",
+		nameEn: "Gygar",
 		title: "Maître des marées",
 		breachs: ["open", "open", "bottom", "bottom"],
 		complexity: 3,
@@ -913,6 +952,7 @@ export const mages: Mage[] = [
 	{
 		id: "UEN04",
 		name: "Rhia",
+		nameEn: "Rhia",
 		title: "Chasseuse de reliques",
 		breachs: ["none", "left", "bottom", "bottom"],
 		complexity: 6,
