@@ -1,4 +1,5 @@
-Bitstream Charter (fichiers charter-regular.ttf, charter-bold.ttf, charter-italic.ttf)
+Bitstream Charter (fichiers charter-regular.woff2, charter-bold.woff2, charter-italic.woff2,
+convertis sans modification des glyphes depuis les TTF d'origine)
 
 (c) Copyright 1989-1992, Bitstream Inc., Cambridge, MA. You are hereby granted
 permission under all Bitstream propriety rights to use, copy, modify,

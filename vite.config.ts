@@ -34,7 +34,7 @@ export default defineConfig({
 			includeAssets: ["apple-touch-icon.png", "favicon-32.png"],
 			workbox: {
 				// Polices du thème mises en cache pour l'usage hors ligne.
-				globPatterns: ["**/*.{js,css,html,woff2,ttf}"],
+				globPatterns: ["**/*.{js,css,html,woff2}"],
 				// Images (plateaux, brèches, Némésis) : trop lourdes pour être
 				// préchargées, gardées une fois vues pour rester visibles hors ligne.
 				// Noms hachés par Vite : une image en cache ne change jamais.
