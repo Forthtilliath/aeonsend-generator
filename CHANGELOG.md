@@ -6,6 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Campagne de 5 affrontements (vague 9, Beyond the Breach) : après les paliers 1 à 4, un boss tiré parmi les 19 Némésis prévues pour le 5e affrontement, sans reprendre une Némésis déjà affrontée. Les règles supplémentaires de sa carte de tirage restent à appliquer à la table.
 - Boîte non officielle « Forth – Les Aventuriers » (✦, après les vagues) : 3 mages inventés (Forth, Lyra, Nathalia) et 11 amis et 11 ennemis inventés. Non cochée par défaut ; cochez-la dans l'onglet Boîtes pour les tirer.
 - Page « Contenu des boîtes » (icône en haut à gauche, ou lien dans l'onglet Boîtes des réglages) : nombre de mages, de Némésis et de cartes de chaque boîte, puis le détail d'une boîte, avec ce qu'il reste à saisir (plateau, départ ou cartes d'un mage, illustration d'une Némésis).
 
