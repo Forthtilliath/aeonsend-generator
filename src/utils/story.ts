@@ -8,7 +8,7 @@ import {
 	RESPITES,
 } from "../data/story";
 import type { Battle, Mage, Nemesis, Story } from "../types";
-import { pickRandomItem, secureRandom } from "./helpers";
+import { pickRandomItem, type Random, secureRandom } from "./helpers";
 
 const capitalize = (text: string): string =>
 	text.charAt(0).toUpperCase() + text.slice(1);
@@ -31,10 +31,17 @@ interface StoryContext {
 	team: Mage[] | null;
 }
 
-export const fillTemplate = (template: string, ctx: StoryContext): string => {
+export const fillTemplate = (
+	template: string,
+	ctx: StoryContext,
+	random: Random = secureRandom,
+): string => {
 	const values = new Map<string, string>([
 		["mages", ctx.team ? joinNames(ctx.team.map((m) => m.name)) : "vos mages"],
-		["mage", ctx.team ? pickRandomItem(ctx.team).name : "l'un de vos mages"],
+		[
+			"mage",
+			ctx.team ? pickRandomItem(ctx.team, random).name : "l'un de vos mages",
+		],
 	]);
 	if (ctx.nemesis) {
 		const nemesis = nemesisWithArticle(ctx.nemesis);
@@ -57,19 +64,19 @@ export const fillTemplate = (template: string, ctx: StoryContext): string => {
  * Tirage sans remise : une même phrase ne revient pas deux fois dans une
  * histoire tant que son groupe n'est pas épuisé.
  */
-const createPicker = () => {
+const createPicker = (random: Random) => {
 	const decks = new Map<string[], string[]>();
 	return (templates: string[], ctx: StoryContext): string => {
 		let deck = decks.get(templates);
 		if (!deck || deck.length === 0) {
-			deck = shuffle(templates, secureRandom);
+			deck = shuffle(templates, random);
 			decks.set(templates, deck);
 		}
 		const template = deck.pop();
 		if (template === undefined) {
 			throw new Error("createPicker: cannot pick from an empty template group");
 		}
-		return fillTemplate(template, ctx);
+		return fillTemplate(template, ctx, random);
 	};
 };
 
@@ -79,8 +86,12 @@ const createPicker = () => {
  * tirés à chaque affrontement, chaque phrase nomme l'équipe de celui qu'elle
  * évoque (la victoire passée ou le combat à venir).
  */
-export const generateStory = (battles: Battle[], numPlayers: number): Story => {
-	const pick = createPicker();
+export const generateStory = (
+	battles: Battle[],
+	numPlayers: number,
+	random: Random = secureRandom,
+): Story => {
+	const pick = createPicker(random);
 	const teamOf = (battle: Battle): Mage[] | null =>
 		battle.mages.length === numPlayers ? battle.mages : null;
 	const [first, ...rest] = battles;

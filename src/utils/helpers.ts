@@ -75,21 +75,31 @@ export const getCriteriaLabel = (criteria: MarketCondition): string => {
 };
 
 /**
+ * Source de hasard : un nombre dans `[0, 1)` à chaque appel. Chaque tirage la
+ * reçoit en paramètre (par défaut `secureRandom`) : les tests passent un
+ * générateur à graine (`createSeededRandom`) pour un résultat reproductible.
+ */
+export type Random = () => number;
+
+/**
  * Nombre dans `[0, 1)` tiré par `crypto.getRandomValues`, à passer aux
  * tirages de ts-kit (`shuffle`, `pickRandom`) à la place de `Math.random`.
  * L'écart à l'uniforme (au plus n / 2³² pour n éléments) est négligeable.
  */
-export const secureRandom = (): number => {
+export const secureRandom: Random = () => {
 	const [value = 0] = crypto.getRandomValues(new Uint32Array(1));
 	return value / 0x1_0000_0000;
 };
 
 /** Élément tiré au hasard ; lève une erreur sur un tableau vide. */
-export const pickRandomItem = <T>(items: readonly T[]): T => {
+export const pickRandomItem = <T>(
+	items: readonly T[],
+	random: Random = secureRandom,
+): T => {
 	if (items.length === 0) {
 		throw new Error("pickRandomItem: cannot pick from an empty array");
 	}
-	return pickRandom(items, secureRandom) as T;
+	return pickRandom(items, random) as T;
 };
 
 /** Accord en nombre à la française (0 et 1 au singulier). */

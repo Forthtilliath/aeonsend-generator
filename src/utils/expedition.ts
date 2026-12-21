@@ -13,7 +13,12 @@ import type {
 	SetupConfig,
 	Tier,
 } from "../types";
-import { isExpansionOwned, pickRandomItem, secureRandom } from "./helpers";
+import {
+	isExpansionOwned,
+	pickRandomItem,
+	type Random,
+	secureRandom,
+} from "./helpers";
 import { generateStory } from "./story";
 import { generateSupply, getIncompleteMarketWarning } from "./supply";
 
@@ -30,14 +35,15 @@ export const getTiers = (setup: SetupConfig): Tier[] =>
 export const pickNemesis = (
 	tier: Tier,
 	ownedExpansions: ReadonlySet<Expansion>,
+	random: Random = secureRandom,
 ): { nemesis: Nemesis; fallback: boolean } => {
 	const pool = nemeses[tier];
 	const owned = pool.filter((n) =>
 		isExpansionOwned(n.expansion, ownedExpansions),
 	);
 	return owned.length > 0
-		? { nemesis: pickRandomItem(owned), fallback: false }
-		: { nemesis: pickRandomItem(pool), fallback: true };
+		? { nemesis: pickRandomItem(owned, random), fallback: false }
+		: { nemesis: pickRandomItem(pool, random), fallback: true };
 };
 
 /**
@@ -48,6 +54,7 @@ export const pickNemesis = (
 export const drawMages = (
 	count: number,
 	ownedExpansions: ReadonlySet<Expansion>,
+	random: Random = secureRandom,
 ): { mages: Mage[]; fallback: boolean } => {
 	const owned = allMages.filter((m) =>
 		isExpansionOwned(m.expansion, ownedExpansions),
@@ -55,7 +62,7 @@ export const drawMages = (
 	const fallback = owned.length === 0;
 	const pool = fallback ? allMages : owned;
 	return {
-		mages: shuffle(pool, secureRandom).slice(0, Math.max(0, count)),
+		mages: shuffle(pool, random).slice(0, Math.max(0, count)),
 		fallback,
 	};
 };
@@ -70,12 +77,13 @@ export const drawFriendFoes = (
 	pool: FriendFoe[],
 	count: number,
 	ownedExpansions: ReadonlySet<Expansion>,
+	random: Random = secureRandom,
 ): { drawn: FriendFoe[]; fallback: boolean; repeated: boolean } => {
 	const owned = pool.filter((item) =>
 		isExpansionOwned(item.expansion, ownedExpansions),
 	);
 	const fallback = owned.length === 0;
-	const source = shuffle(fallback ? pool : owned, secureRandom);
+	const source = shuffle(fallback ? pool : owned, random);
 	const drawn = Array.from(
 		{ length: Math.max(0, count) },
 		(_, i) => source[i % source.length],
@@ -88,6 +96,7 @@ export const buildExpedition = (
 	marketConfig: MarketCondition[],
 	ownedExpansions: ReadonlySet<Expansion>,
 	bannedCards: ReadonlySet<string> = new Set(),
+	random: Random = secureRandom,
 ): { expedition: Expedition; warnings: string[] } => {
 	const warnings: string[] = [];
 	const missingTiers: Tier[] = [];
@@ -95,16 +104,16 @@ export const buildExpedition = (
 	let magesFallback = false;
 	const tiers = getTiers(setup);
 	const friends = setup.friendsFoes
-		? drawFriendFoes(allFriends, tiers.length, ownedExpansions)
+		? drawFriendFoes(allFriends, tiers.length, ownedExpansions, random)
 		: null;
 	const foes = setup.friendsFoes
-		? drawFriendFoes(allFoes, tiers.length, ownedExpansions)
+		? drawFriendFoes(allFoes, tiers.length, ownedExpansions, random)
 		: null;
 
 	const battles: Battle[] = tiers.map((tier, index) => {
-		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions);
+		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions, random);
 		if (fallback) missingTiers.push(tier);
-		const drawn = drawMages(wanted, ownedExpansions);
+		const drawn = drawMages(wanted, ownedExpansions, random);
 		if (drawn.fallback) magesFallback = true;
 		const friend = friends?.drawn[index];
 		const foe = foes?.drawn[index];
@@ -119,6 +128,7 @@ export const buildExpedition = (
 				ownedExpansions,
 				xaxosOutcast: setup.xaxosOutcast,
 				bannedCards,
+				random,
 			}),
 			remainingResets: setup.marketResets,
 			remainingRerolls: setup.cardRerolls,
@@ -168,7 +178,7 @@ export const buildExpedition = (
 			marketConfig: [...marketConfig],
 			xaxosOutcast: setup.xaxosOutcast,
 			numPlayers: setup.numPlayers,
-			story: generateStory(battles, setup.numPlayers),
+			story: generateStory(battles, setup.numPlayers, random),
 		},
 		warnings,
 	};

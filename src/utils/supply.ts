@@ -12,6 +12,7 @@ import {
 	matchesCondition,
 	pickRandomItem,
 	plural,
+	type Random,
 } from "./helpers";
 
 const CARD_TYPES: CardType[] = ["gem", "relic", "spell"];
@@ -30,6 +31,8 @@ export interface DrawOptions {
 	xaxosOutcast?: boolean;
 	/** Id des cartes bannies par le joueur. */
 	bannedCards?: ReadonlySet<string>;
+	/** Source de hasard, `secureRandom` par défaut. */
+	random?: Random;
 }
 
 /** La carte peut-elle être tirée avec ces contraintes ? */
@@ -60,7 +63,7 @@ export const drawCard = (
 			.map((card) => ({ card, type })),
 	);
 	if (candidates.length === 0) return null;
-	const { card, type } = pickRandomItem(candidates);
+	const { card, type } = pickRandomItem(candidates, options.random);
 	return { ...card, type, position: 0, criteria: condition };
 };
 
