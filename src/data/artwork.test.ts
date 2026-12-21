@@ -28,16 +28,16 @@ describe("plateaux des mages", () => {
 });
 
 describe("illustrations des Némésis", () => {
-	const slugs = new Set(
+	const ids = new Set(
 		Object.values(allNemeses)
 			.flat()
-			.map((nemesis) => slugify(nemesis.name)),
+			.map((nemesis) => nemesis.id),
 	);
 	const files = readdirSync(new URL("../assets/nemeses", import.meta.url));
 
-	test("chaque image correspond à une Némésis (même slug que le script)", () => {
+	test("chaque image correspond à une Némésis (fichier nommé par son id)", () => {
 		const orphans = files.filter(
-			(file) => !slugs.has(file.replace(/\.avif$/, "")),
+			(file) => !ids.has(file.replace(/\.avif$/, "")),
 		);
 		expect(orphans).toEqual([]);
 	});

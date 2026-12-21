@@ -78,4 +78,4 @@ export const getMageGaps = (mage: Mage): string[] => [
 
 /** Données encore absentes pour une Némésis : illustration du plateau. */
 export const getNemesisGaps = (nemesis: Nemesis): string[] =>
-	getNemesisArt(nemesis.name) ? [] : ["illustration"];
+	getNemesisArt(nemesis.id) ? [] : ["illustration"];

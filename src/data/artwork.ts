@@ -14,7 +14,7 @@ const bySlug = (files: Record<string, string>): Map<string, string> =>
 		]),
 	);
 
-/** Haut des plateaux Némésis, récupéré par scripts/nemesis-art.ps1. */
+/** Haut des plateaux Némésis (`<id>.avif`), récupéré par scripts/nemesis-art.ps1. */
 const NEMESIS_ART = bySlug(
 	import.meta.glob<string>("../assets/nemeses/*.avif", {
 		eager: true,
@@ -78,8 +78,12 @@ const MAGE_TILES: Record<string, MageTile> = {
 	},
 };
 
-export const getNemesisArt = (name: string): string | undefined =>
-	NEMESIS_ART.get(slugify(name));
+/**
+ * Illustration rangée par id de la Némésis (stable) et non par nom : un nom
+ * traduit ou corrigé ne lui fait pas perdre son image.
+ */
+export const getNemesisArt = (id: string): string | undefined =>
+	NEMESIS_ART.get(id);
 
 export const getMageBoard = (name: string): string | undefined =>
 	MAGE_BOARDS.get(slugify(name));

@@ -27,7 +27,7 @@ export const NemesisHeader = ({
 	titleId?: string;
 }) => {
 	const { nemesis } = battle;
-	const art = getNemesisArt(nemesis.name);
+	const art = getNemesisArt(nemesis.id);
 
 	return (
 		<>
