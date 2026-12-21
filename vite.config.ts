@@ -55,9 +55,15 @@ export default defineConfig({
 		tailwindcss(),
 		react(),
 		VitePWA({
-			registerType: "autoUpdate",
+			// Mise à jour proposée par un bandeau (PwaUpdatePrompt), jamais imposée :
+			// un rechargement automatique tomberait en pleine partie.
+			registerType: "prompt",
+			injectRegister: false,
 			includeAssets: ["apple-touch-icon.png", "favicon-32.png"],
 			workbox: {
+				// Première installation : contrôle la page tout de suite (hors ligne
+				// dès la première visite). Les mises à jour, elles, attendent l'accord.
+				clientsClaim: true,
 				// Polices du thème mises en cache pour l'usage hors ligne.
 				globPatterns: ["**/*.{js,css,html,woff2}"],
 				// Images (plateaux, brèches, Némésis) : trop lourdes pour être

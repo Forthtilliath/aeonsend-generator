@@ -7,6 +7,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { App } from "./app.tsx";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
+import { PwaUpdatePrompt } from "./components/PwaUpdatePrompt";
 
 const appElement = document.getElementById("app");
 if (!appElement) {
@@ -19,6 +20,7 @@ createRoot(appElement).render(
 	<StrictMode>
 		<AppErrorBoundary>
 			<App />
+			<PwaUpdatePrompt />
 		</AppErrorBoundary>
 	</StrictMode>,
 );
