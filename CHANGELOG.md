@@ -17,6 +17,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Corrigé
 
+- Le site en ligne n'était plus mis à jour depuis le 20 décembre : chaque déploiement échouait.
 - Lettrine du récit (prologue, transitions, épilogue) alignée sur les deux premières lignes du texte.
 - Difficulté et palier des Némésis des premières boîtes, qui ne correspondaient pas au jeu (Rage Incarnée, Reine Carapace, Maggoth…).
 - Trois Némésis qui n'existent pas dans le jeu (Haze Queen, The Darkness, Doom Vortex) ne sont plus tirées.
