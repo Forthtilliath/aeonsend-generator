@@ -29,14 +29,15 @@ const FriendFoeButton = ({
 		<button
 			type="button"
 			onClick={onClick}
-			className={`w-full text-left rounded-[3px] border bg-abyss-850/60 px-3 py-2 transition-colors ${
+			className={`w-full min-w-0 text-left rounded-[3px] border bg-abyss-850/60 px-3 py-2 transition-colors ${
 				friend
 					? "border-aether-700/70 hover:border-aether-500"
 					: "border-ember-800/70 hover:border-ember-500"
 			}`}
 		>
 			<span className="flex items-baseline justify-between gap-2">
-				<span className="font-semibold text-bone-50">
+				{/* Une seule ligne : le nom complet est dans la fiche. */}
+				<span className="min-w-0 truncate font-semibold text-bone-50">
 					{friendFoeFullName(friendFoe)}
 				</span>
 				<span
@@ -85,9 +86,16 @@ export const FriendFoeList = ({
 		<>
 			<div className="grid gap-2 sm:grid-cols-2 items-start">
 				{columns.map(({ kind, list }) => (
-					<ul key={kind} aria-label={COLUMN_LABEL[kind]} className="grid gap-2">
+					<ul
+						key={kind}
+						aria-label={COLUMN_LABEL[kind]}
+						className="grid grid-cols-1 gap-2"
+					>
 						{list.map((friendFoe) => (
-							<li key={friendFoe.id} className="flex items-stretch gap-1">
+							<li
+								key={friendFoe.id}
+								className="flex min-w-0 items-stretch gap-1"
+							>
 								<FriendFoeButton
 									friendFoe={friendFoe}
 									onClick={() => setSelected(friendFoe)}
