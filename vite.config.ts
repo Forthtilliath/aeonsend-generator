@@ -26,6 +26,31 @@ const productionHeaders = (): Record<string, string> => {
 // https://vite.dev/config/
 export default defineConfig({
 	preview: { headers: productionHeaders() },
+	build: {
+		rolldownOptions: {
+			output: {
+				// React et les autres dépendances changent rarement : à part, leurs
+				// fichiers gardent le même nom haché d'un déploiement à l'autre et
+				// restent en cache quand seul le code de l'app change.
+				codeSplitting: {
+					groups: [
+						{
+							name: "react",
+							test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+							priority: 2,
+						},
+						// JS seulement : le CSS des polices (@fontsource) reste dans la
+						// feuille principale, sans requête de plus au démarrage.
+						{
+							name: "vendor",
+							test: /[\\/]node_modules[\\/].+\.[cm]?js$/,
+							priority: 1,
+						},
+					],
+				},
+			},
+		},
+	},
 	plugins: [
 		tailwindcss(),
 		react(),
