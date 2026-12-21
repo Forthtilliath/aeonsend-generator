@@ -22,7 +22,7 @@ export const friends: FriendFoe[] = [
 		deck: [
 			card(
 				"Ancrage",
-				"Orsolya gagne 2 charges.(ou)Un joueur focalise une de ses brèches.",
+				"Orsolya gagne 2 charges.(ou)Un joueur stabilise une de ses brèches.",
 			),
 			card(
 				"Fissure guidée",
@@ -109,7 +109,7 @@ export const friends: FriendFoe[] = [
 			"Doublez le nombre de jetons dans le Coffre (8 au plus).",
 		setup:
 			"Le Coffre est une zone au-dessus du plateau, qui contient des jetons éther.",
-		rule: "Pendant sa phase principale, un joueur peut placer de l'éther non dépensé dans le Coffre (1 jeton par éther). Il peut aussi prendre des jetons du Coffre : chacun vaut 1 éther, utilisable seulement pour gagner des cartes (pas pour acheter des charges ni focaliser ou ouvrir une brèche). Le Coffre contient 8 jetons au plus.",
+		rule: "Pendant sa phase principale, un joueur peut placer de l'éther non dépensé dans le Coffre (1 jeton par éther). Il peut aussi prendre des jetons du Coffre : chacun vaut 1 éther, utilisable seulement pour gagner des cartes (pas pour acheter des charges ni stabiliser ou ouvrir une brèche). Le Coffre contient 8 jetons au plus.",
 		deck: [
 			card(
 				"Placement",
