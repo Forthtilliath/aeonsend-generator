@@ -65,6 +65,36 @@ describe("GenExpedition", () => {
 		expect(screen.queryByRole("alert")).toBeNull();
 	});
 
+	test("l'expédition en cours survit au rechargement de la page", async () => {
+		const user = userEvent.setup();
+		const first = render(<GenExpedition />);
+		await user.click(generateButton());
+		const shown = results()?.textContent;
+		first.unmount();
+		render(<GenExpedition />);
+		expect(results()?.textContent).toBe(shown);
+	});
+
+	test("régénérer demande confirmation, « Annuler » garde l'expédition", async () => {
+		const user = userEvent.setup();
+		render(<GenExpedition />);
+		await user.click(generateButton());
+		const storedId = () => (stored("expedition") as { id: string }).id;
+		const first = storedId();
+
+		await user.click(generateButton());
+		const confirm = screen.getByRole("alertdialog");
+		expect(confirm.textContent).toContain("Remplacer l'expédition en cours");
+		await user.click(within(confirm).getByRole("button", { name: "Annuler" }));
+		expect(screen.queryByRole("alertdialog")).toBeNull();
+		expect(storedId()).toBe(first);
+
+		await user.click(generateButton());
+		await user.click(screen.getByRole("button", { name: "Générer à nouveau" }));
+		expect(screen.queryByRole("alertdialog")).toBeNull();
+		expect(storedId()).not.toBe(first);
+	});
+
 	test("les réglages modifiés sont enregistrés", async () => {
 		const user = userEvent.setup();
 		render(<GenExpedition />);
@@ -88,6 +118,11 @@ describe("GenExpedition", () => {
 			userMarketPresets: [
 				'[{"id":"a","name":"","config":[]}]',
 				JSON.stringify(Array.from({ length: 51 }, () => ({}))),
+			],
+			expedition: [
+				'{"version":1}',
+				'{"version":1,"id":"x","battles":[{"nemesis":"<img src=x>"}]}',
+				"[]",
 			],
 			selectedMarket: [
 				'"../../etc/passwd"',

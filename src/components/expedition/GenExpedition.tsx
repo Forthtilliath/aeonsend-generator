@@ -1,6 +1,14 @@
 import { usePersistentState } from "@forthtilliath/react-kit/usePersistentState";
-import { Sparkles, X } from "lucide-react";
-import { type FC, lazy, Suspense, useMemo, useState } from "react";
+import {
+	type FC,
+	lazy,
+	Suspense,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
+import { CAMPAIGN_LENGTH } from "../../data/campaign";
 import { ALL_EXPANSIONS } from "../../data/expansions";
 import { useExpedition } from "../../hooks/useExpedition";
 import { useMarket } from "../../hooks/useMarket";
@@ -18,13 +26,15 @@ import {
 	setCardsBanned,
 	toggleCardBan,
 } from "../../utils/cardBans";
-import { Button } from "../ui/Button";
+import { STORAGE_KEYS } from "../../utils/storageKeys";
 import { AppHeader } from "./AppHeader";
 import { CardModal } from "./CardModal";
 import { ExpeditionResults } from "./ExpeditionResults";
+import { GenerateControls } from "./GenerateControls";
 import type { SettingsTab } from "./SettingsModal";
 import { SettingsSummary } from "./SettingsSummary";
 import { SetupForm } from "./SetupForm";
+import { UndoToast } from "./UndoToast";
 
 // Modales lourdes (cartes de départ des mages, listes de cartes à bannir) :
 // chargées à la première ouverture, hors du JS de démarrage. Le service worker
@@ -39,7 +49,7 @@ const SettingsModal = lazy(() =>
 const DEFAULT_SETUP: SetupConfig = {
 	numPlayers: 2,
 	extraMages: 2,
-	battleCount: 4,
+	battleCount: CAMPAIGN_LENGTH,
 	tier: 1,
 	marketResets: 1,
 	cardRerolls: 2,
@@ -47,19 +57,23 @@ const DEFAULT_SETUP: SetupConfig = {
 	xaxosOutcast: false,
 };
 
-const FormExpedition: FC = () => {
+const GenExpedition: FC = () => {
 	const [selectedCard, setSelectedCard] = useState<SupplyCard | null>(null);
 	const [selectedMage, setSelectedMage] = useState<Mage | null>(null);
 	const { value: setup, setValue: setSetup } = usePersistentState<SetupConfig>(
-		"setupConfig",
+		STORAGE_KEYS.setup,
 		DEFAULT_SETUP,
 		{ schema: setupConfigSchema },
 	);
 
 	const { value: ownedExpansionsList, setValue: setOwnedExpansionsList } =
-		usePersistentState<Expansion[]>("ownedExpansions", ALL_EXPANSIONS, {
-			schema: ownedExpansionsSchema,
-		});
+		usePersistentState<Expansion[]>(
+			STORAGE_KEYS.ownedExpansions,
+			ALL_EXPANSIONS,
+			{
+				schema: ownedExpansionsSchema,
+			},
+		);
 	const ownedExpansions = useMemo(
 		() => new Set(ownedExpansionsList),
 		[ownedExpansionsList],
@@ -77,7 +91,7 @@ const FormExpedition: FC = () => {
 	const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null);
 
 	const { value: cardBans, setValue: setCardBans } =
-		usePersistentState<CardBans>("cardBans", NO_CARD_BANS, {
+		usePersistentState<CardBans>(STORAGE_KEYS.cardBans, NO_CARD_BANS, {
 			schema: cardBansSchema,
 		});
 	const bannedCards = useMemo(() => getBannedIds(cardBans), [cardBans]);
@@ -91,8 +105,17 @@ const FormExpedition: FC = () => {
 	);
 
 	const market = useMarket();
-	const { expedition, warnings, dismissWarnings, generate, clear, ...actions } =
-		useExpedition(ownedExpansions, bannedCards);
+	const {
+		expedition,
+		warnings,
+		dismissWarnings,
+		generate,
+		clear,
+		undoable,
+		undoLast,
+		dismissUndo,
+		...actions
+	} = useExpedition(ownedExpansions, bannedCards);
 
 	// Les relances tirent dans les boîtes et cartes autorisées actuelles : les
 	// changer pendant une expédition l'efface, après confirmation.
@@ -115,18 +138,26 @@ const FormExpedition: FC = () => {
 		setSettingsTab(null);
 	};
 
+	// Défilement vers les résultats après un tirage, une fois affichés ; pas à
+	// la relecture d'une expédition enregistrée (rechargement de la page).
+	const scrollToResults = useRef(false);
+	const expeditionId = expedition?.id;
+	useEffect(() => {
+		if (!expeditionId || !scrollToResults.current) return;
+		scrollToResults.current = false;
+		// Défilement animé, sauf si le système demande de réduire les animations.
+		const reduceMotion = window.matchMedia?.(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		document.getElementById("expedition-results")?.scrollIntoView({
+			behavior: reduceMotion ? "auto" : "smooth",
+			block: "start",
+		});
+	}, [expeditionId]);
+
 	const handleGenerate = (): void => {
+		scrollToResults.current = true;
 		generate(setup, market.marketConfig);
-		setTimeout(() => {
-			// Défilement animé, sauf si le système demande de réduire les animations.
-			const reduceMotion = window.matchMedia?.(
-				"(prefers-reduced-motion: reduce)",
-			).matches;
-			document.getElementById("expedition-results")?.scrollIntoView({
-				behavior: reduceMotion ? "auto" : "smooth",
-				block: "start",
-			});
-		}, 100);
 	};
 
 	return (
@@ -144,53 +175,15 @@ const FormExpedition: FC = () => {
 
 				<SetupForm setup={setup} onChange={setSetup} />
 
-				<Button
-					onClick={handleGenerate}
-					variant="primary"
-					size="lg"
-					className="w-full"
-					disabled={noBoxSelected}
-					aria-describedby={noBoxSelected ? "no-box-hint" : undefined}
-				>
-					<Sparkles className="w-5 h-5" />
-					{setup.battleCount === 4
-						? "Générer une campagne de 4 affrontements"
-						: `Générer un affrontement de palier ${setup.tier}`}
-				</Button>
-
-				{noBoxSelected && (
-					<p id="no-box-hint" className="text-center text-sm text-ember-300">
-						Aucune boîte sélectionnée : rien à tirer.{" "}
-						<button
-							type="button"
-							onClick={() => setSettingsTab("boxes")}
-							className="underline text-aether-300 hover:text-aether-200"
-						>
-							Choisir mes boîtes
-						</button>
-					</p>
-				)}
-
-				{warnings.length > 0 && (
-					<div
-						role="alert"
-						className="bg-ember-950/80 border border-ember-600/60 rounded-[3px] p-3 text-sm text-ember-200 flex items-start justify-between gap-3"
-					>
-						<ul className="space-y-1">
-							{warnings.map((w) => (
-								<li key={w}>{w}</li>
-							))}
-						</ul>
-						<button
-							type="button"
-							onClick={dismissWarnings}
-							className="text-ember-300 hover:text-bone-50 shrink-0"
-							aria-label="Fermer l'avertissement"
-						>
-							<X className="w-4 h-4" />
-						</button>
-					</div>
-				)}
+				<GenerateControls
+					setup={setup}
+					noBoxSelected={noBoxSelected}
+					hasExpedition={expedition !== null}
+					onGenerate={handleGenerate}
+					onChooseBoxes={() => setSettingsTab("boxes")}
+					warnings={warnings}
+					onDismissWarnings={dismissWarnings}
+				/>
 
 				{expedition && (
 					<ExpeditionResults
@@ -202,6 +195,11 @@ const FormExpedition: FC = () => {
 					/>
 				)}
 
+				<UndoToast
+					action={undoable}
+					onUndo={undoLast}
+					onDismiss={dismissUndo}
+				/>
 				<CardModal card={selectedCard} onClose={() => setSelectedCard(null)} />
 				<Suspense fallback={null}>
 					{selectedMage && (
@@ -247,8 +245,11 @@ const FormExpedition: FC = () => {
 					)}
 				</Suspense>
 			</div>
+			<footer className="mt-10 text-center text-xs text-bone-400">
+				Version {__APP_VERSION__}
+			</footer>
 		</div>
 	);
 };
 
-export default FormExpedition;
+export default GenExpedition;

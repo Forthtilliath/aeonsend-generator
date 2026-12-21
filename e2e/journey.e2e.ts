@@ -4,7 +4,7 @@ import { battles, expect, firstBattle, generateButton, test } from "./fixtures";
 const marketCards = (battle: ReturnType<typeof firstBattle>) =>
 	battle.getByRole("button", { name: /: voir la carte$/ });
 
-test("parcours complet : générer, relancer, retirer, réinitialiser, exporter, recharger", async ({
+test("parcours complet : générer, relancer, retirer, réinitialiser, exporter, recharger, régénérer", async ({
 	page,
 }) => {
 	await page.goto("/");
@@ -32,11 +32,16 @@ test("parcours complet : générer, relancer, retirer, réinitialiser, exporter,
 	await expect(marketCards(battle)).toHaveCount(10);
 	await expect(battle.getByText("1 relance de carte")).toBeVisible();
 
-	// Retrait de la carte en trop.
+	// Retrait de la carte en trop, annulé puis refait.
 	const remove = battle.getByRole("button", { name: /^Retirer / });
 	await expect(remove.first()).toBeVisible();
 	await remove.first().click();
 	await expect(marketCards(battle)).toHaveCount(9);
+	await page.getByRole("button", { name: "Annuler" }).click();
+	await expect(marketCards(battle)).toHaveCount(10);
+	await remove.first().click();
+	await expect(marketCards(battle)).toHaveCount(9);
+	await page.getByRole("button", { name: "Masquer" }).click();
 	await expect(battle.getByRole("button", { name: /^Retirer / })).toHaveCount(
 		0,
 	);
@@ -67,7 +72,7 @@ test("parcours complet : générer, relancer, retirer, réinitialiser, exporter,
 	expect(text).toContain("3 joueurs");
 	for (const name of cardLabels) expect(text).toContain(`  - ${name} - `);
 
-	// Rechargement : les réglages restent, l'expédition non (pas encore persistée).
+	// Rechargement : les réglages et l'expédition (marché, compteurs) restent.
 	await page.reload();
 	await expect(
 		page
@@ -77,5 +82,24 @@ test("parcours complet : générer, relancer, retirer, réinitialiser, exporter,
 	await expect(
 		page.getByRole("switch", { name: /La carte relancée remplace l'ancienne/ }),
 	).not.toBeChecked();
-	await expect(page.locator("#expedition-results")).toHaveCount(0);
+	const reloaded = firstBattle(page);
+	await expect(marketCards(reloaded)).toHaveCount(9);
+	expect(
+		await marketCards(reloaded).evaluateAll((buttons) =>
+			buttons.map((b) =>
+				(b.getAttribute("aria-label") ?? "").replace(/ : voir la carte$/, ""),
+			),
+		),
+	).toEqual(cardLabels);
+	await expect(
+		reloaded.getByRole("button", { name: "Réinitialiser (0)" }),
+	).toBeDisabled();
+	await expect(reloaded.getByText("1 relance de carte")).toBeVisible();
+
+	// Nouveau tirage : confirmation, puis une autre expédition.
+	await generateButton(page).click();
+	await page.getByRole("button", { name: "Générer à nouveau" }).click();
+	await expect(
+		firstBattle(page).getByRole("button", { name: "Réinitialiser (1)" }),
+	).toBeEnabled();
 });
