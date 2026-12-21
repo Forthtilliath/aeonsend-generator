@@ -58,7 +58,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 1 : Les Profondeurs
 	{
 		id: "horde-crone",
-		name: "Horde-Crone",
+		name: "La Mégère",
 		nameEn: "Horde-Crone",
 		article: "la",
 		difficulty: 6,
@@ -83,7 +83,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "wayward-one",
-		name: "Wayward One",
+		name: "L'Égaré",
 		nameEn: "Wayward One",
 		difficulty: 7,
 		description: "Une entité vacillante entre deux mondes",
@@ -119,7 +119,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "magus-of-cloaks",
-		name: "Magus of Cloaks",
+		name: "Démon des Voiles",
 		nameEn: "Magus of Cloaks",
 		difficulty: 7,
 		description: "Une ombre cachée sous ses voiles",
@@ -130,7 +130,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "gate-witch",
-		name: "Gate Witch",
+		name: "Sorcière du Portail",
 		nameEn: "Gate Witch",
 		difficulty: 7,
 		description: "La maîtresse du temps et de l'infini",
@@ -142,7 +142,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 2 : Le Vide
 	{
 		id: "knight-of-shackles",
-		name: "Knight of Shackles",
+		name: "Chevalier des Entraves",
 		nameEn: "Knight of Shackles",
 		difficulty: 4,
 		description: "Le chevalier des brèches et des morts",
@@ -153,7 +153,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "maiden-of-thorns",
-		name: "Maiden of Thorns",
+		name: "Demoiselle des Épines",
 		nameEn: "Maiden of Thorns",
 		difficulty: 4,
 		description: "Une horreur de lames et d'épines",
@@ -165,7 +165,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 2 : Ténèbres d'Ailleurs
 	{
 		id: "thrice-dead-prophet",
-		name: "Thrice-Dead Prophet",
+		name: "Prophète aux Trois Trépas",
 		nameEn: "Thrice-Dead Prophet",
 		difficulty: 5,
 		description: "Celui qui revient plus fort de chaque mort",
@@ -176,7 +176,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "wraithmonger",
-		name: "Wraithmonger",
+		name: "Maître des Spectres",
 		nameEn: "Wraithmonger",
 		difficulty: 6,
 		description: "La terreur qui hante les rêves",
@@ -277,7 +277,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "ageless-walker",
-		name: "Ageless Walker",
+		name: "Rôdeur Éternel",
 		nameEn: "Ageless Walker",
 		difficulty: 5,
 		description: "Le disciple de Xaxos changé en Sans-Nom",
@@ -300,7 +300,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 4 : Rêves Brisés
 	{
 		id: "the-wailing",
-		name: "The Wailing",
+		name: "La Lamentation",
 		nameEn: "The Wailing",
 		difficulty: 6,
 		description: "Le fléau d'onyx",
@@ -312,7 +312,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 4 : De Vieux Souvenirs
 	{
 		id: "the-wanderer",
-		name: "The Wanderer",
+		name: "Le Nomade",
 		nameEn: "The Wanderer",
 		difficulty: 5,
 		description: "Une forme instable que rien n'atteint",
@@ -324,7 +324,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 4 : À l'État Sauvage
 	{
 		id: "necroswarm",
-		name: "Necroswarm",
+		name: "Roncier Funeste",
 		nameEn: "Necroswarm",
 		difficulty: 7,
 		description: "Les ronces qui marchent sur Gravehold",
@@ -337,7 +337,7 @@ export const nemeses: Nemesis[] = [
 	{
 		// Pas de vie propre : chacune de ses quatre gueules a 20 points de vie.
 		id: "experiment-153",
-		name: "Experiment 153",
+		name: "Expérience 153",
 		nameEn: "Experiment 153",
 		difficulty: 3,
 		description: "Le lapin corrompu par le Vide",
@@ -347,7 +347,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "thief-of-dreams",
-		name: "Thief of Dreams",
+		name: "Voleur des Rêves",
 		nameEn: "Thief of Dreams",
 		difficulty: 4,
 		description: "La créature qui déforme l'air et l'esprit",
@@ -358,7 +358,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "risen-thrall",
-		name: "Risen Thrall",
+		name: "Nécrosbire",
 		nameEn: "Risen Thrall",
 		difficulty: 5,
 		description: "Une armée de morts et d'illusions",
@@ -369,7 +369,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "fountain-of-souls",
-		name: "Fountain of Souls",
+		name: "Fontaine des Âmes",
 		nameEn: "Fountain of Souls",
 		difficulty: 8,
 		description: "La créature vivante faite d'éther",
@@ -381,7 +381,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 5 : Retour à Gravehold
 	{
 		id: "fortress",
-		name: "Fortress",
+		name: "Forteresse",
 		nameEn: "Fortress",
 		difficulty: 5,
 		description: "La bête qui s'est bâti une carapace de ruines",
@@ -392,7 +392,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "burrower",
-		name: "Burrower",
+		name: "Fouisseur",
 		nameEn: "Burrower",
 		difficulty: 8,
 		description: "Le monstre qui creuse sous la cité",
@@ -404,7 +404,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 5 : Le Village du Sud
 	{
 		id: "the-burning-kor",
-		name: "The Burning Kor",
+		name: "Kor l'Ardent",
 		nameEn: "The Burning Kor",
 		difficulty: 7,
 		description: "La créature de flammes qui brûle la forêt",
@@ -416,7 +416,7 @@ export const nemeses: Nemesis[] = [
 	// Vague 8 : Le Commencement
 	{
 		id: "the-infecter",
-		name: "The Infecter",
+		name: "L'Infecteur",
 		nameEn: "The Infecter",
 		difficulty: 4,
 		description: "Le marais qui rend malade",
@@ -428,7 +428,7 @@ export const nemeses: Nemesis[] = [
 	{
 		// Pas de vie propre : les deux sorcières doivent être retournées.
 		id: "the-coven",
-		name: "The Coven",
+		name: "L'Assemblée",
 		nameEn: "The Coven",
 		difficulty: 5,
 		description: "Deux sorcières de la Sororité",
@@ -438,7 +438,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "the-blight",
-		name: "The Blight",
+		name: "La Désolation",
 		nameEn: "The Blight",
 		difficulty: 7,
 		description: "Le dieu flétri gardien des cristaux",
@@ -449,7 +449,7 @@ export const nemeses: Nemesis[] = [
 	},
 	{
 		id: "the-wrath",
-		name: "The Wrath",
+		name: "La Colère",
 		nameEn: "The Wrath",
 		difficulty: 8,
 		description: "Le soleil rouge qui se lève sur Gravehold",
