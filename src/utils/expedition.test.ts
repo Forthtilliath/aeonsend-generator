@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { allNemeses } from "../data/catalog";
 import { ALL_EXPANSIONS } from "../data/expansions";
 import { allFoes, allFriends } from "../data/friendsFoes";
 import { marketTemplates } from "../data/marketTemplates";
@@ -9,7 +10,9 @@ import {
 	drawFriendFoes,
 	drawMages,
 	getTiers,
+	pickNemesis,
 } from "./expedition";
+import { createSeededRandom } from "./seededRandom";
 
 const owned = new Set(ALL_EXPANSIONS);
 const market = marketTemplates.get("balanced")?.config ?? [];
@@ -149,6 +152,40 @@ describe("buildExpedition", () => {
 		const first = buildExpedition(setup, market, owned).expedition;
 		const second = buildExpedition(setup, market, owned).expedition;
 		expect(first.id).not.toBe(second.id);
+	});
+});
+
+describe("tirage reproductible (hasard injecté)", () => {
+	const draw = (seed: number, config: SetupConfig = setup) => {
+		const { expedition, warnings } = buildExpedition(
+			{ ...config, friendsFoes: true },
+			market,
+			owned,
+			new Set(),
+			createSeededRandom(seed),
+		);
+		// L'id reste unique à chaque tirage : seul le contenu est comparé.
+		const { id: _id, ...content } = expedition;
+		return { content, warnings };
+	};
+
+	test("même graine : même expédition (mages, Némésis, marché, histoire)", () => {
+		expect(draw(42)).toEqual(draw(42));
+		expect(draw(7, { ...setup, battleCount: 1, tier: 3 })).toEqual(
+			draw(7, { ...setup, battleCount: 1, tier: 3 }),
+		);
+	});
+
+	test("graines différentes : expéditions différentes", () => {
+		expect(draw(1).content).not.toEqual(draw(2).content);
+	});
+
+	test("le hasard fourni décide du tirage", () => {
+		const pool = allNemeses[1];
+		expect(pickNemesis(1, owned, () => 0).nemesis).toBe(at(pool, 0));
+		expect(pickNemesis(1, owned, () => 0.999_999).nemesis).toBe(
+			at(pool, pool.length - 1),
+		);
 	});
 });
 
