@@ -70,6 +70,9 @@ export default defineConfig({
 				// Première installation : contrôle la page tout de suite (hors ligne
 				// dès la première visite). Les mises à jour, elles, attendent l'accord.
 				clientsClaim: true,
+				// Runtime Workbox intégré à sw.js : sinon il est chargé par
+				// importScripts(), refusé par Trusted Types (CSP de vercel.json).
+				inlineWorkboxRuntime: true,
 				// Polices du thème mises en cache pour l'usage hors ligne.
 				globPatterns: ["**/*.{js,css,html,woff2}"],
 				// Images (plateaux, brèches, Némésis) : trop lourdes pour être

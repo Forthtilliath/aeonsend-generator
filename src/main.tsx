@@ -8,6 +8,10 @@ import "./index.css";
 import { App } from "./app.tsx";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { PwaUpdatePrompt } from "./components/PwaUpdatePrompt";
+import { installTrustedTypesPolicy } from "./security/trustedTypes";
+
+// Avant le rendu : l'enregistrement du service worker en dépend.
+installTrustedTypesPolicy();
 
 const appElement = document.getElementById("app");
 if (!appElement) {
