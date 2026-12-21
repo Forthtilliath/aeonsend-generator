@@ -9,6 +9,7 @@ interface HeaderRule {
 }
 interface VercelConfig {
 	ignoreCommand?: string;
+	installCommand?: string;
 	headers: HeaderRule[];
 }
 
@@ -80,6 +81,15 @@ describe("en-têtes de sécurité (vercel.json)", () => {
 
 	// Comparer au seul commit précédent sauterait le déploiement d'une PR dont
 	// le dernier commit ne touche qu'un .md (correctifs compris).
+	// Le cache de build de Vercel restaure le node_modules du déploiement
+	// précédent, et bun install ne le répare pas toujours (copie imbriquée de
+	// magic-string manquante le 2026-12-21) : l'installation repart de zéro.
+	test("l'installation ignore le node_modules du cache", () => {
+		expect(config.installCommand).toBe(
+			"rm -rf node_modules && bun install --frozen-lockfile",
+		);
+	});
+
 	// Le code de retour de la commande, lui, est vérifié en CI dans les
 	// conditions de Vercel (scripts/check-vercel-ignore.sh).
 	test("le build n'est sauté qu'au regard du dernier déploiement", async () => {
