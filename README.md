@@ -44,13 +44,22 @@ Toutes les images de `src/assets` sont en **AVIF** (un tiers plus légères que 
 
 Versions : numéro dans `package.json`, affiché en bas de page, et changements dans [CHANGELOG.md](CHANGELOG.md).
 
+**Avant une release**, Lighthouse à la main (rien à installer) :
+
+1. `bun run build && bun run preview` : le build servi avec les en-têtes de production.
+2. Ouvrir `http://localhost:4173` dans Chrome, **en navigation privée** (les extensions faussent les mesures).
+3. Outils de développement, onglet **Lighthouse** : catégories Performance, Accessibilité, Bonnes pratiques et SEO, une fois en **Mobile** puis une fois en **Ordinateur**, mode « Navigation ».
+4. Tout résultat sous 90, ou tout avertissement de console ou de CSP dans « Bonnes pratiques », est à corriger avant de publier.
+
+La PWA (installation, hors ligne) n'a plus de catégorie dans Lighthouse : c'est le test Playwright hors ligne qui la vérifie.
+
 **Stack** : React 19, TypeScript, Vite, Tailwind CSS 4, zod, vite-plugin-pwa.
 
 ## Sécurité et vie privée
 
 - Aucune donnée n'est envoyée nulle part : pas de compte, pas de traceur, tout reste dans le navigateur.
 - Les données relues depuis le `localStorage` sont validées par un schéma zod avant d'être utilisées. L'expédition en cours est enregistrée sous forme d'id (mages, Némésis, cartes), retrouvés dans les données du jeu : un id inconnu ou une borne dépassée la rejette en entier.
-- Le site est servi avec une Content-Security-Policy stricte et les en-têtes de sécurité usuels (voir [`vercel.json`](vercel.json)).
+- Le site est servi avec une Content-Security-Policy stricte et les en-têtes de sécurité usuels (voir [`vercel.json`](vercel.json)), Trusted Types compris : le navigateur refuse toute injection de HTML ou de script construite à partir d'une chaîne.
 
 ## Licence
 
