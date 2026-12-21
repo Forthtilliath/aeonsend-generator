@@ -39,6 +39,11 @@ jobs:
       - name: Secrets (gitleaks)
         run: cd repo && gitleaks git --no-banner --redact -v .
 
+      # L'étape d'ignore de Vercel rejouée sur un clone de 10 commits, comme
+      # chez Vercel : un code autre que 0 ou 1 fait échouer le déploiement.
+      - name: Étape d'ignore Vercel
+        run: cd repo && bash scripts/check-vercel-ignore.sh
+
       # --ignore-scripts : les scripts d'installation des dépendances ne s'exécutent pas
       # (runner partagé entre plusieurs projets).
       - name: Dépendances
