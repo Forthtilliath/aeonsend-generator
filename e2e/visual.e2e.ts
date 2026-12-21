@@ -29,6 +29,21 @@ for (const tab of ["Boîtes", "Cartes", "Marché"]) {
 	});
 }
 
+test("contenu des boîtes, puis retour au générateur", async ({ page }) => {
+	await page.goto("/");
+	await page.getByRole("link", { name: "Contenu des boîtes" }).click();
+	await page.getByRole("button", { name: "Les Parias" }).click();
+	await expect(page.locator("#box-detail-title")).toHaveText("Les Parias");
+	await settle(page);
+	await expect(page).toHaveScreenshot("contenu-des-boites.png", {
+		fullPage: true,
+	});
+	await expectAccessible(page);
+
+	await page.goBack();
+	await expect(generateButton(page)).toBeVisible();
+});
+
 test("campagne de 4, puis carte du marché agrandie", async ({ page }) => {
 	await page.goto("/");
 	await generateButton(page).click();
@@ -49,10 +64,11 @@ test("campagne de 4, puis carte du marché agrandie", async ({ page }) => {
 });
 
 test.describe("fiche de Qu (plateau et tuile Forme)", () => {
-	// Seule boîte cochée : De Vieux Souvenirs, dont les deux mages sont tirés.
+	// De Vieux Souvenirs, dont les deux mages sont tirés, et Legacy, boîte
+	// autonome obligatoire mais sans mage.
 	test.beforeEach(async ({ page }) => {
 		await presetStorage(page, {
-			ownedExpansions: ["De Vieux Souvenirs"],
+			ownedExpansions: ["Legacy", "De Vieux Souvenirs"],
 			setupConfig: {
 				numPlayers: 2,
 				extraMages: 0,
