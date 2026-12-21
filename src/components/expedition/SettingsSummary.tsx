@@ -14,17 +14,19 @@ interface SettingsSummaryProps {
 interface SummaryChipProps {
 	icon: LucideIcon;
 	label: string;
-	ariaLabel: string;
 	warn?: boolean;
 	onClick: () => void;
 	children: ReactNode;
 }
 
-/** Pastille cliquable : libellé, valeur en cours et accès à l'onglet. */
+/**
+ * Pastille cliquable : libellé, valeur en cours et accès à l'onglet. Son nom
+ * accessible reprend le texte affiché (« Boîtes 21 / 21, modifier »), comme
+ * le demande la règle « libellé dans le nom » (WCAG 2.5.3).
+ */
 const SummaryChip = ({
 	icon: Icon,
 	label,
-	ariaLabel,
 	warn = false,
 	onClick,
 	children,
@@ -32,12 +34,12 @@ const SummaryChip = ({
 	<button
 		type="button"
 		onClick={onClick}
-		aria-label={ariaLabel}
 		className={`summary-chip group ${warn ? "summary-chip--warn" : ""}`}
 	>
 		<Icon className="w-4 h-4 shrink-0 summary-chip__icon" aria-hidden="true" />
 		<span className="summary-chip__label">{label}</span>
 		<span className="summary-chip__value">{children}</span>
+		<span className="sr-only">, modifier</span>
 		<Pencil
 			className="w-3.5 h-3.5 shrink-0 opacity-50 group-hover:opacity-100 transition-opacity"
 			aria-hidden="true"
@@ -56,7 +58,6 @@ export const SettingsSummary = ({
 		<SummaryChip
 			icon={Package}
 			label="Boîtes"
-			ariaLabel={`Boîtes possédées : ${ownedCount} sur ${ALL_EXPANSIONS.length}. Modifier`}
 			warn={ownedCount === 0}
 			onClick={() => onOpen("boxes")}
 		>
@@ -65,24 +66,14 @@ export const SettingsSummary = ({
 			) : (
 				<>
 					{ownedCount}
-					<span className="text-bone-500"> / {ALL_EXPANSIONS.length}</span>
+					<span className="text-bone-400"> / {ALL_EXPANSIONS.length}</span>
 				</>
 			)}
 		</SummaryChip>
-		<SummaryChip
-			icon={Ban}
-			label="Bannies"
-			ariaLabel={`Cartes bannies : ${bannedCount}. Modifier`}
-			onClick={() => onOpen("cards")}
-		>
+		<SummaryChip icon={Ban} label="Bannies" onClick={() => onOpen("cards")}>
 			{bannedCount === 0 ? "Aucune" : bannedCount}
 		</SummaryChip>
-		<SummaryChip
-			icon={Store}
-			label="Marché"
-			ariaLabel={`Marché : ${marketName}. Modifier`}
-			onClick={() => onOpen("market")}
-		>
+		<SummaryChip icon={Store} label="Marché" onClick={() => onOpen("market")}>
 			{marketName}
 		</SummaryChip>
 	</div>

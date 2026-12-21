@@ -266,7 +266,8 @@
 	font-size: 0.7rem;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	color: var(--color-bone-500);
+	/* bone-500 n'atteint pas le contraste 4,5:1 à cette taille. */
+	color: var(--color-bone-400);
 }
 
 .summary-chip__value {
