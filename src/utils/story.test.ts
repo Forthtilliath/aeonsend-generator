@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { allNemeses } from "../data/catalog";
 import { mages } from "../data/mages";
+import { FIFTH_BATTLE_ESCALATIONS } from "../data/story";
 import { at } from "../testing/at";
 import type { Battle } from "../types";
 import {
@@ -79,6 +80,17 @@ describe("generateStory", () => {
 		expect(at(story.transitions, 2)).toContain(
 			nemesisWithArticle(at(battles, 3).nemesis),
 		);
+	});
+
+	test("the fifth battle of a long campaign has its own escalation", () => {
+		const fifth = { ...at(battles, 3), number: 5 } as Battle;
+		const story = generateStory([...battles, fifth], 1);
+		expect(story.transitions.length).toBe(4);
+		expect(
+			FIFTH_BATTLE_ESCALATIONS.some((text) =>
+				at(story.transitions, 3).includes(text),
+			),
+		).toBe(true);
 	});
 
 	test("never repeats a respite within one campaign", () => {

@@ -1,9 +1,11 @@
 import { shuffle } from "@forthtilliath/ts-kit";
+import { LONG_CAMPAIGN_LENGTH } from "../data/campaign";
 import {
 	ARRIVALS,
 	DEFEATS,
 	EPILOGUES,
 	ESCALATIONS,
+	FIFTH_BATTLE_ESCALATIONS,
 	INTROS,
 	RESPITES,
 } from "../data/story";
@@ -116,7 +118,12 @@ export const generateStory = (
 			[
 				pick(DEFEATS, past),
 				pick(RESPITES, past),
-				pick(ESCALATIONS[battle.tier], coming),
+				pick(
+					battle.number === LONG_CAMPAIGN_LENGTH
+						? FIFTH_BATTLE_ESCALATIONS
+						: ESCALATIONS[battle.tier],
+					coming,
+				),
 				pick(ARRIVALS, coming),
 			].join(" "),
 		);

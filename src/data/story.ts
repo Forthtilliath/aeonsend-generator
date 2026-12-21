@@ -47,10 +47,16 @@ export const ESCALATIONS: Record<Tier, string[]> = {
 		"Même les plus vieux mages de Gravehold n'avaient jamais ressenti une telle pression de l'éther.",
 	],
 	4: [
-		"L'ultime épreuve commence : le sort de Gravehold se jouera ici.",
+		"Une épreuve terrible commence : le sort de Gravehold pourrait bien se jouer ici.",
 		"Les brèches hurlent toutes à la fois. Le maître des lieux en personne s'avance.",
 	],
 };
+
+/** Avant le 5e affrontement de la campagne longue (vague 9). */
+export const FIFTH_BATTLE_ESCALATIONS = [
+	"On croyait la guerre gagnée. Mais au-delà des brèches, quelque chose a tout vu, et s'avance à son tour.",
+	"Un dernier ennemi franchit la brèche, plus fort que jamais : l'ultime épreuve commence.",
+];
 
 export const EPILOGUES = [
 	"Si {nemesis} tombe, les cloches de Gravehold sonneront enfin pour célébrer la paix. Sinon, les brèches resteront à jamais ouvertes…",
