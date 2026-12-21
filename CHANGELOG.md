@@ -8,6 +8,13 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 - Page « Contenu des boîtes » (icône en haut à gauche, ou lien dans l'onglet Boîtes des réglages) : nombre de mages, de Némésis et de cartes de chaque boîte, puis le détail d'une boîte, avec ce qu'il reste à saisir (plateau, départ ou cartes d'un mage, illustration d'une Némésis).
 
+- 41 Némésis manquantes, d'après le wiki : toutes les boîtes en ont désormais au moins une, sauf Secrets Enfouis, The Ruins et Tales of Old Gravehold, qui n'en contiennent pas. Noms anglais en attendant ceux de la VF.
+
+### Corrigé
+
+- Difficulté et palier des Némésis des premières boîtes, qui ne correspondaient pas au jeu (Rage Incarnée, Reine Carapace, Maggoth…).
+- Trois Némésis qui n'existent pas dans le jeu (Haze Queen, The Darkness, Doom Vortex) ne sont plus tirées.
+
 ### Modifié
 
 - Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
