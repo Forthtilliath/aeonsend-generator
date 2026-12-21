@@ -185,7 +185,14 @@
 		animation-duration: 0.01ms !important;
 		animation-delay: 0s !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+		/*
+		 * Pas de « transition-duration: 0.01ms » : transition-property vaut
+		 * « all » par défaut, chaque changement de style deviendrait une
+		 * transition, et une mesure faite aussitôt (useFitText) lirait encore
+		 * l'ancienne taille.
+		 */
+		transition: none !important;
+		scroll-behavior: auto !important;
 	}
 }
 /* biome-ignore-end lint/complexity/noImportantStyles: fin */
