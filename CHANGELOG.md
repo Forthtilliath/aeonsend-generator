@@ -10,10 +10,13 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 - Réglage « Cartes promo » (onglet Cartes) : les 24 cartes promo restent rangées dans la boîte de leur vague, mais ne sont tirées que si on l'active. Désactivé par défaut. La page « Contenu des boîtes » les marque et les compte à part (« 27 +1 »).
 - Illustration en fond pour toutes les Némésis (41 de plus).
+- Interrupteur « Amis et ennemis » dans la configuration : un ami et un ennemi tirés au hasard pour chaque affrontement, parmi les boîtes sélectionnées, affichés sous les mages et repris dans l'export texte. Désactivé par défaut.
+- Les 11 amis et 11 ennemis officiels (Le Commencement, The Caverns, The Abyss, Beyond the Breach, The Surface, The Returned), rangés dans leur boîte sur la page « Contenu des boîtes » : capacité, mise en place, règle et cartes de chaque plateau. Traduction maison d'après le wiki, y compris pour Le Commencement en attendant le texte des plateaux VF ; textes des cartes de leurs paquets à venir.
 - 41 Némésis manquantes, d'après le wiki : toutes les boîtes en ont désormais au moins une, sauf Secrets Enfouis, The Ruins et Tales of Old Gravehold, qui n'en contiennent pas. Noms anglais en attendant ceux de la VF.
 
 ### Corrigé
 
+- Lettrine du récit (prologue, transitions, épilogue) alignée sur les deux premières lignes du texte.
 - Difficulté et palier des Némésis des premières boîtes, qui ne correspondaient pas au jeu (Rage Incarnée, Reine Carapace, Maggoth…).
 - Trois Némésis qui n'existent pas dans le jeu (Haze Queen, The Darkness, Doom Vortex) ne sont plus tirées.
 
