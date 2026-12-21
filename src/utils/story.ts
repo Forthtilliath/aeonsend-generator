@@ -6,10 +6,11 @@ import {
 	EPILOGUES,
 	ESCALATIONS,
 	FIFTH_BATTLE_ESCALATIONS,
+	FRIEND_FOE_LINES,
 	INTROS,
 	RESPITES,
 } from "../data/story";
-import type { Battle, Mage, Nemesis, Story } from "../types";
+import type { Battle, Expedition, Mage, Nemesis, Story } from "../types";
 import { pickRandomItem, type Random, secureRandom } from "./helpers";
 
 const capitalize = (text: string): string =>
@@ -80,6 +81,54 @@ const createPicker = (random: Random) => {
 		}
 		return fillTemplate(template, ctx, random);
 	};
+};
+
+/** Index stable (même tirage → même phrase), sans hasard enregistré. */
+const stableIndex = (key: string, length: number): number =>
+	[...key].reduce((sum, char) => sum + (char.codePointAt(0) ?? 0), 0) % length;
+
+/**
+ * Phrase sur l'ami et l'ennemi de l'affrontement, ou `null` s'il en manque un.
+ * Calculée à l'affichage et non enregistrée avec l'histoire : elle suit une
+ * relance de l'ami ou de l'ennemi sans changer le reste du récit.
+ */
+export const friendFoeSentence = ({
+	number,
+	friend,
+	foe,
+}: Pick<Battle, "number" | "friend" | "foe">): string | null => {
+	if (!friend || !foe) return null;
+	const template =
+		FRIEND_FOE_LINES[
+			stableIndex(`${friend.id}|${foe.id}|${number}`, FRIEND_FOE_LINES.length)
+		] ?? "";
+	const friendName = friend.title
+		? `${friend.name} ${friend.title}`
+		: friend.name;
+	const values = new Map([
+		["friend", friendName],
+		["Friend", capitalize(friendName)],
+		["foe", lowerFirst(foe.name)],
+	]);
+	return template.replace(
+		/\{(\w+)\}/g,
+		(match, key: string) => values.get(key) ?? match,
+	);
+};
+
+/**
+ * Texte affiché avant l'affrontement d'index `index` : le prologue pour le
+ * premier, sinon sa transition, suivis de la phrase sur l'ami et l'ennemi.
+ */
+export const storyBefore = (
+	{ battles, story }: Pick<Expedition, "battles" | "story">,
+	index: number,
+): string | undefined => {
+	const base = index === 0 ? story.intro : story.transitions[index - 1];
+	const battle = battles[index];
+	if (!base || !battle) return base;
+	const extra = friendFoeSentence(battle);
+	return extra ? `${base} ${extra}` : base;
 };
 
 /**

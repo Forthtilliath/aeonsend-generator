@@ -6,6 +6,7 @@ import {
 	getTypeLabel,
 	plural,
 } from "./helpers";
+import { storyBefore } from "./story";
 
 const RULE = "=".repeat(63);
 
@@ -35,11 +36,11 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 		"",
 		`${numPlayers} ${plural(numPlayers, "joueur")}`,
 		"",
-		story.intro,
+		storyBefore(expedition, 0) ?? story.intro,
 	];
 
 	battles.forEach((battle, idx) => {
-		const transition = idx > 0 ? story.transitions[idx - 1] : undefined;
+		const transition = idx > 0 ? storyBefore(expedition, idx) : undefined;
 		if (transition) lines.push("", transition);
 		lines.push(
 			"",

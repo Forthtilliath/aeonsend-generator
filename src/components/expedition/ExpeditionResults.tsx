@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import type { useExpedition } from "../../hooks/useExpedition";
 import type { Expedition, Mage, SupplyCard } from "../../types";
 import { buildExpeditionText, expeditionFileName } from "../../utils/exportTxt";
+import { storyBefore } from "../../utils/story";
 import { getExcessBySlotType } from "../../utils/supply";
 import { Button } from "../ui/Button";
 import { BattleCard } from "./BattleCard";
@@ -48,10 +49,13 @@ export const ExpeditionResults = ({
 				Télécharger en TXT
 			</Button>
 
-			<StoryBlock title="Prologue" text={story.intro} />
+			<StoryBlock
+				title="Prologue"
+				text={storyBefore(expedition, 0) ?? story.intro}
+			/>
 
 			{battles.map((battle, idx) => {
-				const transition = idx > 0 ? story.transitions[idx - 1] : undefined;
+				const transition = idx > 0 ? storyBefore(expedition, idx) : undefined;
 				return (
 					// Clé liée au tirage : un nouveau tirage remonte la carte et rejoue ses
 					// animations, même s'il retombe sur la même Némésis.

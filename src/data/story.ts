@@ -58,6 +58,18 @@ export const FIFTH_BATTLE_ESCALATIONS = [
 	"Un dernier ennemi franchit la brèche, plus fort que jamais : l'ultime épreuve commence.",
 ];
 
+/**
+ * Ami et ennemi de l'affrontement, ajoutés après son arrivée. {friend} (nom et
+ * titre) ouvre la phrase ou suit un deux-points ; {foe} (« la Corrosion ») ne
+ * l'ouvre jamais. Aucun mot ne s'accorde avec leur genre.
+ */
+export const FRIEND_FOE_LINES = [
+	"Aux côtés des mages se tient {friend} ; mais dans l'ombre, {foe} prête main-forte à l'ennemi.",
+	"{Friend} se joint à la défense de Gravehold, tandis que {foe} rôde près des brèches au service des Sans-Noms.",
+	"Des renforts arrivent : {friend} combat aux côtés des mages. Hélas, les brèches laissent aussi passer {foe}, qui sert les desseins de l'ennemi.",
+	"Gravehold n'est pas seule : {friend} répond à l'appel. Mais {foe} a choisi son camp, celui des Sans-Noms.",
+];
+
 export const EPILOGUES = [
 	"Si {nemesis} tombe, les cloches de Gravehold sonneront enfin pour célébrer la paix. Sinon, les brèches resteront à jamais ouvertes…",
 	"Le destin de Gravehold repose désormais entre les mains de {mages}. Que l'éther guide leurs sorts.",

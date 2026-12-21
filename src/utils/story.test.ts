@@ -1,14 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import { allNemeses } from "../data/catalog";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import { mages } from "../data/mages";
 import { FIFTH_BATTLE_ESCALATIONS } from "../data/story";
 import { at } from "../testing/at";
 import type { Battle } from "../types";
 import {
 	fillTemplate,
+	friendFoeSentence,
 	generateStory,
 	joinNames,
 	nemesisWithArticle,
+	storyBefore,
 } from "./story";
 
 const battles = ([1, 2, 3, 4] as const).map(
@@ -111,5 +114,50 @@ describe("generateStory", () => {
 		expect(
 			epilogues.some((e) => last.mages.every((m) => e.includes(m.name))),
 		).toBe(true);
+	});
+});
+
+describe("ami et ennemi dans l'histoire", () => {
+	const friend = at(allFriends, 0);
+	const foe = at(allFoes, 0);
+
+	test("nomme l'ami (titre compris) et l'ennemi, en minuscule hors début de phrase", () => {
+		for (const number of [1, 2, 3, 4, 5]) {
+			const sentence = friendFoeSentence({ number, friend, foe }) ?? "";
+			expect(sentence).toContain(`${friend.name} ${friend.title}`);
+			expect(sentence).toContain(
+				foe.name.charAt(0).toLowerCase() + foe.name.slice(1),
+			);
+			expect(sentence).not.toMatch(/\{\w+\}/);
+		}
+	});
+
+	test("même tirage, même phrase ; rien sans ami ou sans ennemi", () => {
+		expect(friendFoeSentence({ number: 1, friend, foe })).toBe(
+			friendFoeSentence({ number: 1, friend, foe }),
+		);
+		expect(friendFoeSentence({ number: 1, friend })).toBeNull();
+		expect(friendFoeSentence({ number: 1, foe })).toBeNull();
+	});
+
+	test("ajoutée au prologue et aux transitions, qui restent sinon intactes", () => {
+		const story = {
+			intro: "Début.",
+			transitions: ["Suite."],
+			epilogue: "Fin.",
+		};
+		const withFriends = battles
+			.slice(0, 2)
+			.map((battle) => ({ ...battle, friend, foe }));
+		expect(storyBefore({ battles: withFriends, story }, 0)).toStartWith(
+			"Début. ",
+		);
+		expect(storyBefore({ battles: withFriends, story }, 1)).toStartWith(
+			"Suite. ",
+		);
+		expect(storyBefore({ battles: battles.slice(0, 2), story }, 1)).toBe(
+			"Suite.",
+		);
+		expect(storyBefore({ battles: withFriends, story }, 2)).toBeUndefined();
 	});
 });
