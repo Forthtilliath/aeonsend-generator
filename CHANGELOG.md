@@ -28,7 +28,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Modifié
 
-- Amis et ennemis rangés en deux colonnes, les amis à gauche et les ennemis à droite (empilés sur mobile), dans la page « Contenu des boîtes » comme au tirage.
+- Amis et ennemis rangés en deux colonnes, les amis à gauche et les ennemis à droite (empilés sur mobile), dans la page « Contenu des boîtes » comme au tirage. Un nom trop long tient sur une ligne : il s'affiche en entier dans la fiche.
 - Amis et ennemis : un appui ouvre leur fiche dans une fenêtre, comme pour les mages et les cartes. Le plateau (capacité avec sa jauge de charges, mise en place, règle) et les cartes de son paquet y sont présentés comme sur la table, teintés turquoise pour un ami, braise pour un ennemi.
 - Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
 
