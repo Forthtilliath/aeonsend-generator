@@ -16,7 +16,8 @@ jobs:
   miroir:
     name: miroir
     runs-on: nas-host
-    timeout-minutes: 10
+    # Jusqu'à 20 min d'attente du déploiement Vercel.
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -53,3 +54,8 @@ jobs:
           echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$d/known_hosts"
           export GIT_SSH_COMMAND="ssh -i $d/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$d/known_hosts -o StrictHostKeyChecking=yes"
           git push "git@github.com:${GITHUB_REPO}.git" refs/ci/head:refs/heads/main
+
+      # Vercel déploie main depuis GitHub : le job échoue (et Gitea le signale)
+      # si ce déploiement échoue. Rien n'est annulé : main est déjà à jour.
+      - name: Attendre le déploiement Vercel
+        run: cd repo && bun scripts/wait-vercel.ts "$GITHUB_REPO" "$(git rev-parse HEAD)"
