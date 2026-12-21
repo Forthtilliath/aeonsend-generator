@@ -24,6 +24,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Modifié
 
+- Amis et ennemis : un appui ouvre leur fiche dans une fenêtre, comme pour les mages et les cartes. Le plateau (capacité avec sa jauge de charges, mise en place, règle) et les cartes de son paquet y sont présentés comme sur la table, teintés turquoise pour un ami, braise pour un ennemi.
 - Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
 
 ### Sécurité
