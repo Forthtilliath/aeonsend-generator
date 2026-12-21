@@ -158,3 +158,21 @@
 .mage-card-zoom .game-card--large .game-card__name {
 	font-size: 1.6rem;
 }
+
+/*
+ * Sur un téléphone, la carte agrandie est étroite : en-tête (qui ne porte que
+ * le nombre d'exemplaires), nom et marges resserrés, pour laisser la place au
+ * texte.
+ */
+@media (max-width: 639px) {
+	.mage-card-zoom .game-card--large .game-card__head {
+		min-height: 3.25rem;
+	}
+	.mage-card-zoom .game-card--large .game-card__panel {
+		padding: 0.9rem 0.9rem 1.5rem;
+	}
+	.mage-card-zoom .game-card--large .game-card__name {
+		margin: 0.15rem 0 0.6rem;
+		font-size: 1.35rem;
+	}
+}
