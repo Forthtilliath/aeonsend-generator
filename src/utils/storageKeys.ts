@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
 	setup: "setupConfig",
 	ownedExpansions: "ownedExpansions",
 	cardBans: "cardBans",
+	includePromos: "includePromos",
 	selectedMarket: "selectedMarket",
 	customMarket: "customMarket",
 	userMarketPresets: "userMarketPresets",

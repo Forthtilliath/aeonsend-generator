@@ -137,6 +137,9 @@ export const cardBansSchema = z.pipe(
 	z.transform((bans): CardBans => ({ banned: toKnownIds(bans.banned) })),
 );
 
+/** Réglage « Cartes promo » : un booléen, rien d'autre. */
+export const includePromosSchema = z.boolean();
+
 /** Bornes partagées avec les champs du formulaire. */
 export const SETUP_LIMITS = {
 	numPlayers: [1, 4],

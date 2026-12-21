@@ -18,6 +18,7 @@ const boxCards = ALL_CARDS.filter((card) => card.expansion === BOX);
 let latest: CardBans = NO_CARD_BANS;
 const Harness = ({ owned = [BOX] }: { owned?: Expansion[] }) => {
 	const [bans, setBans] = useState<CardBans>(NO_CARD_BANS);
+	const [includePromos, setIncludePromos] = useState(false);
 	latest = bans;
 	return (
 		<CardBanSelector
@@ -28,6 +29,8 @@ const Harness = ({ owned = [BOX] }: { owned?: Expansion[] }) => {
 				setBans((prev) => setCardsBanned(prev, cards, banned))
 			}
 			onReset={() => setBans(NO_CARD_BANS)}
+			includePromos={includePromos}
+			onIncludePromosChange={setIncludePromos}
 		/>
 	);
 };
@@ -97,6 +100,21 @@ describe("CardBanSelector", () => {
 		).toBe(true);
 		await user.click(box.getByRole("button", { name: "Tout autoriser" }));
 		expect(latest.banned).toEqual([]);
+	});
+
+	test("cartes promo masquées par défaut, visibles et marquées une fois activées", async () => {
+		const user = userEvent.setup();
+		render(<Harness owned={["Guerre Éternelle"]} />);
+		const summary = screen.getByText("Guerre Éternelle", {
+			selector: "summary",
+		});
+		await user.click(summary);
+		const box = within(summary.closest("details") as HTMLElement);
+		expect(box.queryByText("Noyé dans les flammes")).toBeNull();
+
+		await user.click(screen.getByRole("switch", { name: /Cartes promo/ }));
+		const promo = box.getByText("Noyé dans les flammes").closest("button");
+		expect(promo?.textContent).toContain("Promo");
 	});
 
 	test("« Tout réautoriser » vide la liste, désactivé quand elle l'est", async () => {

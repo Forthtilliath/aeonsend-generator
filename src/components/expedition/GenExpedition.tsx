@@ -14,6 +14,7 @@ import { useExpedition } from "../../hooks/useExpedition";
 import { useMarket } from "../../hooks/useMarket";
 import {
 	cardBansSchema,
+	includePromosSchema,
 	ownedExpansionsSchema,
 	setupConfigSchema,
 } from "../../schemas/storage";
@@ -30,6 +31,7 @@ import {
 	keepOneStandalone,
 	toggleOwnedExpansion,
 } from "../../utils/ownedExpansions";
+import { getExcludedIds, isPromoCard } from "../../utils/promoCards";
 import { STORAGE_KEYS } from "../../utils/storageKeys";
 import { PageShell } from "../ui/PageShell";
 import { AppHeader } from "./AppHeader";
@@ -96,14 +98,26 @@ const GenExpedition: FC = () => {
 		usePersistentState<CardBans>(STORAGE_KEYS.cardBans, NO_CARD_BANS, {
 			schema: cardBansSchema,
 		});
-	const bannedCards = useMemo(() => getBannedIds(cardBans), [cardBans]);
+	// Cartes promo : masquées par défaut, tirables seulement si le joueur les a.
+	const { value: includePromos, setValue: setIncludePromos } =
+		usePersistentState<boolean>(STORAGE_KEYS.includePromos, false, {
+			schema: includePromosSchema,
+		});
+	const userBanned = useMemo(() => getBannedIds(cardBans), [cardBans]);
+	const bannedCards = useMemo(
+		() => getExcludedIds(userBanned, includePromos),
+		[userBanned, includePromos],
+	);
+	// Le résumé ne compte que les bans du joueur, sur les cartes qu'il voit.
 	const bannedOwnedCount = useMemo(
 		() =>
 			ALL_CARDS.filter(
 				(card) =>
-					bannedCards.has(card.id) && ownedExpansions.has(card.expansion),
+					userBanned.has(card.id) &&
+					ownedExpansions.has(card.expansion) &&
+					(includePromos || !isPromoCard(card)),
 			).length,
-		[bannedCards, ownedExpansions],
+		[userBanned, ownedExpansions, includePromos],
 	);
 
 	const market = useMarket();
@@ -228,6 +242,10 @@ const GenExpedition: FC = () => {
 							)
 						}
 						onResetCardBans={() => guardChange(() => setCardBans(NO_CARD_BANS))}
+						includePromos={includePromos}
+						onIncludePromosChange={(include) =>
+							guardChange(() => setIncludePromos(include))
+						}
 						expeditionInProgress={expedition !== null}
 						pendingChange={pendingChange !== null}
 						onConfirmChange={confirmChange}

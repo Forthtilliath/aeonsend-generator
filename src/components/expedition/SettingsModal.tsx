@@ -24,6 +24,9 @@ interface SettingsModalProps {
 	onToggleCardBan: (card: CardData) => void;
 	onSetCardsBanned: (cards: CardData[], banned: boolean) => void;
 	onResetCardBans: () => void;
+	/** Cartes promo tirables (le joueur les possède). */
+	includePromos: boolean;
+	onIncludePromosChange: (include: boolean) => void;
 	/** Une expédition est affichée : changer boîtes ou cartes l'effacera. */
 	expeditionInProgress: boolean;
 	/** Un changement de boîtes ou de cartes attend la confirmation. */
@@ -45,6 +48,8 @@ export const SettingsModal = ({
 	onToggleCardBan,
 	onSetCardsBanned,
 	onResetCardBans,
+	includePromos,
+	onIncludePromosChange,
 	expeditionInProgress,
 	pendingChange,
 	onConfirmChange,
@@ -119,6 +124,8 @@ export const SettingsModal = ({
 									onToggle={onToggleCardBan}
 									onSetBanned={onSetCardsBanned}
 									onReset={onResetCardBans}
+									includePromos={includePromos}
+									onIncludePromosChange={onIncludePromosChange}
 								/>
 							),
 						},

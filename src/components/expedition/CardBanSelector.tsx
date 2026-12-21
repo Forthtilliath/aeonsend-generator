@@ -5,7 +5,9 @@ import { ALL_EXPANSIONS } from "../../data/expansions";
 import type { Card, CardType, Expansion } from "../../types";
 import { type CardBans, getBannedIds } from "../../utils/cardBans";
 import { getTypeLabel } from "../../utils/helpers";
+import { isPromoCard, PROMO_IDS } from "../../utils/promoCards";
 import { TYPE_SYMBOL } from "../../utils/supply";
+import { Switch } from "../ui/Switch";
 import { CardText } from "./CardText";
 import { CostBanner } from "./CostBanner";
 
@@ -17,6 +19,9 @@ interface CardBanSelectorProps {
 	onSetBanned: (cards: Card[], banned: boolean) => void;
 	/** Réautorise toutes les cartes. */
 	onReset: () => void;
+	/** Cartes promo tirables ; masquées de la liste sinon. */
+	includePromos: boolean;
+	onIncludePromosChange: (include: boolean) => void;
 }
 
 interface TypedCard {
@@ -52,6 +57,8 @@ export const CardBanSelector = ({
 	onToggle,
 	onSetBanned,
 	onReset,
+	includePromos,
+	onIncludePromosChange,
 }: CardBanSelectorProps) => {
 	// Un Set : la liste est consultée pour chaque carte de chaque boîte.
 	const bannedIds = useMemo(() => getBannedIds(bans), [bans]);
@@ -65,11 +72,20 @@ export const CardBanSelector = ({
 	const groups = ALL_EXPANSIONS.filter((e) => ownedExpansions.has(e))
 		.map((expansion) => ({
 			expansion,
-			cards: CARDS_BY_EXPANSION.get(expansion) ?? [],
+			cards: (CARDS_BY_EXPANSION.get(expansion) ?? []).filter(
+				({ card }) => includePromos || !isPromoCard(card),
+			),
 		}))
 		.filter(({ cards }) => cards.length > 0);
 	return (
 		<section aria-label="Cartes bannies">
+			<Switch
+				className="mb-4 text-sm text-bone-100"
+				checked={includePromos}
+				onChange={onIncludePromosChange}
+				label="Cartes promo"
+				hint={`${PROMO_IDS.size} cartes promo, rangées dans la boîte de leur vague. Activez si vous les possédez : sinon, elles ne sont jamais tirées.`}
+			/>
 			<div className="mb-2 flex items-start justify-between gap-3 text-sm">
 				<p className="text-bone-400">
 					Cartes allumées : tirables au marché. Touchez une carte pour la
@@ -143,6 +159,9 @@ export const CardBanSelector = ({
 														<span className="ban-card__name min-w-0 flex-1">
 															{card.name}
 														</span>
+														{isPromoCard(card) && (
+															<span className="text-aether-300">Promo</span>
+														)}
 														{isBanned && (
 															<span className="text-ember-300">Bannie</span>
 														)}
