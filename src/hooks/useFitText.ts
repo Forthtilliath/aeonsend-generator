@@ -32,15 +32,36 @@ export const useFitText = <T extends HTMLElement>(content: unknown) => {
 				scale -= STEP;
 				el.style.setProperty("--fit", (scale / 100).toFixed(2));
 			}
-			el.toggleAttribute("data-overflow", overflows());
+			const overflow = overflows();
+			el.toggleAttribute("data-overflow", overflow);
+			// Cadre qui défile hors d'un bouton : atteignable au clavier.
+			if (overflow && !el.closest("button")) el.tabIndex = 0;
+			else el.removeAttribute("tabindex");
 		};
 
 		fit();
-		if (typeof ResizeObserver === "undefined") return;
+		// Les polices des cartes arrivent souvent après le premier calcul : le
+		// cadre garde sa taille, seul cet événement signale le changement. La
+		// nouvelle police ne sert à la mise en page qu'à l'image suivante : mesurer
+		// tout de suite donnerait encore les dimensions de la police de secours.
+		let frame = 0;
+		const refit = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(fit);
+		};
+		const fonts = typeof document === "undefined" ? undefined : document.fonts;
+		fonts?.addEventListener("loadingdone", refit);
 		// Seule la taille du cadre compte : changer la police ne la modifie pas.
-		const observer = new ResizeObserver(fit);
-		observer.observe(el);
-		return () => observer.disconnect();
+		const observer =
+			typeof ResizeObserver === "undefined"
+				? undefined
+				: new ResizeObserver(fit);
+		observer?.observe(el);
+		return () => {
+			fonts?.removeEventListener("loadingdone", refit);
+			cancelAnimationFrame(frame);
+			observer?.disconnect();
+		};
 	}, [content]);
 
 	return ref;

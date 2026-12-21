@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { Modal } from "../components/ui/Modal";
@@ -55,6 +55,7 @@ describe("useFitText", () => {
 		const box = screen.getByTestId("box");
 		expect(box.style.getPropertyValue("--fit")).toBe("1.40");
 		expect(box.hasAttribute("data-overflow")).toBe(false);
+		expect(box.hasAttribute("tabindex")).toBe(false);
 	});
 
 	test("un texte trop long est réduit jusqu'à tenir", () => {
@@ -73,6 +74,47 @@ describe("useFitText", () => {
 		const box = screen.getByTestId("box");
 		expect(box.style.getPropertyValue("--fit")).toBe("0.70");
 		expect(box.hasAttribute("data-overflow")).toBe(true);
+		// Cadre qui défile hors d'un bouton : atteignable au clavier.
+		expect(box.getAttribute("tabindex")).toBe("0");
+	});
+
+	test("dans un bouton, le cadre qui déborde ne devient pas focalisable", () => {
+		mockLayout(300);
+		render(
+			<button type="button">
+				<FitBox text="très long" />
+			</button>,
+		);
+		const box = screen.getByTestId("box");
+		expect(box.hasAttribute("data-overflow")).toBe(true);
+		expect(box.hasAttribute("tabindex")).toBe(false);
+	});
+
+	test("recalculé à l'image qui suit le chargement d'une police", async () => {
+		// happy-dom n'a pas toujours `document.fonts` : un simple émetteur suffit.
+		if (!("fonts" in document)) {
+			Object.defineProperty(document, "fonts", {
+				configurable: true,
+				value: new EventTarget(),
+			});
+		}
+		mockLayout(50);
+		render(<FitBox text="police de secours" />);
+		const box = screen.getByTestId("box");
+		expect(box.style.getPropertyValue("--fit")).toBe("1.40");
+
+		// La vraie police est plus large : le texte prend plus de place.
+		mockLayout(300);
+		act(() => {
+			document.fonts.dispatchEvent(new Event("loadingdone"));
+		});
+		// Mesure différée d'une image : la nouvelle police n'est appliquée qu'alors.
+		expect(box.style.getPropertyValue("--fit")).toBe("1.40");
+		await act(
+			() =>
+				new Promise((resolve) => requestAnimationFrame(() => resolve(null))),
+		);
+		expect(box.style.getPropertyValue("--fit")).toBe("0.70");
 	});
 });
 
