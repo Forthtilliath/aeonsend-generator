@@ -55,8 +55,12 @@ describe("BoxContentsPage", () => {
 				within(detail()).getByRole("list", { name: column }),
 			).getAllByRole("listitem");
 			expect(items).toHaveLength(4);
-			for (const item of items)
+			for (const item of items) {
 				expect(within(item).getByText(label, { exact: true })).toBeTruthy();
+				// Hors tirage, rien ne pose data-revealed : une animation .anim-*
+				// resterait figée sur sa première image, invisible.
+				expect(item.className).not.toContain("anim-");
+			}
 		}
 		await user.click(
 			within(detail()).getByRole("button", { name: /Adelheim, le Forgeron/ }),

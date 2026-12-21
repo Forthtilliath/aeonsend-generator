@@ -60,6 +60,11 @@ const FriendFoeButton = ({
 interface FriendFoeListProps {
 	items: FriendFoe[];
 	showGaps?: boolean;
+	/**
+	 * Classes de chaque élément (animation d'entrée au tirage). Un élément
+	 * relancé change de clé : il est recréé et rejoue son animation.
+	 */
+	itemClassName?: string;
 	/** Relance au tirage ; absente dans la page des boîtes. */
 	onReroll?: (friendFoe: FriendFoe) => void;
 }
@@ -73,6 +78,7 @@ const COLUMN_LABEL = { friend: "Amis", foe: "Ennemis" } as const;
 export const FriendFoeList = ({
 	items,
 	showGaps = false,
+	itemClassName = "",
 	onReroll,
 }: FriendFoeListProps) => {
 	const [selected, setSelected] = useState<FriendFoe | null>(null);
@@ -94,7 +100,7 @@ export const FriendFoeList = ({
 						{list.map((friendFoe) => (
 							<li
 								key={friendFoe.id}
-								className="flex min-w-0 items-stretch gap-1"
+								className={`flex min-w-0 items-stretch gap-1 ${itemClassName}`}
 							>
 								<FriendFoeButton
 									friendFoe={friendFoe}

@@ -20,6 +20,8 @@ export const FriendFoePanel = ({
 			</p>
 			<FriendFoeList
 				items={items}
+				// Révélée avec l'affrontement (data-revealed de BattleCard).
+				itemClassName="anim-rise"
 				onReroll={onReroll && ((item) => onReroll(item.kind))}
 			/>
 		</section>
