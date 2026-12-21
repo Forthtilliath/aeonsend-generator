@@ -80,8 +80,14 @@ describe("en-têtes de sécurité (vercel.json)", () => {
 
 	// Comparer au seul commit précédent sauterait le déploiement d'une PR dont
 	// le dernier commit ne touche qu'un .md (correctifs compris).
-	test("le build n'est sauté qu'au regard du dernier déploiement", () => {
-		expect(config.ignoreCommand).toContain("$VERCEL_GIT_PREVIOUS_SHA");
-		expect(config.ignoreCommand).not.toContain("HEAD^");
+	// Le code de retour de la commande, lui, est vérifié en CI dans les
+	// conditions de Vercel (scripts/check-vercel-ignore.sh).
+	test("le build n'est sauté qu'au regard du dernier déploiement", async () => {
+		expect(config.ignoreCommand).toBe("sh scripts/vercel-ignore.sh");
+		const script = await Bun.file(
+			new URL("../../scripts/vercel-ignore.sh", import.meta.url),
+		).text();
+		expect(script).toContain("$VERCEL_GIT_PREVIOUS_SHA");
+		expect(script).not.toContain("HEAD^");
 	});
 });
