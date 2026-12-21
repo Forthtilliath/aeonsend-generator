@@ -5,13 +5,19 @@ import {
 	type PointerEvent,
 	type ReactNode,
 	useEffect,
+	useId,
 	useRef,
 } from "react";
 
 interface ModalProps {
 	isOpen: boolean;
 	onClose: () => void;
-	children: ReactNode;
+	/**
+	 * Contenu ; en fonction, il reçoit l'id à poser sur son titre (unique par
+	 * modale, via `useId`), qui devient le nom accessible de la boîte.
+	 */
+	children: ReactNode | ((titleId: string) => ReactNode);
+	/** Nom accessible quand le contenu n'a pas de titre visible. */
 	title?: string;
 	/** `false` quand le contenu affiche lui-même sa croix de fermeture. */
 	showCloseButton?: boolean;
@@ -39,6 +45,8 @@ export const Modal = ({
 	const dialogRef = useRef<HTMLDivElement>(null);
 	const previouslyFocused = useRef<HTMLElement | null>(null);
 	const pressedOnBackdrop = useRef(false);
+	const titleId = useId();
+	const labelled = typeof children === "function";
 
 	// `useKeyListener` lit toujours le dernier gestionnaire : un `onClose`
 	// recréé à chaque rendu du parent ne réattache pas l'écouteur.
@@ -112,7 +120,8 @@ export const Modal = ({
 				className={`relative w-full modal-enter ${widthClassName}`}
 				role="dialog"
 				aria-modal="true"
-				aria-labelledby={title ? "modal-title" : undefined}
+				aria-labelledby={labelled ? titleId : undefined}
+				aria-label={labelled ? undefined : title}
 			>
 				{showCloseButton && (
 					<button
@@ -124,7 +133,7 @@ export const Modal = ({
 						<X className="w-8 h-8" />
 					</button>
 				)}
-				{children}
+				{labelled ? children(titleId) : children}
 			</div>
 		</div>
 	);

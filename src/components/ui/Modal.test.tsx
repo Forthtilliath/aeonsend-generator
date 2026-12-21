@@ -17,11 +17,14 @@ const Harness = ({ onClose = () => {} }: { onClose?: () => void }) => {
 					onClose();
 					setOpen(false);
 				}}
-				title="Titre"
 			>
-				<h2 id="modal-title">Titre</h2>
-				<button type="button">Premier</button>
-				<button type="button">Dernier</button>
+				{(titleId) => (
+					<>
+						<h2 id={titleId}>Titre</h2>
+						<button type="button">Premier</button>
+						<button type="button">Dernier</button>
+					</>
+				)}
 			</Modal>
 		</>
 	);
