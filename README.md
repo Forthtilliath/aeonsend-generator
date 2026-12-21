@@ -34,6 +34,8 @@ bun run observatory # après un déploiement qui touche aux en-têtes : note Moz
 
 Tests Playwright (`e2e/`) : captures de référence de chaque écran en mobile et en ordinateur (`e2e/__screenshots__`), contrôle d'accessibilité axe, parcours complet, CSP de production et PWA hors ligne, sur le build servi par `vite preview`. La galerie des cartes (`gallery.html`, serveur de développement seulement) vérifie qu'aucune carte agrandie ne garde un texte trop long. Avant le premier lancement : `node_modules/.bin/playwright install chromium`. Après un changement visuel voulu : `bun run test:e2e --update-snapshots`.
 
+La CI (runner Gitea du NAS) les lance à chaque PR, avec le Chromium d'Alpine de l'image du runner, et compare aux captures `-linux` (les captures locales sont `-win32`). Après un changement visuel voulu, régénérer aussi les captures Linux sur la branche, avant d'ouvrir la PR : `tea actions workflows dispatch captures-linux.yml --ref <branche>`, puis `git pull --rebase` pour récupérer le commit des captures.
+
 ### Images
 
 Toutes les images de `src/assets` sont en **AVIF** (un tiers plus légères que les JPEG d'origine). `bun run images` convertit tout JPEG, PNG ou WebP déposé dans ces dossiers et supprime l'original ; les scripts ci-dessous le lancent eux-mêmes.
