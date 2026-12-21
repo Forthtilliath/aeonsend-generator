@@ -2,6 +2,8 @@
 @import "./styles/fonts.css";
 @import "./styles/theme.css";
 @import "./styles/components.css";
+@import "./styles/ban-card.css";
+@import "./styles/summary-chip.css";
 @import "./styles/pieces.css";
 @import "./styles/game-card.css";
 @import "./styles/mage-card.css";
