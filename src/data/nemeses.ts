@@ -70,6 +70,20 @@ export const nemeses: Record<Tier, Nemesis[]> = {
 			hp: 60,
 			expansion: "Aeon's End",
 		},
+		{
+			// Vie, difficulté et palier (affrontement 2 en expédition) : wiki anglais.
+			// Nom de la VF (Matagot) à confirmer : nom anglais en attendant.
+			id: "horde-crone",
+			name: "Horde-Crone",
+			nameEn: "Horde-Crone",
+			article: "la",
+			difficulty: 6,
+			description: "La vieille qui réveille les troggs",
+			lore: "Des profondeurs sans fin de la caverne, la Horde-Crone a tiré de leur sommeil les tribus troggs, Yud, Orp et Zom. Elles montent en hordes vers Gravehold, et chaque trogg de plus rend les suivants plus redoutables.",
+			tier: 2,
+			hp: 60,
+			expansion: "Les Profondeurs",
+		},
 	],
 	3: [
 		{
