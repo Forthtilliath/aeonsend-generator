@@ -1,4 +1,5 @@
 import type { Mage, MageCard, MageCards } from "../../types";
+import { mageCards as creations } from "../creations/mageCards";
 import { BASE_CARDS } from "./base";
 import { mageCards as wave1 } from "./wave1";
 import { mageCards as wave2 } from "./wave2";
@@ -21,6 +22,7 @@ export const MAGE_CARDS: Readonly<Record<string, MageCards>> = {
 	...wave7,
 	...wave8,
 	...wave9,
+	...creations,
 };
 
 /** Carte de départ et son nombre d'exemplaires en main et en pioche. */

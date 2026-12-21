@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { allCards, allMages, allNemeses } from "../data/catalog";
-import { ALL_EXPANSIONS } from "../data/expansions";
+import { ALL_EXPANSIONS, FORTH_BOX_1 } from "../data/expansions";
 import { allFoes, allFriends } from "../data/friendsFoes";
 import type { Mage } from "../types";
 import {
@@ -36,6 +36,16 @@ describe("boxContents", () => {
 		]);
 		expect(box.foes).toHaveLength(4);
 		expect(getBoxContents("Aeon's End").friends).toEqual([]);
+	});
+
+	test("boîte de créations : 3 mages, 11 amis et 11 ennemis", () => {
+		const box = getBoxContents(FORTH_BOX_1);
+		expect(box.mages.map((m) => m.name)).toEqual(["Forth", "Lyra", "Nathalia"]);
+		expect(box.friends).toHaveLength(11);
+		expect(box.foes).toHaveLength(11);
+		expect(box.friends.every((f) => getFriendFoeGaps(f).length === 0)).toBe(
+			true,
+		);
 	});
 
 	test("manque d'un ami ou d'un ennemi : textes de ses cartes", () => {

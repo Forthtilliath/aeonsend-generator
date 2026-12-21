@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { MageCard, MageCardType } from "../../types";
 import { allMages } from "../catalog";
+import { isCreation } from "../expansions";
 import {
 	BASE_CARDS,
 	expandStartingCards,
@@ -99,7 +100,10 @@ describe("cartes des mages", () => {
 				const label = `${id} ${card.name}`;
 				expect(card.name.trim(), label).toBe(card.name);
 				expect(card.name, label).toBeTruthy();
-				expect(card.nameEn.trim(), label).toBeTruthy();
+				// Une création n'a pas de nom anglais (aucune page du wiki).
+				const mage = allMages.find((m) => m.id === id);
+				if (mage && !isCreation(mage.expansion))
+					expect(card.nameEn?.trim(), label).toBeTruthy();
 				expect(TYPES.has(card.type), label).toBe(true);
 				expect(card.description.trim(), label).toBeTruthy();
 				if (card.cost !== undefined) {
@@ -117,9 +121,9 @@ describe("cartes des mages", () => {
 		}
 	});
 
-	test("un mage n'a pas deux cartes du même nom", () => {
+	test("un mage n'a pas deux cartes du même nom et du même coût", () => {
 		for (const id of Object.keys(MAGE_CARDS)) {
-			const names = allCardsOf(id).map((card) => card.name);
+			const names = allCardsOf(id).map((card) => `${card.name} ${card.cost}`);
 			expect({ id, names: new Set(names).size }).toEqual({
 				id,
 				names: names.length,
@@ -130,7 +134,7 @@ describe("cartes des mages", () => {
 
 describe("clés d'affichage", () => {
 	// Les noms servent de clé React : un doublon mélangerait les cartes affichées.
-	test("noms de paquets uniques par mage, noms de cartes uniques par paquet", () => {
+	test("noms de paquets uniques par mage, cartes (nom et coût) uniques par paquet", () => {
 		for (const [id, entry] of Object.entries(MAGE_CARDS)) {
 			const decks = entry.decks ?? [];
 			const deckNames = decks.map((deck) => deck.name);
@@ -139,7 +143,7 @@ describe("clés d'affichage", () => {
 				deckNames: [...new Set(deckNames)],
 			});
 			for (const deck of decks) {
-				const names = deck.cards.map((card) => card.name);
+				const names = deck.cards.map((card) => `${card.name} ${card.cost}`);
 				expect({ id, deck: deck.name, names }).toEqual({
 					id,
 					deck: deck.name,

@@ -1,4 +1,5 @@
 import type { CardsByType, Mage, Nemesis, Tier } from "../types";
+import { mages as creationMages } from "./creations/mages";
 import { FR_CARD_FILES } from "./fr";
 import { mages as frMages } from "./mages";
 import { nemeses as frNemeses } from "./nemeses";
@@ -22,7 +23,8 @@ export const allCards: CardsByType = {
 	spells: cardSources.flatMap((source) => source.spells),
 };
 
-export const allMages: Mage[] = [...frMages, ...usMages];
+/** Tous les mages : boîtes françaises, traductions maison, puis créations. */
+export const allMages: Mage[] = [...frMages, ...usMages, ...creationMages];
 
 /** Toutes les Némésis, rangées par vague et boîte : FR puis traductions maison. */
 export const NEMESIS_SOURCES: Record<string, Nemesis[]> = {
