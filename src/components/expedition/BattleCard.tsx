@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import type { Battle, Mage, SupplyCard } from "../../types";
 import { plural } from "../../utils/helpers";
 import { Card } from "../ui/Card";
+import { FriendFoePanel } from "./FriendFoePanel";
 import { MagesPanel } from "./MagesPanel";
 import { NemesisHeader } from "./NemesisHeader";
 import { SupplyCard as SupplyCardComponent } from "./SupplyCard";
@@ -66,6 +67,8 @@ export const BattleCard = ({
 					numPlayers={numPlayers}
 					onMageClick={onMageClick}
 				/>
+
+				<FriendFoePanel friend={battle.friend} foe={battle.foe} />
 
 				<div className="flex flex-wrap items-center justify-between gap-2 mb-3">
 					<h3 className="rune-title text-base">Votre marché</h3>

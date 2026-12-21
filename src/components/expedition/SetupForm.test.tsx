@@ -14,6 +14,7 @@ const BASE: SetupConfig = {
 	cardRerolls: 2,
 	removeExcess: true,
 	xaxosOutcast: false,
+	friendsFoes: false,
 };
 
 let latest: SetupConfig = BASE;
@@ -81,5 +82,12 @@ describe("SetupForm", () => {
 			screen.getByRole("switch", { name: /Xaxos : Paria remplace Gravehold/ }),
 		);
 		expect(latest.xaxosOutcast).toBe(true);
+	});
+
+	test("interrupteur Amis et ennemis", async () => {
+		const user = userEvent.setup();
+		render(<Harness />);
+		await user.click(screen.getByRole("switch", { name: /Amis et ennemis/ }));
+		expect(latest.friendsFoes).toBe(true);
 	});
 });

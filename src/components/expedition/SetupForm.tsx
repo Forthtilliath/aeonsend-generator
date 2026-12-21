@@ -97,6 +97,14 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 				hint="Les Parias : autorise au marché les cartes qui ne servent qu'avec Xaxos : Paria."
 			/>
 
+			<Switch
+				className="mt-4"
+				checked={setup.friendsFoes}
+				onChange={(friendsFoes) => update({ friendsFoes })}
+				label="Amis et ennemis"
+				hint="Tire au hasard un ami et un ennemi par affrontement, parmi les boîtes sélectionnées (Le Commencement, The Caverns, The Abyss, vague 9)."
+			/>
+
 			{setup.cardRerolls > 0 && (
 				<Switch
 					className="mt-4"

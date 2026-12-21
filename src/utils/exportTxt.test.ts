@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { allCards, allNemeses } from "../data/catalog";
+import { allFoes, allFriends } from "../data/friendsFoes";
 import { at } from "../testing/at";
 import { makeBattle, makeExpedition, toSupplyCard } from "../testing/fixtures";
 import type { Expedition } from "../types";
@@ -49,6 +50,22 @@ describe("buildExpeditionText", () => {
 		expect(lines.filter((line) => line.endsWith("(Sort)")).length).toBe(4);
 		expect(lines.at(1)).toBe("=".repeat(63));
 		expect(text.endsWith("Épilogue de test.\n")).toBe(true);
+	});
+
+	test("friend and foe, only when drawn", () => {
+		const friend = at(allFriends, 0);
+		const foe = at(allFoes, 0);
+		const withThem = buildExpeditionText(
+			makeExpedition({ battles: [makeBattle({ friend, foe })] }),
+		).split("\n");
+		expect(withThem).toContain(
+			`AMI : ${friend.name}, ${friend.title} - ${friend.abilityTitle} (${friend.abilityCharge} charges)`,
+		);
+		expect(withThem).toContain(
+			`ENNEMI : ${foe.name} - ${foe.abilityTitle} (${foe.abilityCharge} charges)`,
+		);
+		const without = buildExpeditionText(makeExpedition());
+		expect(without).not.toContain("AMI :");
 	});
 
 	test("campaign: title, battle order and transitions between battles", () => {

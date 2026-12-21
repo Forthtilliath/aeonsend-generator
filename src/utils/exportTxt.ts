@@ -1,5 +1,5 @@
 import { formatFileTimestamp } from "@forthtilliath/ts-kit";
-import type { Expedition } from "../types";
+import type { Battle, Expedition, FriendFoe } from "../types";
 import {
 	formatCardCost,
 	formatNemesisLife,
@@ -8,6 +8,19 @@ import {
 } from "./helpers";
 
 const RULE = "=".repeat(63);
+
+const friendFoeLine = (label: string, item: FriendFoe): string =>
+	`${label} : ${item.title ? `${item.name}, ${item.title}` : item.name} - ${item.abilityTitle} (${item.abilityCharge} charges)`;
+
+/** Ami et ennemi tirés, quand le réglage est actif. */
+const friendFoeLines = ({ friend, foe }: Battle): string[] =>
+	friend || foe
+		? [
+				"",
+				...(friend ? [friendFoeLine("AMI", friend)] : []),
+				...(foe ? [friendFoeLine("ENNEMI", foe)] : []),
+			]
+		: [];
 
 export const buildExpeditionText = (expedition: Expedition): string => {
 	const { battles, numPlayers, story } = expedition;
@@ -39,6 +52,7 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 			"",
 			`MAGES (${battle.mages.length} ${plural(battle.mages.length, "tiré")}) :`,
 			...battle.mages.map((m) => `  - ${m.name} (${m.title})`),
+			...friendFoeLines(battle),
 			"",
 			"MARCHÉ :",
 			...battle.supply.map(
