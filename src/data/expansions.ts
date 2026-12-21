@@ -73,6 +73,17 @@ export const waveBoxes = (wave: ExpansionWave): Expansion[] => [
 
 export const ALL_EXPANSIONS: Expansion[] = EXPANSION_WAVES.flatMap(waveBoxes);
 
+/** Boîtes autonomes (de base) : il en faut au moins une pour jouer. */
+export const STANDALONE_EXPANSIONS: ReadonlySet<Expansion> = new Set(
+	EXPANSION_WAVES.map((wave) => wave.standalone),
+);
+
+export const isStandalone = (expansion: Expansion): boolean =>
+	STANDALONE_EXPANSIONS.has(expansion);
+
+/** Boîte de base cochée d'office quand aucune ne l'est. */
+export const DEFAULT_STANDALONE: Expansion = "Aeon's End";
+
 /**
  * Boîtes encore inédites en français : leur contenu est une traduction maison,
  * avec le nom anglais de chaque élément (`nameEn`) pour le retrouver sur le wiki.

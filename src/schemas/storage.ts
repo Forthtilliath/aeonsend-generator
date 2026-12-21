@@ -9,6 +9,7 @@ import {
 } from "../data/expansions";
 import type { Expansion, MarketTemplate, SetupConfig } from "../types";
 import { ALL_CARDS, type CardBans } from "../utils/cardBans";
+import { ensureStandalone } from "../utils/ownedExpansions";
 
 // Tout ce qui est relu depuis le localStorage passe par ces schémas : une
 // valeur invalide (modifiée à la main, ancienne version de l'app…) est rejetée
@@ -84,11 +85,18 @@ const normalizeExpansions = (value: unknown): unknown =>
 				)
 		: value;
 
+/**
+ * Boîtes possédées. Une liste sans boîte autonome (enregistrée avant que l'une
+ * d'elles devienne obligatoire) reçoit la boîte de base par défaut.
+ */
 export const ownedExpansionsSchema = z.pipe(
 	z.transform(normalizeExpansions),
-	z
-		.array(z.enum(ALL_EXPANSIONS as [Expansion, ...Expansion[]]))
-		.check(z.maxLength(ALL_EXPANSIONS.length)),
+	z.pipe(
+		z
+			.array(z.enum(ALL_EXPANSIONS as [Expansion, ...Expansion[]]))
+			.check(z.maxLength(ALL_EXPANSIONS.length)),
+		z.transform(ensureStandalone),
+	),
 );
 
 export const setupConfigSchema = z.object({

@@ -98,8 +98,12 @@ describe("ownedExpansionsSchema", () => {
 
 	test("renames boxes saved under their former name", () => {
 		expect(
-			ownedExpansionsSchema.parse(["Les Cavernes", "Les Abysses", "Origins"]),
-		).toEqual(["The Caverns", "The Abyss", "Origins"]);
+			ownedExpansionsSchema.parse([
+				"Le Commencement",
+				"Les Cavernes",
+				"Les Abysses",
+			]),
+		).toEqual(["Le Commencement", "The Caverns", "The Abyss"]);
 		expect(ownedExpansionsSchema.safeParse(["constructor"]).success).toBe(
 			false,
 		);
@@ -113,6 +117,19 @@ describe("ownedExpansionsSchema", () => {
 				"The Wastes",
 			]),
 		).toEqual(["Aeon's End"]);
+	});
+
+	test("adds the default base box when no standalone box is owned", () => {
+		expect(ownedExpansionsSchema.parse([])).toEqual(["Aeon's End"]);
+		expect(ownedExpansionsSchema.parse(["Le Vide", "Origins"])).toEqual([
+			"Aeon's End",
+			"Le Vide",
+			"Origins",
+		]);
+		expect(ownedExpansionsSchema.parse(["Legacy", "Le Vide"])).toEqual([
+			"Legacy",
+			"Le Vide",
+		]);
 	});
 });
 

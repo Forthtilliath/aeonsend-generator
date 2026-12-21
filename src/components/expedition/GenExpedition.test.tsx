@@ -38,15 +38,42 @@ describe("GenExpedition", () => {
 		expect(generateButton().textContent).toContain("affrontement de palier 3");
 	});
 
-	test("sans boîte cochée : bouton désactivé et lien vers les boîtes", async () => {
+	test("sans boîte autonome enregistrée : Aeon's End cochée, tirage possible", async () => {
 		const user = userEvent.setup();
-		localStorage.setItem("ownedExpansions", "[]");
+		localStorage.setItem("ownedExpansions", '["Le Vide"]');
 		render(<GenExpedition />);
-		expect((generateButton() as HTMLButtonElement).disabled).toBe(true);
-		await user.click(
-			screen.getByRole("button", { name: "Choisir mes boîtes" }),
+		expect((generateButton() as HTMLButtonElement).disabled).toBe(false);
+		await user.click(generateButton());
+		expect(results()).not.toBeNull();
+		await user.click(screen.getByRole("button", { name: "Réglages" }));
+		const aeonsEnd = await screen.findByRole("button", {
+			name: "Aeon's End (autonome)",
+		});
+		expect(aeonsEnd.getAttribute("aria-pressed")).toBe("true");
+	});
+
+	test("la dernière boîte autonome cochée ne se décoche pas", async () => {
+		const user = userEvent.setup();
+		localStorage.setItem("ownedExpansions", '["Legacy","Le Vide"]');
+		render(<GenExpedition />);
+		await user.click(screen.getByRole("button", { name: "Réglages" }));
+		const legacy = await screen.findByRole("button", {
+			name: "Legacy (autonome)",
+		});
+		expect(legacy.getAttribute("aria-disabled")).toBe("true");
+		await user.click(legacy);
+		expect(legacy.getAttribute("aria-pressed")).toBe("true");
+		expect(localStorage.getItem("ownedExpansions")).toBe(
+			'["Legacy","Le Vide"]',
 		);
-		expect(await screen.findByRole("dialog")).toBeTruthy();
+
+		// Une autre boîte autonome cochée : Legacy redevient décochable.
+		await user.click(
+			screen.getByRole("button", { name: "Les Parias (autonome)" }),
+		);
+		expect(legacy.getAttribute("aria-disabled")).toBeNull();
+		await user.click(legacy);
+		expect(stored("ownedExpansions")).toEqual(["Le Vide", "Les Parias"]);
 	});
 
 	test("avertissement affiché puis fermé", async () => {
@@ -99,10 +126,13 @@ describe("GenExpedition", () => {
 		const user = userEvent.setup();
 		render(<GenExpedition />);
 		await user.click(screen.getByRole("button", { name: "Réglages" }));
-		await user.click(
-			await screen.findByRole("button", { name: "Tout décocher" }),
-		);
-		expect(stored("ownedExpansions")).toEqual([]);
+		const clearAll = await screen.findByRole("button", {
+			name: "Tout décocher",
+		});
+		await user.click(clearAll);
+		// La première boîte autonome reste cochée.
+		expect(stored("ownedExpansions")).toEqual(["Aeon's End"]);
+		expect((clearAll as HTMLButtonElement).disabled).toBe(true);
 	});
 
 	describe("localStorage corrompu ou hostile : démarrage par défaut", () => {
@@ -178,7 +208,7 @@ describe("GenExpedition", () => {
 			await user.click(
 				screen.getByRole("button", { name: "Effacer et appliquer" }),
 			);
-			expect(stored("ownedExpansions")).toEqual([]);
+			expect(stored("ownedExpansions")).toEqual(["Aeon's End"]);
 			expect(results()).toBeNull();
 		});
 	});

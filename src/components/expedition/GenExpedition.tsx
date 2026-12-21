@@ -26,7 +26,12 @@ import {
 	setCardsBanned,
 	toggleCardBan,
 } from "../../utils/cardBans";
+import {
+	keepOneStandalone,
+	toggleOwnedExpansion,
+} from "../../utils/ownedExpansions";
 import { STORAGE_KEYS } from "../../utils/storageKeys";
+import { PageShell } from "../ui/PageShell";
 import { AppHeader } from "./AppHeader";
 import { CardModal } from "./CardModal";
 import { ExpeditionResults } from "./ExpeditionResults";
@@ -78,16 +83,13 @@ const GenExpedition: FC = () => {
 		() => new Set(ownedExpansionsList),
 		[ownedExpansionsList],
 	);
-	const toggleExpansion = (expansion: Expansion): void => {
-		setOwnedExpansionsList((prev) =>
-			prev.includes(expansion)
-				? prev.filter((e) => e !== expansion)
-				: [...prev, expansion],
-		);
-	};
-	const noBoxSelected = ownedExpansions.size === 0;
+	// Une boîte autonome reste toujours cochée (cf. utils/ownedExpansions).
+	const toggleExpansion = (expansion: Expansion): void =>
+		setOwnedExpansionsList((prev) => toggleOwnedExpansion(prev, expansion));
 	const setAllExpansions = (owned: boolean): void =>
-		setOwnedExpansionsList(owned ? [...ALL_EXPANSIONS] : []);
+		setOwnedExpansionsList((prev) =>
+			owned ? [...ALL_EXPANSIONS] : keepOneStandalone(prev),
+		);
 	const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null);
 
 	const { value: cardBans, setValue: setCardBans } =
@@ -161,94 +163,80 @@ const GenExpedition: FC = () => {
 	};
 
 	return (
-		<div className="min-h-dvh text-bone-100 px-4 pb-10 md:px-6">
-			<div className="cavern" aria-hidden="true" />
-			<div className="max-w-5xl mx-auto space-y-5">
-				<AppHeader onOpenSettings={() => setSettingsTab("boxes")} />
+		<PageShell>
+			<AppHeader onOpenSettings={() => setSettingsTab("boxes")} />
 
-				<SettingsSummary
-					ownedCount={ownedExpansions.size}
-					bannedCount={bannedOwnedCount}
-					marketName={market.selectedMarketName}
-					onOpen={setSettingsTab}
+			<SettingsSummary
+				ownedCount={ownedExpansions.size}
+				bannedCount={bannedOwnedCount}
+				marketName={market.selectedMarketName}
+				onOpen={setSettingsTab}
+			/>
+
+			<SetupForm setup={setup} onChange={setSetup} />
+
+			<GenerateControls
+				setup={setup}
+				hasExpedition={expedition !== null}
+				onGenerate={handleGenerate}
+				warnings={warnings}
+				onDismissWarnings={dismissWarnings}
+			/>
+
+			{expedition && (
+				<ExpeditionResults
+					expedition={expedition}
+					actions={actions}
+					replaceOnReroll={setup.removeExcess}
+					onCardClick={setSelectedCard}
+					onMageClick={setSelectedMage}
 				/>
+			)}
 
-				<SetupForm setup={setup} onChange={setSetup} />
-
-				<GenerateControls
-					setup={setup}
-					noBoxSelected={noBoxSelected}
-					hasExpedition={expedition !== null}
-					onGenerate={handleGenerate}
-					onChooseBoxes={() => setSettingsTab("boxes")}
-					warnings={warnings}
-					onDismissWarnings={dismissWarnings}
-				/>
-
-				{expedition && (
-					<ExpeditionResults
-						expedition={expedition}
-						actions={actions}
-						replaceOnReroll={setup.removeExcess}
-						onCardClick={setSelectedCard}
-						onMageClick={setSelectedMage}
+			<UndoToast action={undoable} onUndo={undoLast} onDismiss={dismissUndo} />
+			<CardModal card={selectedCard} onClose={() => setSelectedCard(null)} />
+			<Suspense fallback={null}>
+				{selectedMage && (
+					<MageModal
+						mage={selectedMage}
+						onClose={() => setSelectedMage(null)}
 					/>
 				)}
-
-				<UndoToast
-					action={undoable}
-					onUndo={undoLast}
-					onDismiss={dismissUndo}
-				/>
-				<CardModal card={selectedCard} onClose={() => setSelectedCard(null)} />
-				<Suspense fallback={null}>
-					{selectedMage && (
-						<MageModal
-							mage={selectedMage}
-							onClose={() => setSelectedMage(null)}
-						/>
-					)}
-				</Suspense>
-				<Suspense fallback={null}>
-					{settingsTab && (
-						<SettingsModal
-							tab={settingsTab}
-							onTabChange={setSettingsTab}
-							onClose={closeSettings}
-							ownedExpansions={ownedExpansions}
-							onToggleExpansion={(expansion) =>
-								guardChange(() => toggleExpansion(expansion))
-							}
-							onSetAllExpansions={(owned) =>
-								guardChange(() => setAllExpansions(owned))
-							}
-							cardBans={cardBans}
-							onToggleCardBan={(card) =>
-								guardChange(() =>
-									setCardBans((prev) => toggleCardBan(prev, card)),
-								)
-							}
-							onSetCardsBanned={(cards, banned) =>
-								guardChange(() =>
-									setCardBans((prev) => setCardsBanned(prev, cards, banned)),
-								)
-							}
-							onResetCardBans={() =>
-								guardChange(() => setCardBans(NO_CARD_BANS))
-							}
-							expeditionInProgress={expedition !== null}
-							pendingChange={pendingChange !== null}
-							onConfirmChange={confirmChange}
-							onCancelChange={() => setPendingChange(null)}
-							market={market}
-						/>
-					)}
-				</Suspense>
-			</div>
-			<footer className="mt-10 text-center text-xs text-bone-400">
-				Version {__APP_VERSION__}
-			</footer>
-		</div>
+			</Suspense>
+			<Suspense fallback={null}>
+				{settingsTab && (
+					<SettingsModal
+						tab={settingsTab}
+						onTabChange={setSettingsTab}
+						onClose={closeSettings}
+						ownedExpansions={ownedExpansions}
+						onToggleExpansion={(expansion) =>
+							guardChange(() => toggleExpansion(expansion))
+						}
+						onSetAllExpansions={(owned) =>
+							guardChange(() => setAllExpansions(owned))
+						}
+						cardBans={cardBans}
+						onToggleCardBan={(card) =>
+							guardChange(() =>
+								setCardBans((prev) => toggleCardBan(prev, card)),
+							)
+						}
+						onSetCardsBanned={(cards, banned) =>
+							guardChange(() =>
+								setCardBans((prev) => setCardsBanned(prev, cards, banned)),
+							)
+						}
+						onResetCardBans={() => guardChange(() => setCardBans(NO_CARD_BANS))}
+						expeditionInProgress={expedition !== null}
+						pendingChange={pendingChange !== null}
+						onConfirmChange={confirmChange}
+						onCancelChange={() => setPendingChange(null)}
+						market={market}
+					/>
+				)}
+			</Suspense>
+		</PageShell>
 	);
 };
 

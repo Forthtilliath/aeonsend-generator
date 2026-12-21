@@ -1,9 +1,15 @@
+import { Library } from "lucide-react";
 import {
 	ALL_EXPANSIONS,
 	EXPANSION_WAVES,
 	waveBoxes,
 } from "../../data/expansions";
+import { BOXES_ROUTE } from "../../hooks/useHashRoute";
 import type { Expansion } from "../../types";
+import {
+	isLastStandalone,
+	isMinimalSelection,
+} from "../../utils/ownedExpansions";
 
 interface ExpansionSelectorProps {
 	ownedExpansions: ReadonlySet<Expansion>;
@@ -14,6 +20,7 @@ interface ExpansionSelectorProps {
 const LINK = "text-aether-300/90 hover:text-aether-200 disabled:opacity-40";
 const STANDALONE_MARK = "text-aether-400";
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+const RULE_ID = "standalone-rule";
 
 export const ExpansionSelector = ({
 	ownedExpansions,
@@ -24,7 +31,7 @@ export const ExpansionSelector = ({
 	return (
 		<section aria-label="Boîtes possédées">
 			<div className="flex items-center justify-between gap-2 mb-2 text-sm">
-				<span className={count === 0 ? "text-ember-300" : "text-bone-400"}>
+				<span className="text-bone-400">
 					{count} / {ALL_EXPANSIONS.length} sélectionnée{count > 1 ? "s" : ""}
 				</span>
 				<span className="flex gap-3">
@@ -40,7 +47,8 @@ export const ExpansionSelector = ({
 						type="button"
 						className={LINK}
 						onClick={() => onSetAll(false)}
-						disabled={count === 0}
+						disabled={isMinimalSelection(ownedExpansions)}
+						aria-describedby={RULE_ID}
 					>
 						Tout décocher
 					</button>
@@ -63,12 +71,16 @@ export const ExpansionSelector = ({
 							<div className="flex flex-wrap gap-1.5">
 								{waveBoxes(wave).map((expansion) => {
 									const standalone = expansion === wave.standalone;
+									// Reste focalisable et lisible, mais ne se décoche pas.
+									const locked = isLastStandalone(ownedExpansions, expansion);
 									return (
 										<button
 											type="button"
 											key={expansion}
-											onClick={() => onToggle(expansion)}
+											onClick={() => !locked && onToggle(expansion)}
 											aria-pressed={ownedExpansions.has(expansion)}
+											aria-disabled={locked || undefined}
+											aria-describedby={locked ? RULE_ID : undefined}
 											className={`rune-toggle min-h-8 px-2 py-1 text-xs ${standalone ? "font-bold" : "font-semibold"}`}
 										>
 											{standalone && (
@@ -88,12 +100,20 @@ export const ExpansionSelector = ({
 					</li>
 				))}
 			</ul>
-			<p className="mt-1 text-xs text-bone-500">
+			<p id={RULE_ID} className="mt-1 text-xs text-bone-400">
 				<span aria-hidden="true" className={STANDALONE_MARK}>
 					◆
 				</span>{" "}
-				boîte autonome, jouable seule. Chiffres romains : vague de sortie.
+				boîte autonome, jouable seule : au moins une reste cochée. Chiffres
+				romains : vague de sortie.
 			</p>
+			<a
+				href={BOXES_ROUTE}
+				className="mt-3 inline-flex items-center gap-1.5 text-sm text-aether-300 underline hover:text-aether-200"
+			>
+				<Library aria-hidden="true" className="h-4 w-4" />
+				Voir le contenu de chaque boîte
+			</a>
 		</section>
 	);
 };

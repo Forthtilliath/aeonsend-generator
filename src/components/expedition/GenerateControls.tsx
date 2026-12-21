@@ -7,22 +7,21 @@ import { ExpeditionResetConfirm } from "./ExpeditionResetConfirm";
 
 interface GenerateControlsProps {
 	setup: SetupConfig;
-	noBoxSelected: boolean;
 	/** Une expédition est affichée : la remplacer demande confirmation. */
 	hasExpedition: boolean;
 	onGenerate: () => void;
-	onChooseBoxes: () => void;
 	warnings: string[];
 	onDismissWarnings: () => void;
 }
 
-/** Bouton de génération, confirmation de remplacement et avertissements du tirage. */
+/**
+ * Bouton de génération, confirmation de remplacement et avertissements du
+ * tirage. Toujours actif : une boîte autonome au moins reste cochée.
+ */
 export const GenerateControls = ({
 	setup,
-	noBoxSelected,
 	hasExpedition,
 	onGenerate,
-	onChooseBoxes,
 	warnings,
 	onDismissWarnings,
 }: GenerateControlsProps) => {
@@ -39,8 +38,6 @@ export const GenerateControls = ({
 				variant="primary"
 				size="lg"
 				className="w-full"
-				disabled={noBoxSelected}
-				aria-describedby={noBoxSelected ? "no-box-hint" : undefined}
 			>
 				<Sparkles className="w-5 h-5" />
 				{setup.battleCount === CAMPAIGN_LENGTH
@@ -59,19 +56,6 @@ export const GenerateControls = ({
 					L'expédition affichée, avec ses relances et réinitialisations du
 					marché, sera remplacée par un nouveau tirage.
 				</ExpeditionResetConfirm>
-			)}
-
-			{noBoxSelected && (
-				<p id="no-box-hint" className="text-center text-sm text-ember-300">
-					Aucune boîte sélectionnée : rien à tirer.{" "}
-					<button
-						type="button"
-						onClick={onChooseBoxes}
-						className="underline text-aether-300 hover:text-aether-200"
-					>
-						Choisir mes boîtes
-					</button>
-				</p>
 			)}
 
 			{warnings.length > 0 && (

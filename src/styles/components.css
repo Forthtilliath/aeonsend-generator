@@ -125,6 +125,11 @@
 	color: var(--color-bone-100);
 }
 
+/* Bouton verrouillé (dernière boîte autonome cochée) : même aspect, sans action. */
+.rune-toggle[aria-disabled="true"] {
+	cursor: not-allowed;
+}
+
 .rune-toggle[aria-pressed="true"] {
 	border-color: var(--color-aether-500);
 	background:
