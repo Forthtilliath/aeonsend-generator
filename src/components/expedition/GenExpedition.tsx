@@ -1,6 +1,6 @@
 import { usePersistentState } from "@forthtilliath/react-kit/usePersistentState";
 import { Sparkles, X } from "lucide-react";
-import { type FC, useMemo, useState } from "react";
+import { type FC, lazy, Suspense, useMemo, useState } from "react";
 import { ALL_EXPANSIONS } from "../../data/expansions";
 import { useExpedition } from "../../hooks/useExpedition";
 import { useMarket } from "../../hooks/useMarket";
@@ -22,10 +22,19 @@ import { Button } from "../ui/Button";
 import { AppHeader } from "./AppHeader";
 import { CardModal } from "./CardModal";
 import { ExpeditionResults } from "./ExpeditionResults";
-import { MageModal } from "./MageModal";
-import { SettingsModal, type SettingsTab } from "./SettingsModal";
+import type { SettingsTab } from "./SettingsModal";
 import { SettingsSummary } from "./SettingsSummary";
 import { SetupForm } from "./SetupForm";
+
+// Modales lourdes (cartes de départ des mages, listes de cartes à bannir) :
+// chargées à la première ouverture, hors du JS de démarrage. Le service worker
+// les précharge, donc l'ouverture reste immédiate, même hors ligne.
+const MageModal = lazy(() =>
+	import("./MageModal").then((m) => ({ default: m.MageModal })),
+);
+const SettingsModal = lazy(() =>
+	import("./SettingsModal").then((m) => ({ default: m.SettingsModal })),
+);
 
 const DEFAULT_SETUP: SetupConfig = {
 	numPlayers: 2,
@@ -194,34 +203,49 @@ const FormExpedition: FC = () => {
 				)}
 
 				<CardModal card={selectedCard} onClose={() => setSelectedCard(null)} />
-				<MageModal mage={selectedMage} onClose={() => setSelectedMage(null)} />
-				<SettingsModal
-					tab={settingsTab}
-					onTabChange={setSettingsTab}
-					onClose={closeSettings}
-					ownedExpansions={ownedExpansions}
-					onToggleExpansion={(expansion) =>
-						guardChange(() => toggleExpansion(expansion))
-					}
-					onSetAllExpansions={(owned) =>
-						guardChange(() => setAllExpansions(owned))
-					}
-					cardBans={cardBans}
-					onToggleCardBan={(card) =>
-						guardChange(() => setCardBans((prev) => toggleCardBan(prev, card)))
-					}
-					onSetCardsBanned={(cards, banned) =>
-						guardChange(() =>
-							setCardBans((prev) => setCardsBanned(prev, cards, banned)),
-						)
-					}
-					onResetCardBans={() => guardChange(() => setCardBans(NO_CARD_BANS))}
-					expeditionInProgress={expedition !== null}
-					pendingChange={pendingChange !== null}
-					onConfirmChange={confirmChange}
-					onCancelChange={() => setPendingChange(null)}
-					market={market}
-				/>
+				<Suspense fallback={null}>
+					{selectedMage && (
+						<MageModal
+							mage={selectedMage}
+							onClose={() => setSelectedMage(null)}
+						/>
+					)}
+				</Suspense>
+				<Suspense fallback={null}>
+					{settingsTab && (
+						<SettingsModal
+							tab={settingsTab}
+							onTabChange={setSettingsTab}
+							onClose={closeSettings}
+							ownedExpansions={ownedExpansions}
+							onToggleExpansion={(expansion) =>
+								guardChange(() => toggleExpansion(expansion))
+							}
+							onSetAllExpansions={(owned) =>
+								guardChange(() => setAllExpansions(owned))
+							}
+							cardBans={cardBans}
+							onToggleCardBan={(card) =>
+								guardChange(() =>
+									setCardBans((prev) => toggleCardBan(prev, card)),
+								)
+							}
+							onSetCardsBanned={(cards, banned) =>
+								guardChange(() =>
+									setCardBans((prev) => setCardsBanned(prev, cards, banned)),
+								)
+							}
+							onResetCardBans={() =>
+								guardChange(() => setCardBans(NO_CARD_BANS))
+							}
+							expeditionInProgress={expedition !== null}
+							pendingChange={pendingChange !== null}
+							onConfirmChange={confirmChange}
+							onCancelChange={() => setPendingChange(null)}
+							market={market}
+						/>
+					)}
+				</Suspense>
 			</div>
 		</div>
 	);

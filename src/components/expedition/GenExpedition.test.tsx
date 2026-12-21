@@ -46,7 +46,7 @@ describe("GenExpedition", () => {
 		await user.click(
 			screen.getByRole("button", { name: "Choisir mes boîtes" }),
 		);
-		expect(screen.getByRole("dialog")).toBeTruthy();
+		expect(await screen.findByRole("dialog")).toBeTruthy();
 	});
 
 	test("avertissement affiché puis fermé", async () => {
@@ -69,7 +69,9 @@ describe("GenExpedition", () => {
 		const user = userEvent.setup();
 		render(<GenExpedition />);
 		await user.click(screen.getByRole("button", { name: "Réglages" }));
-		await user.click(screen.getByRole("button", { name: "Tout décocher" }));
+		await user.click(
+			await screen.findByRole("button", { name: "Tout décocher" }),
+		);
 		expect(stored("ownedExpansions")).toEqual([]);
 	});
 
@@ -115,7 +117,9 @@ describe("GenExpedition", () => {
 			render(<GenExpedition />);
 			await user.click(generateButton());
 			await user.click(screen.getByRole("button", { name: "Réglages" }));
-			await user.click(screen.getByRole("button", { name: "Tout décocher" }));
+			await user.click(
+				await screen.findByRole("button", { name: "Tout décocher" }),
+			);
 			return user;
 		};
 
