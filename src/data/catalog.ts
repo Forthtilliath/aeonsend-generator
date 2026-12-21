@@ -1,5 +1,6 @@
 import type { CardsByType, Mage, Nemesis, Tier } from "../types";
 import { mages as creationMages } from "./creations/mages";
+import { FIFTH_BATTLE_NEMESIS_IDS } from "./fifthBattle";
 import { FR_CARD_FILES } from "./fr";
 import { mages as frMages } from "./mages";
 import { nemeses as frNemeses } from "./nemeses";
@@ -41,3 +42,8 @@ export const allNemeses: Record<Tier, Nemesis[]> = {
 	3: nemesesOfTier(3),
 	4: nemesesOfTier(4),
 };
+
+/** Boss possibles du 5e affrontement, dans l'ordre de la liste du wiki. */
+export const fifthBattleNemeses: Nemesis[] = FIFTH_BATTLE_NEMESIS_IDS.flatMap(
+	(id) => [...frNemeses, ...usNemeses].filter((nemesis) => nemesis.id === id),
+);
