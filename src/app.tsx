@@ -1,6 +1,5 @@
-import FormExpedition from "./components/expedition/GenExpedition";
-import "./index.css";
+import GenExpedition from "./components/expedition/GenExpedition";
 
 export function App() {
-	return <FormExpedition />;
+	return <GenExpedition />;
 }

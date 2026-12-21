@@ -1,5 +1,11 @@
 import { createPluralize, pickRandom } from "@forthtilliath/ts-kit";
-import type { Card, Expansion, MarketCondition } from "../types";
+import type {
+	Card,
+	CardTypeMarket,
+	Expansion,
+	MageCardType,
+	MarketCondition,
+} from "../types";
 
 export const isExpansionOwned = (
 	expansion: Expansion,
@@ -10,15 +16,18 @@ export const matchesCondition = (
 	card: Card,
 	condition: MarketCondition,
 ): boolean => {
-	if (condition.operator === "any") return true;
-	if (condition.cost === null) return true;
-	if (condition.operator === "<=") return card.cost <= condition.cost;
-	if (condition.operator === ">=") return card.cost >= condition.cost;
-	if (condition.operator === "=") return card.cost === condition.cost;
-	if (condition.operator === "range") {
-		return card.cost >= condition.cost && card.cost <= condition.costMax;
+	switch (condition.operator) {
+		case "any":
+			return true;
+		case "<=":
+			return card.cost <= condition.cost;
+		case ">=":
+			return card.cost >= condition.cost;
+		case "=":
+			return card.cost === condition.cost;
+		case "range":
+			return card.cost >= condition.cost && card.cost <= condition.costMax;
 	}
-	return false;
 };
 
 /** Coût affiché : « 6 », ou « 6* » quand une condition peut le réduire. */
@@ -33,7 +42,9 @@ export const formatCardCost = (card: Card): string =>
 		? formatCost(card, card.cost)
 		: `${formatCost(card, card.cost)} (développer : ${formatCost(card, card.developCost)})`;
 
-const TYPE_LABELS: Record<string, string> = {
+// Table complète, vérifiée par le typage : un type ajouté sans libellé ne
+// compile pas, au lieu de s'afficher en « Sort » par défaut.
+const TYPE_LABELS: Record<MageCardType | CardTypeMarket, string> = {
 	gem: "Gemme",
 	relic: "Relique",
 	spell: "Sort",
@@ -45,11 +56,10 @@ const TYPE_LABELS: Record<string, string> = {
 	upgrade: "Amélioration",
 };
 
-export const getTypeLabel = (type: string): string =>
-	TYPE_LABELS[type] ?? "Sort";
+export const getTypeLabel = (type: MageCardType | CardTypeMarket): string =>
+	TYPE_LABELS[type];
 
 export const getCriteriaLabel = (criteria: MarketCondition): string => {
-	if (!criteria) return "";
 	if (criteria.operator === "any") return "Tout";
 	if (criteria.operator === "range") {
 		return `Entre ${criteria.cost}⚡ et ${criteria.costMax}⚡`;
