@@ -24,6 +24,11 @@ dist-ssr
 *.sw?
 .claude/settings.json
 
+# Playwright : rapports et résultats (les captures de référence sont suivies)
+/test-results/
+/playwright-report/
+/blob-report/
+
 # Scans bruts des plateaux (versions recadrées dans src/assets/mages)
 /mages/
 
