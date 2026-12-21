@@ -4,7 +4,20 @@
  */
 export const CAMPAIGN_LENGTH = 4;
 
-/** Choix proposés : un affrontement seul, ou la campagne entière. */
-export const BATTLE_COUNTS = [1, CAMPAIGN_LENGTH] as const;
+/**
+ * Campagne longue de la vague 9 (Beyond the Breach) : les 4 paliers, puis un
+ * 5e affrontement contre un boss tiré dans une liste à part (fifthBattle.ts).
+ */
+export const LONG_CAMPAIGN_LENGTH = 5;
+
+/** Plafond du nombre d'affrontements d'une expédition (schémas). */
+export const MAX_BATTLES = LONG_CAMPAIGN_LENGTH;
+
+/** Choix proposés : un affrontement seul, la campagne, ou la campagne longue. */
+export const BATTLE_COUNTS = [
+	1,
+	CAMPAIGN_LENGTH,
+	LONG_CAMPAIGN_LENGTH,
+] as const;
 
 export type BattleCount = (typeof BATTLE_COUNTS)[number];

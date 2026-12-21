@@ -1,5 +1,5 @@
 import { z } from "zod/mini";
-import { CAMPAIGN_LENGTH } from "../data/campaign";
+import { MAX_BATTLES } from "../data/campaign";
 import { allCards, allMages, allNemeses } from "../data/catalog";
 import { allFoes, allFriends } from "../data/friendsFoes";
 import type {
@@ -53,7 +53,7 @@ const MAX_MAGES = SETUP_LIMITS.numPlayers[1] + SETUP_LIMITS.extraMages[1];
 const storyText = z.string().check(z.maxLength(2000));
 
 const storedBattleSchema = z.object({
-	number: intBetween(1, CAMPAIGN_LENGTH),
+	number: intBetween(1, MAX_BATTLES),
 	tier: z.literal([1, 2, 3, 4]),
 	nemesis: knownId(NEMESES, "Némésis"),
 	mages: z
@@ -82,7 +82,7 @@ export const storedExpeditionSchema = z.nullable(
 		id: z.string().check(z.minLength(1), z.maxLength(64)),
 		battles: z
 			.array(storedBattleSchema)
-			.check(z.minLength(1), z.maxLength(CAMPAIGN_LENGTH)),
+			.check(z.minLength(1), z.maxLength(MAX_BATTLES)),
 		marketConfig: z
 			.array(marketConditionSchema)
 			.check(z.minLength(1), z.maxLength(MARKET_SIZE)),
@@ -90,7 +90,7 @@ export const storedExpeditionSchema = z.nullable(
 		numPlayers: intBetween(...SETUP_LIMITS.numPlayers),
 		story: z.object({
 			intro: storyText,
-			transitions: z.array(storyText).check(z.maxLength(CAMPAIGN_LENGTH - 1)),
+			transitions: z.array(storyText).check(z.maxLength(MAX_BATTLES - 1)),
 			epilogue: storyText,
 		}),
 	}),

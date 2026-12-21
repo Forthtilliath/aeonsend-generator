@@ -14,7 +14,7 @@ import {
 const setup: SetupConfig = {
 	numPlayers: 4,
 	extraMages: 3,
-	battleCount: 4,
+	battleCount: 5,
 	tier: 1,
 	marketResets: 2,
 	cardRerolls: 3,
@@ -96,7 +96,7 @@ describe("expédition enregistrée", () => {
 		"relances hors bornes": (copy) => {
 			at(copy.battles, 0).remainingRerolls = 99;
 		},
-		"plus d'affrontements que la campagne": (copy) => {
+		"plus d'affrontements que la campagne longue": (copy) => {
 			copy.battles.push(at(copy.battles, 0));
 		},
 		"marché trop grand": (copy) => {
