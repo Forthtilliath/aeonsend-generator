@@ -1,5 +1,5 @@
-import quCreation from "../assets/mage-tiles/qu-de-vieux-souvenirs-creation.jpg";
-import quDestruction from "../assets/mage-tiles/qu-de-vieux-souvenirs-destruction.jpg";
+import quCreation from "../assets/mage-tiles/qu-de-vieux-souvenirs-creation.avif";
+import quDestruction from "../assets/mage-tiles/qu-de-vieux-souvenirs-destruction.avif";
 import { slugify } from "../utils/slug";
 
 /**
@@ -16,7 +16,7 @@ const bySlug = (files: Record<string, string>): Map<string, string> =>
 
 /** Haut des plateaux Némésis, récupéré par scripts/nemesis-art.ps1. */
 const NEMESIS_ART = bySlug(
-	import.meta.glob<string>("../assets/nemeses/*.jpg", {
+	import.meta.glob<string>("../assets/nemeses/*.avif", {
 		eager: true,
 		query: "?url",
 		import: "default",
@@ -24,12 +24,12 @@ const NEMESIS_ART = bySlug(
 );
 
 /**
- * Plateaux des mages, scannés puis recadrés (960 px de large). Déposer un scan
- * dans src/assets/mages/<slug du nom>.jpg (ex. « moineau.jpg ») suffit à
- * l'afficher dans la fiche du mage.
+ * Plateaux des mages, scannés puis recadrés (960 px de large), en AVIF. Déposer
+ * un scan dans src/assets/mages/<slug du nom>.jpg (ex. « moineau.jpg ») puis
+ * lancer `bun run images` suffit à l'afficher dans la fiche du mage.
  */
 const MAGE_BOARDS = bySlug(
-	import.meta.glob<string>("../assets/mages/*.{jpg,png,webp}", {
+	import.meta.glob<string>("../assets/mages/*.avif", {
 		eager: true,
 		query: "?url",
 		import: "default",
@@ -38,7 +38,7 @@ const MAGE_BOARDS = bySlug(
 
 /** Faces des tuiles de brèches (`<id>-open` / `<id>-closed`), cf. breachTiles.ts. */
 const BREACH_FACES = bySlug(
-	import.meta.glob<string>("../assets/breaches/*.jpg", {
+	import.meta.glob<string>("../assets/breaches/*.avif", {
 		eager: true,
 		query: "?url",
 		import: "default",

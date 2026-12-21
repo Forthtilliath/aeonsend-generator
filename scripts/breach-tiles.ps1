@@ -7,7 +7,7 @@
   aeonsend.wiki.gg, les détoure, les remet à l'endroit et pose par-dessus la
   traduction française décrite dans src/data/breachTiles.json : bandeaux des
   faces ouvertes, médaillon, coûts « Stabiliser » et « Ouvrir » des faces
-  fermées. Résultat : src/assets/breaches/<id>-open.jpg et <id>-closed.jpg
+  fermées. Résultat : src/assets/breaches/<id>-open.avif et <id>-closed.avif
   (512 px). Les images du wiki sont gardées en cache dans le dossier
   temporaire : seuls les fichiers manquants sont téléchargés.
 
@@ -25,7 +25,6 @@ $OutDir = Join-Path $Root 'src\assets\breaches'
 $Cache = Join-Path ([IO.Path]::GetTempPath()) 'aeonsend-breach-tiles'
 $Api = 'https://aeonsend.wiki.gg/api.php'
 $UserAgent = 'aeonsend-generator-build/1.0'
-$Quality = 80L
 New-Item -ItemType Directory -Force $OutDir, $Cache | Out-Null
 
 # --- Compilation du rendu (System.Drawing) ---
@@ -90,19 +89,21 @@ function New-ClosedFace($tile, $face) {
 	return $bmp
 }
 
-$codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -EQ 'image/jpeg'
-$params = New-Object System.Drawing.Imaging.EncoderParameters 1
-$params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), $Quality
 
 foreach ($entry in $Data.tiles.PSObject.Properties) {
 	$id, $tile = $entry.Name, $entry.Value
 	if ($Only -and $id -notin $Only) { continue }
 	$open = [TileImage]::Normalize((Get-WikiFile $tile.open.file), 0)
 	Write-Boxes $open $tile.open
-	$open.Save((Join-Path $OutDir "$id-open.jpg"), $codec, $params); $open.Dispose()
+	# PNG sans perte : seule la conversion en AVIF compresse.
+	$open.Save((Join-Path $OutDir "$id-open.png"), [System.Drawing.Imaging.ImageFormat]::Png); $open.Dispose()
 	if ($tile.closed) {
 		$closed = New-ClosedFace $tile $tile.closed
-		$closed.Save((Join-Path $OutDir "$id-closed.jpg"), $codec, $params); $closed.Dispose()
+		$closed.Save((Join-Path $OutDir "$id-closed.png"), [System.Drawing.Imaging.ImageFormat]::Png); $closed.Dispose()
 	}
 	Write-Host "$id : ok"
 }
+
+# PNG produits convertis en AVIF (scripts/to-avif.ts).
+bun (Join-Path $PSScriptRoot 'to-avif.ts') breaches
+if ($LASTEXITCODE -ne 0) { throw 'Conversion en AVIF échouée' }

@@ -89,7 +89,7 @@ describe("MageBoard", () => {
 	});
 
 	test("sans tuile : ni bouton ni légende", () => {
-		render(<MageBoard board="/plateau.jpg" mageName="Test" />);
+		render(<MageBoard board="/plateau.avif" mageName="Test" />);
 		expect(screen.queryByRole("button")).toBeNull();
 		expect(screen.queryByText(/pour la retourner/)).toBeNull();
 	});

@@ -6,7 +6,7 @@
   Télécharge le recto du plateau Némésis (image principale de sa page sur
   aeonsend.wiki.gg, sinon sur aeonsend.fandom.com), garde le haut
   du plateau (l'illustration, sans le texte), le réduit et l'enregistre en JPEG
-  dans src/assets/nemeses/<slug du nom français>.jpg. L'appli le trouve par ce
+  dans src/assets/nemeses/<slug du nom français>.avif (PNG intermédiaire converti par scripts/to-avif.ts). L'appli le trouve par ce
   slug (src/data/artwork.ts) : une Némésis sans fichier s'affiche sans image.
   À relancer seulement pour ajouter une Némésis (les fichiers existants sont
   gardés, sauf avec -Force).
@@ -61,7 +61,6 @@ $OutDir = Join-Path $PSScriptRoot '..\src\assets\nemeses'
 # Part haute du plateau occupée par l'illustration, et largeur finale.
 $ArtRatio = 0.4
 $Width = 960
-$Quality = 78L
 
 # Même règle que `slugify` dans src/utils/slug.ts.
 function Get-Slug([string]$Name) {
@@ -82,17 +81,16 @@ function Get-MatUrl([string]$Title) {
 	return $null
 }
 
-$jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
-$params = New-Object System.Drawing.Imaging.EncoderParameters 1
-$params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), $Quality
 
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) 'nemesis-art.tmp'
 $missing = @()
 
 foreach ($entry in $Nemeses.GetEnumerator()) {
-	$target = Join-Path $OutDir "$(Get-Slug $entry.Key).jpg"
-	if ((Test-Path $target) -and -not $Force) { continue }
+	$slug = Get-Slug $entry.Key
+	if ((Test-Path (Join-Path $OutDir "$slug.avif")) -and -not $Force) { continue }
+	# PNG sans perte : seule la conversion en AVIF compresse.
+	$target = Join-Path $OutDir "$slug.png"
 
 	$url = Get-MatUrl $entry.Value
 	if (-not $url) { $missing += "$($entry.Key) ($($entry.Value))"; continue }
@@ -116,7 +114,7 @@ foreach ($entry in $Nemeses.GetEnumerator()) {
 		$g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
 		$g.DrawImage($src, (New-Object System.Drawing.Rectangle 0, 0, $Width, $height),
 			(New-Object System.Drawing.Rectangle 0, 0, $src.Width, $cropH), [System.Drawing.GraphicsUnit]::Pixel)
-		$dst.Save($target, $jpeg, $params)
+		$dst.Save($target, [System.Drawing.Imaging.ImageFormat]::Png)
 		$g.Dispose(); $dst.Dispose()
 		Write-Host "OK  $($entry.Key)"
 	} finally {
@@ -125,6 +123,11 @@ foreach ($entry in $Nemeses.GetEnumerator()) {
 }
 
 Remove-Item $tmp -ErrorAction SilentlyContinue
+
+# PNG produits convertis en AVIF (scripts/to-avif.ts).
+bun (Join-Path $PSScriptRoot 'to-avif.ts') nemeses
+if ($LASTEXITCODE -ne 0) { throw 'Conversion en AVIF échouée' }
+
 if ($missing.Count) {
 	Write-Host "`nIntrouvables sur le wiki :" -ForegroundColor Yellow
 	$missing | ForEach-Object { Write-Host "  $_" }

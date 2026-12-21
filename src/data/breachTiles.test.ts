@@ -109,9 +109,9 @@ describe("tuiles de brèches", () => {
 			const tiles = [...getMageBreaches(mage), ...getMageExtraBreaches(mage)];
 			for (const placed of tiles) {
 				if (!placed) continue;
-				expect(files.has(`${placed.id}-open.jpg`)).toBe(true);
+				expect(files.has(`${placed.id}-open.avif`)).toBe(true);
 				if (placed.tile.closed) {
-					expect(files.has(`${placed.id}-closed.jpg`)).toBe(true);
+					expect(files.has(`${placed.id}-closed.avif`)).toBe(true);
 				}
 			}
 		}

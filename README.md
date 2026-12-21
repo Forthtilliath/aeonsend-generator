@@ -33,8 +33,10 @@ Tests Playwright (`e2e/`) : captures de référence de chaque écran en mobile e
 
 ### Images
 
-- **Némésis** : `.\scripts\nemesis-art.ps1` (PowerShell, Windows) télécharge le plateau de chaque Némésis sur le wiki ([aeonsend.wiki.gg](https://aeonsend.wiki.gg), sinon fandom), en garde l'illustration et l'enregistre dans `src/assets/nemeses/<slug du nom>.jpg`. Pour une nouvelle Némésis, ajouter son nom anglais dans le tableau du script et le relancer.
-- **Plateaux des mages** : déposer un scan dans `src/assets/mages/<slug du nom>.jpg` (ex. `moineau.jpg`, `qu-de-vieux-souvenirs.jpg`) ; il s'affiche dans la fiche du mage. Une tuile recto verso posée sur le plateau (ex. tuile Forme de Qu) se déclare dans `MAGE_TILES` (`src/data/artwork.ts`), avec ses deux faces dans `src/assets/mage-tiles/` : un clic la retourne.
+Toutes les images de `src/assets` sont en **AVIF** (un tiers plus légères que les JPEG d'origine). `bun run images` convertit tout JPEG, PNG ou WebP déposé dans ces dossiers et supprime l'original ; les scripts ci-dessous le lancent eux-mêmes.
+
+- **Némésis** : `.\scripts\nemesis-art.ps1` (PowerShell, Windows) télécharge le plateau de chaque Némésis sur le wiki ([aeonsend.wiki.gg](https://aeonsend.wiki.gg), sinon fandom), en garde l'illustration et l'enregistre dans `src/assets/nemeses/<slug du nom>.avif`. Pour une nouvelle Némésis, ajouter son nom anglais dans le tableau du script et le relancer.
+- **Plateaux des mages** : déposer un scan dans `src/assets/mages/<slug du nom>.jpg` (ex. `moineau.jpg`, `qu-de-vieux-souvenirs.jpg`) puis lancer `bun run images` ; il s'affiche dans la fiche du mage. Une tuile recto verso posée sur le plateau (ex. tuile Forme de Qu) se déclare dans `MAGE_TILES` (`src/data/artwork.ts`), avec ses deux faces (AVIF) dans `src/assets/mage-tiles/` : un clic la retourne.
 - **Tuiles de brèches** : `src/data/breachTiles.json` décrit les tuiles (standard I à IV et brèches spéciales) et les brèches spéciales de chaque mage. `scripts/breach-tiles.ps1` télécharge les tuiles anglaises du wiki, y superpose la traduction française et écrit les faces dans `src/assets/breaches/` (`-Only <id>` pour ne régénérer qu'une tuile).
 
 **Stack** : React 19, TypeScript, Vite, Tailwind CSS 4, zod, vite-plugin-pwa.
