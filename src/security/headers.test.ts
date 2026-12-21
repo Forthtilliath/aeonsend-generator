@@ -47,6 +47,12 @@ describe("en-têtes de sécurité (vercel.json)", () => {
 		expect(csp.get("frame-ancestors")).toEqual(["'none'"]);
 	});
 
+	// Seule la politique « default » (src/security/trustedTypes.ts) est permise.
+	test("Trusted Types imposés, une seule politique", () => {
+		expect(csp.get("require-trusted-types-for")).toEqual(["'script'"]);
+		expect(csp.get("trusted-types")).toEqual(["default"]);
+	});
+
 	test("CSP sans source dangereuse", () => {
 		const sources = [...csp.values()].flat();
 		for (const source of sources) {
