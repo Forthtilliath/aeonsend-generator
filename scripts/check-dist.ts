@@ -17,6 +17,9 @@ const ALLOWED_URLS = [
 	/^http:\/\/www\.w3\.org\//,
 	/^https:\/\/react\.dev\/errors\//,
 	/^https:\/\/bit\.ly\/wb-precache/,
+	// Liens « … sur le wiki » des fiches (utils/wiki.ts) : ouverts par un clic,
+	// dans un nouvel onglet (noopener noreferrer), ils ne chargent rien.
+	/^https:\/\/aeonsend\.wiki\.gg\/wiki\/$/,
 ];
 
 const problems: string[] = [];
