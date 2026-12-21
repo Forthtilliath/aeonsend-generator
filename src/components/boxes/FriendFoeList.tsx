@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { US_ONLY_EXPANSIONS } from "../../data/expansions";
+import { isCreation, US_ONLY_EXPANSIONS } from "../../data/expansions";
 import type { FriendFoe, FriendFoeCard } from "../../types";
 import { getFriendFoeGaps } from "../../utils/boxContents";
 import { CardText } from "../expedition/CardText";
@@ -10,8 +10,26 @@ const KIND_LABEL = { friend: "Ami", foe: "Ennemi" } as const;
 const fullName = ({ name, title }: FriendFoe): string =>
 	title ? `${name}, ${title}` : name;
 
-const cardNames = (cards: FriendFoeCard[]): string =>
-	cards.map((card) => card.name).join(", ");
+/** Noms des cartes, avec leur texte quand il est saisi. */
+const CardList = ({ cards }: { cards: FriendFoeCard[] }) =>
+	cards.some((card) => card.description) ? (
+		<ul className="space-y-1.5">
+			{cards.map((card) => (
+				<li key={card.name}>
+					<span className="text-sm font-semibold text-bone-100">
+						{card.name}
+					</span>
+					{card.description && (
+						<CardText card={{ description: card.description }} />
+					)}
+				</li>
+			))}
+		</ul>
+	) : (
+		<p className="text-sm text-bone-200">
+			{cards.map((card) => card.name).join(", ")}
+		</p>
+	);
 
 const Line = ({ label, children }: { label: string; children: ReactNode }) => (
 	<div>
@@ -33,6 +51,7 @@ export const FriendFoeItem = ({
 	friendFoe,
 	showGaps = false,
 }: FriendFoeItemProps) => {
+	const creation = isCreation(friendFoe.expansion);
 	const translated =
 		friendFoe.houseTranslation || US_ONLY_EXPANSIONS.has(friendFoe.expansion);
 	return (
@@ -58,7 +77,7 @@ export const FriendFoeItem = ({
 				</span>
 				<span className="block text-xs italic text-bone-300">
 					{friendFoe.abilityTitle} · {friendFoe.abilityCharge} charges
-					{translated && " · traduction maison"}
+					{creation ? " · création" : translated ? " · traduction maison" : ""}
 				</span>
 				{showGaps && <Gaps gaps={getFriendFoeGaps(friendFoe)} />}
 			</summary>
@@ -77,18 +96,18 @@ export const FriendFoeItem = ({
 					</Line>
 				)}
 				<Line label="Paquet">
-					<p className="text-sm text-bone-200">{cardNames(friendFoe.deck)}</p>
+					<CardList cards={friendFoe.deck} />
 				</Line>
 				{friendFoe.extraCards && (
 					<Line label="Cartes mises de côté">
-						<p className="text-sm text-bone-200">
-							{cardNames(friendFoe.extraCards)}
-						</p>
+						<CardList cards={friendFoe.extraCards} />
 					</Line>
 				)}
-				<p className="text-xs italic text-bone-400" lang="en">
-					{friendFoe.nameEn}
-				</p>
+				{friendFoe.nameEn && (
+					<p className="text-xs italic text-bone-400" lang="en">
+						{friendFoe.nameEn}
+					</p>
+				)}
 			</div>
 		</details>
 	);

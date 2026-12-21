@@ -1,4 +1,4 @@
-import { US_ONLY_EXPANSIONS } from "../../data/expansions";
+import { isCreation, US_ONLY_EXPANSIONS } from "../../data/expansions";
 import { MAGE_CARDS } from "../../data/mageCards";
 import type { Mage } from "../../types";
 import { MageCardGrid } from "./MageCardGrid";
@@ -15,14 +15,15 @@ export const MageCardsSection = ({ mage }: { mage: Mage }) => {
 		!!mage.startingHand?.length || !!mage.startingDeck?.length;
 	if (!entry && !hasStarting && !mage.boardNote) return null;
 	const houseTranslated =
-		entry?.houseTranslation || US_ONLY_EXPANSIONS.has(mage.expansion);
+		!isCreation(mage.expansion) &&
+		(entry?.houseTranslation || US_ONLY_EXPANSIONS.has(mage.expansion));
 
 	return (
 		<section className="space-y-4">
 			<h4 className="rune-title text-sm">Cartes du mage</h4>
 
 			{mage.boardNote && (
-				<p className="rune-panel rune-panel--sunken p-3 text-center text-sm italic leading-relaxed text-bone-300">
+				<p className="rune-panel rune-panel--sunken p-3 text-center text-sm italic leading-relaxed text-bone-300 whitespace-pre-line">
 					{mage.boardNote}
 				</p>
 			)}

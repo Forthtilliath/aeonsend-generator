@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import { isStandalone, US_ONLY_EXPANSIONS } from "../../data/expansions";
+import {
+	isCreation,
+	isStandalone,
+	US_ONLY_EXPANSIONS,
+} from "../../data/expansions";
 import type { CardType, Mage } from "../../types";
 import {
 	type BoxContents,
@@ -77,7 +81,9 @@ export const BoxDetail = ({
 					? "Éléments sans boîte attribuée"
 					: isStandalone(box.expansion)
 						? "Boîte autonome"
-						: "Extension"}
+						: isCreation(box.expansion)
+							? "Extension non officielle · création"
+							: "Extension"}
 				{US_ONLY_EXPANSIONS.has(box.expansion) && " · traduction maison"}
 			</p>
 		</header>

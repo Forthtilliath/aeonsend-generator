@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { getMageBoard, getMageTile } from "../../data/artwork";
+import { isCreation } from "../../data/expansions";
 import { PHASE_LABELS } from "../../data/phases";
 import type { Mage } from "../../types";
 import { Modal } from "../ui/Modal";
@@ -52,6 +53,7 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 							<p className="font-lore italic text-aether-300">{mage.title}</p>
 							<p className="mt-2 text-xs uppercase tracking-[0.2em] text-bone-500">
 								{mage.expansion}
+								{isCreation(mage.expansion) && " · création non officielle"}
 							</p>
 						</header>
 
@@ -71,7 +73,7 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 												OU
 											</p>
 										)}
-										<p>{part}</p>
+										<p className="whitespace-pre-line">{part}</p>
 									</Fragment>
 								))}
 							</div>

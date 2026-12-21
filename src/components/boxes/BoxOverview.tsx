@@ -1,4 +1,8 @@
-import { EXPANSION_WAVES, isStandalone } from "../../data/expansions";
+import {
+	EXPANSION_WAVES,
+	isCreation,
+	isStandalone,
+} from "../../data/expansions";
 import type { Expansion } from "../../types";
 import type { BoxContents } from "../../utils/boxContents";
 
@@ -9,10 +13,12 @@ interface BoxOverviewProps {
 }
 
 const waveOf = (expansion: Expansion): string =>
-	EXPANSION_WAVES.find(
-		(wave) =>
-			wave.standalone === expansion || wave.expansions.includes(expansion),
-	)?.label ?? "Hors vague";
+	isCreation(expansion)
+		? "Créations (non officielles)"
+		: (EXPANSION_WAVES.find(
+				(wave) =>
+					wave.standalone === expansion || wave.expansions.includes(expansion),
+			)?.label ?? "Hors vague");
 
 /** Un zéro saute aux yeux : élément peut-être oublié dans les données. */
 const Count = ({ value, extra = 0 }: { value: number; extra?: number }) => (

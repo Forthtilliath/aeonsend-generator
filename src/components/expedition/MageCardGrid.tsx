@@ -36,7 +36,8 @@ export const MageCardGrid = ({ title, note, items }: MageCardGridProps) => {
 			<div className="grid grid-cols-2 gap-3">
 				{items.map(({ card, tags }, idx) => (
 					<button
-						key={card.name}
+						// Un même nom peut revenir à plusieurs coûts (paquet d'amélioration).
+						key={`${card.name}-${card.cost ?? ""}`}
 						type="button"
 						data-type={card.type}
 						aria-pressed={selected === idx}

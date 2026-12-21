@@ -1,6 +1,7 @@
 import { Library } from "lucide-react";
 import {
 	ALL_EXPANSIONS,
+	CREATION_EXPANSIONS,
 	EXPANSION_WAVES,
 	waveBoxes,
 } from "../../data/expansions";
@@ -21,6 +22,24 @@ const LINK = "text-aether-300/90 hover:text-aether-200 disabled:opacity-40";
 const STANDALONE_MARK = "text-aether-400";
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const RULE_ID = "standalone-rule";
+/** Repère des boîtes non officielles (créations de l'auteur de l'app). */
+const CREATION_MARK = "✦";
+
+/** Vagues officielles, puis une ligne pour les créations. */
+const GROUPS = [
+	...EXPANSION_WAVES.map((wave, index) => ({
+		label: wave.label,
+		mark: ROMAN[index] ?? String(index + 1),
+		boxes: waveBoxes(wave),
+		standalone: wave.standalone as Expansion | null,
+	})),
+	{
+		label: "Créations (non officielles)",
+		mark: CREATION_MARK,
+		boxes: CREATION_EXPANSIONS,
+		standalone: null,
+	},
+];
 
 export const ExpansionSelector = ({
 	ownedExpansions,
@@ -55,22 +74,22 @@ export const ExpansionSelector = ({
 				</span>
 			</div>
 			<ul className="divide-y divide-abyss-700/70">
-				{EXPANSION_WAVES.map((wave, index) => (
+				{GROUPS.map((group) => (
 					<li
-						key={wave.label}
+						key={group.label}
 						className="grid grid-cols-[2rem_1fr] items-start gap-2 py-2"
 					>
 						<span
 							aria-hidden="true"
 							className="pt-1.5 text-center font-display text-sm text-aether-300/80"
 						>
-							{ROMAN[index] ?? index + 1}
+							{group.mark}
 						</span>
 						<fieldset className="min-w-0">
-							<legend className="sr-only">{wave.label}</legend>
+							<legend className="sr-only">{group.label}</legend>
 							<div className="flex flex-wrap gap-1.5">
-								{waveBoxes(wave).map((expansion) => {
-									const standalone = expansion === wave.standalone;
+								{group.boxes.map((expansion) => {
+									const standalone = expansion === group.standalone;
 									// Reste focalisable et lisible, mais ne se décoche pas.
 									const locked = isLastStandalone(ownedExpansions, expansion);
 									return (
@@ -105,7 +124,11 @@ export const ExpansionSelector = ({
 					◆
 				</span>{" "}
 				boîte autonome, jouable seule : au moins une reste cochée. Chiffres
-				romains : vague de sortie.
+				romains : vague de sortie.{" "}
+				<span aria-hidden="true" className={STANDALONE_MARK}>
+					{CREATION_MARK}
+				</span>{" "}
+				: créations non officielles, absentes de toute boîte du jeu.
 			</p>
 			<a
 				href={BOXES_ROUTE}
