@@ -4,7 +4,7 @@ import { at } from "../testing/at";
 import { makeBattle, makeExpedition, toSupplyCard } from "../testing/fixtures";
 import type { Expedition } from "../types";
 import { buildExpeditionText, expeditionFileName } from "./exportTxt";
-import { formatCost } from "./helpers";
+import { formatCost, formatNemesisLife } from "./helpers";
 
 const withBattles = (count: number) =>
 	({ battles: Array.from({ length: count }) }) as unknown as Expedition;
@@ -38,7 +38,7 @@ describe("buildExpeditionText", () => {
 			`  AFFRONTEMENT 1 (palier 1) : ${battle.nemesis.name.toUpperCase()}`,
 		);
 		expect(lines).toContain(
-			`Difficulté : ${battle.nemesis.difficulty} | Vie : ${battle.nemesis.hp}`,
+			`Difficulté : ${battle.nemesis.difficulty} | Vie : ${formatNemesisLife(battle.nemesis)}`,
 		);
 		expect(lines).toContain("MAGES (2 tirés) :");
 		for (const mage of battle.mages) {

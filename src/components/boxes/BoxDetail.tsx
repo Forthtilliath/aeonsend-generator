@@ -7,6 +7,7 @@ import {
 	getNemesisGaps,
 	type TypedCard,
 } from "../../utils/boxContents";
+import { formatNemesisLife } from "../../utils/helpers";
 import { SectionTitle } from "../ui/SectionTitle";
 
 interface BoxDetailProps {
@@ -116,8 +117,8 @@ export const BoxDetail = ({
 							{nemesis.name}
 						</span>
 						<span className="block text-xs text-bone-300">
-							Palier {nemesis.tier} · difficulté {nemesis.difficulty} ·{" "}
-							{nemesis.hp} PV
+							Palier {nemesis.tier} · difficulté {nemesis.difficulty} · vie{" "}
+							{formatNemesisLife(nemesis)}
 						</span>
 						<Gaps gaps={getNemesisGaps(nemesis)} />
 					</li>

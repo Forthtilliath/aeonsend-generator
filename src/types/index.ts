@@ -85,7 +85,11 @@ export interface Nemesis {
 	description: string;
 	lore: string;
 	tier: number;
-	hp: number;
+	/**
+	 * Vie de départ. Absente quand la Némésis n'en a pas (« * » sur le wiki) :
+	 * les coups visent ses gueules, ses sorcières ou ses serviteurs.
+	 */
+	hp?: number;
 	expansion: Expansion;
 }
 

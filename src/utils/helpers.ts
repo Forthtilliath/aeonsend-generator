@@ -5,6 +5,7 @@ import type {
 	Expansion,
 	MageCardType,
 	MarketCondition,
+	Nemesis,
 } from "../types";
 
 export const isExpansionOwned = (
@@ -93,6 +94,10 @@ export const pickRandomItem = <T>(items: readonly T[]): T => {
 
 /** Accord en nombre à la française (0 et 1 au singulier). */
 export const plural = createPluralize("fr");
+
+/** Vie affichée d'une Némésis : « spéciale » quand elle n'en a pas en propre. */
+export const formatNemesisLife = (nemesis: Pick<Nemesis, "hp">): string =>
+	nemesis.hp === undefined ? "spéciale" : String(nemesis.hp);
 
 export function copyTuple<T extends unknown[]>(tuple: T): T {
 	return tuple.slice() as T;

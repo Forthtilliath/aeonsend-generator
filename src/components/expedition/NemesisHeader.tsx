@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { getNemesisArt } from "../../data/artwork";
 import type { Battle } from "../../types";
+import { formatNemesisLife } from "../../utils/helpers";
 
 const ROMAN = ["I", "II", "III", "IV"];
 
@@ -68,7 +69,7 @@ export const NemesisHeader = ({
 					style={delay(0.45)}
 				>
 					<Badge>Difficulté : {nemesis.difficulty}</Badge>
-					<Badge>Vie : {nemesis.hp}</Badge>
+					<Badge>Vie : {formatNemesisLife(nemesis)}</Badge>
 					<Badge>{nemesis.expansion}</Badge>
 				</div>
 				<p

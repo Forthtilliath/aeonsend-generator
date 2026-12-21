@@ -51,7 +51,7 @@ describe("traductions maison", () => {
 	test("chaque némésis a un palier de 1 à 4 et des PV positifs", () => {
 		for (const nemesis of usNemeses) {
 			expect([1, 2, 3, 4]).toContain(nemesis.tier);
-			expect(nemesis.hp).toBeGreaterThan(0);
+			if (nemesis.hp !== undefined) expect(nemesis.hp).toBeGreaterThan(0);
 		}
 	});
 });

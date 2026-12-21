@@ -1,6 +1,11 @@
 import { formatFileTimestamp } from "@forthtilliath/ts-kit";
 import type { Expedition } from "../types";
-import { formatCardCost, getTypeLabel, plural } from "./helpers";
+import {
+	formatCardCost,
+	formatNemesisLife,
+	getTypeLabel,
+	plural,
+} from "./helpers";
 
 const RULE = "=".repeat(63);
 
@@ -30,7 +35,7 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 			RULE,
 			"",
 			battle.nemesis.description,
-			`Difficulté : ${battle.nemesis.difficulty} | Vie : ${battle.nemesis.hp}`,
+			`Difficulté : ${battle.nemesis.difficulty} | Vie : ${formatNemesisLife(battle.nemesis)}`,
 			"",
 			`MAGES (${battle.mages.length} ${plural(battle.mages.length, "tiré")}) :`,
 			...battle.mages.map((m) => `  - ${m.name} (${m.title})`),
