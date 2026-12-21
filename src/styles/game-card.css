@@ -145,10 +145,20 @@ button.game-card:hover {
 	overflow: hidden;
 }
 
-/* Texte trop long même réduit : il défile dans le cadre. */
-.game-card__text[data-overflow] {
+/*
+ * Texte trop long même réduit. Carte agrandie : il défile dans le cadre.
+ * Petite carte (aperçu dans une grille, elle-même un bouton) : il est coupé en
+ * fondu, et se lit en entier dans la carte agrandie, à un appui ; une zone qui
+ * défile dans un bouton serait inaccessible au clavier.
+ */
+.game-card--large .game-card__text[data-overflow] {
 	overflow-y: auto;
 	scrollbar-width: thin;
+}
+
+.game-card:not(.game-card--large) .game-card__text[data-overflow] {
+	align-items: flex-start;
+	mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 
 .game-card__note {
