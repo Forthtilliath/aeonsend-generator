@@ -19,8 +19,11 @@ const delay = (seconds: number) =>
  */
 export const NemesisHeader = ({
 	battle,
+	titleId,
 }: {
 	battle: Pick<Battle, "number" | "tier" | "nemesis">;
+	/** Id du titre, qui nomme la région de l'affrontement. */
+	titleId?: string;
 }) => {
 	const { nemesis } = battle;
 	const art = getNemesisArt(nemesis.name);
@@ -45,7 +48,10 @@ export const NemesisHeader = ({
 						{ROMAN[battle.number - 1] ?? battle.number}
 					</div>
 					<div className="min-w-0">
-						<h2 className="text-xs font-semibold uppercase tracking-[0.25em] text-ember-300">
+						<h2
+							id={titleId}
+							className="text-xs font-semibold uppercase tracking-[0.25em] text-ember-300"
+						>
 							Affrontement {battle.number} · Palier {battle.tier}
 						</h2>
 						<div

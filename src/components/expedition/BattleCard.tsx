@@ -1,6 +1,6 @@
 import { useIntersectionObserver } from "@forthtilliath/react-kit/useIntersectionObserver";
 import { RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Battle, Mage, SupplyCard } from "../../types";
 import { plural } from "../../utils/helpers";
 import { Card } from "../ui/Card";
@@ -37,7 +37,8 @@ export const BattleCard = ({
 }: BattleCardProps) => {
 	const canReroll = battle.remainingRerolls > 0;
 	// Les animations démarrent quand l'affrontement entre à l'écran.
-	const [revealRef, isVisible] = useIntersectionObserver<HTMLDivElement>({
+	const titleId = useId();
+	const [revealRef, isVisible] = useIntersectionObserver<HTMLElement>({
 		once: true,
 		threshold: 0.05,
 	});
@@ -49,13 +50,16 @@ export const BattleCard = ({
 	);
 
 	return (
-		<div
+		// Région nommée par son titre (« Affrontement 1 · Palier 1 ») : repère pour
+		// les lecteurs d'écran.
+		<section
 			ref={revealRef}
+			aria-labelledby={titleId}
 			className="anim-rise"
 			data-revealed={revealed ? "" : undefined}
 		>
 			<Card tone="ember">
-				<NemesisHeader battle={battle} />
+				<NemesisHeader battle={battle} titleId={titleId} />
 
 				<MagesPanel
 					mages={battle.mages}
@@ -101,6 +105,6 @@ export const BattleCard = ({
 					))}
 				</div>
 			</Card>
-		</div>
+		</section>
 	);
 };
