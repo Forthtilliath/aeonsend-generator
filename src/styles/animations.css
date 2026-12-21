@@ -119,6 +119,18 @@
 	}
 }
 
+/* Changement d'onglet (réglages) : le nouveau panneau glisse en fondu. */
+.tab-enter {
+	animation: tab-in 0.22s ease-out both;
+}
+
+@keyframes tab-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
 /* En dernier : l'emporte sur les règles ci-dessus. */
 [data-revealed] .anim-nemesis-art,
 [data-revealed] .anim-seal,

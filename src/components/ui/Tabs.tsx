@@ -90,11 +90,13 @@ export const Tabs = <T extends string>({
 				})}
 			</div>
 			{active && (
+				// Clé par onglet : le panneau est recréé, et rejoue son entrée (tab-enter).
 				<div
+					key={active.value}
 					role="tabpanel"
 					id={`${baseId}-panel-${active.value}`}
 					aria-labelledby={`${baseId}-tab-${active.value}`}
-					className={panelClassName}
+					className={`tab-enter ${panelClassName}`}
 				>
 					{active.content}
 				</div>
