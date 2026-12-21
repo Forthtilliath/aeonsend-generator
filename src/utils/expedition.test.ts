@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { allNemeses } from "../data/catalog";
+import { allNemeses, fifthBattleNemeses } from "../data/catalog";
 import { ALL_EXPANSIONS } from "../data/expansions";
 import { allFoes, allFriends } from "../data/friendsFoes";
 import { marketTemplates } from "../data/marketTemplates";
@@ -10,6 +10,7 @@ import {
 	drawFriendFoes,
 	drawMages,
 	getTiers,
+	pickFifthBattleNemesis,
 	pickNemesis,
 } from "./expedition";
 import { createSeededRandom } from "./seededRandom";
@@ -33,6 +34,7 @@ describe("getTiers", () => {
 	test("campaign plays tiers 1 to 4, single battle plays the chosen tier", () => {
 		expect(getTiers(setup)).toEqual([1, 2, 3, 4]);
 		expect(getTiers({ ...setup, battleCount: 1, tier: 3 })).toEqual([3]);
+		expect(getTiers({ ...setup, battleCount: 5 })).toEqual([1, 2, 3, 4]);
 	});
 });
 
@@ -97,6 +99,52 @@ describe("buildExpedition", () => {
 		const { expedition } = buildExpedition(setup, market, owned);
 		expect(expedition.battles.map((b) => b.nemesis.tier)).toEqual([1, 2, 3, 4]);
 		expect(expedition.story.transitions.length).toBe(3);
+	});
+
+	test("long campaign: tiers 1 to 4, then a fifth battle boss not faced yet", () => {
+		const fifthIds = new Set(fifthBattleNemeses.map((n) => n.id));
+		for (let seed = 0; seed < 20; seed++) {
+			const { expedition, warnings } = buildExpedition(
+				{ ...setup, battleCount: 5, friendsFoes: true },
+				market,
+				owned,
+				new Set(),
+				createSeededRandom(seed),
+			);
+			const [b1, b2, b3, b4, fifth] = expedition.battles;
+			expect([b1, b2, b3, b4].map((b) => b?.tier)).toEqual([1, 2, 3, 4]);
+			expect(fifth?.number).toBe(5);
+			expect(fifthIds.has(fifth?.nemesis.id ?? "")).toBe(true);
+			expect(fifth?.tier).toBe(fifth?.nemesis.tier ?? 1);
+			expect(new Set(expedition.battles.map((b) => b.nemesis.id)).size).toBe(5);
+			expect(expedition.battles.every((b) => b.friend && b.foe)).toBe(true);
+			expect(expedition.story.transitions.length).toBe(4);
+			expect(warnings.some((w) => w.includes("5e affrontement"))).toBe(false);
+		}
+	});
+
+	test("fifth battle boss outside the owned boxes is drawn anyway, with a warning", () => {
+		const { expedition, warnings } = buildExpedition(
+			{ ...setup, battleCount: 5 },
+			market,
+			new Set(["Secrets Enfouis"]),
+		);
+		expect(expedition.battles).toHaveLength(5);
+		expect(warnings.some((w) => w.includes("5e affrontement"))).toBe(true);
+	});
+
+	test("pickFifthBattleNemesis avoids nemeses already faced when it can", () => {
+		const legacy = new Set(["Legacy"] as const);
+		// Legacy n'a que deux boss du 5e affrontement : Deathmind et Xaxos.
+		expect(
+			pickFifthBattleNemesis(legacy, new Set(["deathmind"])).nemesis.id,
+		).toBe("xaxos-ascended");
+		const both = new Set(["deathmind", "xaxos-ascended"]);
+		expect(
+			["deathmind", "xaxos-ascended"].includes(
+				pickFifthBattleNemesis(legacy, both).nemesis.id,
+			),
+		).toBe(true);
 	});
 
 	test("single battle uses the chosen tier", () => {

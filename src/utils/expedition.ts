@@ -1,6 +1,10 @@
 import { randomId, shuffle } from "@forthtilliath/ts-kit";
-import { CAMPAIGN_LENGTH } from "../data/campaign";
-import { allMages, allNemeses as nemeses } from "../data/catalog";
+import { CAMPAIGN_LENGTH, LONG_CAMPAIGN_LENGTH } from "../data/campaign";
+import {
+	allMages,
+	fifthBattleNemeses,
+	allNemeses as nemeses,
+} from "../data/catalog";
 import { allFoes, allFriends } from "../data/friendsFoes";
 import type {
 	Battle,
@@ -24,9 +28,34 @@ import { generateSupply, getIncompleteMarketWarning } from "./supply";
 
 export const ALL_TIERS: Tier[] = [1, 2, 3, 4];
 
-/** Paliers joués : 1 → 4 en campagne, ou le seul palier choisi. */
+/**
+ * Paliers joués : 1 → 4 en campagne (le 5e affrontement de la campagne longue
+ * est tiré à part), ou le seul palier choisi.
+ */
 export const getTiers = (setup: SetupConfig): Tier[] =>
-	setup.battleCount === CAMPAIGN_LENGTH ? ALL_TIERS : [setup.tier];
+	setup.battleCount >= CAMPAIGN_LENGTH ? ALL_TIERS : [setup.tier];
+
+/**
+ * Tire le boss du 5e affrontement parmi les boîtes possédées, en évitant les
+ * Némésis déjà affrontées dans la campagne. Sans boss possédé, pioche dans
+ * toute la liste et le signale (`fallback`).
+ */
+export const pickFifthBattleNemesis = (
+	ownedExpansions: ReadonlySet<Expansion>,
+	alreadyFaced: ReadonlySet<string>,
+	random: Random = secureRandom,
+): { nemesis: Nemesis; fallback: boolean } => {
+	const owned = fifthBattleNemeses.filter((n) =>
+		isExpansionOwned(n.expansion, ownedExpansions),
+	);
+	const fallback = owned.length === 0;
+	const pool = fallback ? fifthBattleNemeses : owned;
+	const fresh = pool.filter((n) => !alreadyFaced.has(n.id));
+	return {
+		nemesis: pickRandomItem(fresh.length > 0 ? fresh : pool, random),
+		fallback,
+	};
+};
 
 /**
  * Tire une némésis du palier parmi les boîtes possédées. S'il n'y en a aucune,
@@ -103,16 +132,18 @@ export const buildExpedition = (
 	const wanted = setup.numPlayers + setup.extraMages;
 	let magesFallback = false;
 	const tiers = getTiers(setup);
+	const hasFifthBattle = setup.battleCount === LONG_CAMPAIGN_LENGTH;
+	const battleCount = tiers.length + (hasFifthBattle ? 1 : 0);
 	const friends = setup.friendsFoes
-		? drawFriendFoes(allFriends, tiers.length, ownedExpansions, random)
+		? drawFriendFoes(allFriends, battleCount, ownedExpansions, random)
 		: null;
 	const foes = setup.friendsFoes
-		? drawFriendFoes(allFoes, tiers.length, ownedExpansions, random)
+		? drawFriendFoes(allFoes, battleCount, ownedExpansions, random)
 		: null;
 
-	const battles: Battle[] = tiers.map((tier, index) => {
-		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions, random);
-		if (fallback) missingTiers.push(tier);
+	// Même ordre de tirage pour chaque affrontement (Némésis, mages, marché) :
+	// le 5e s'ajoute après les autres sans changer leur tirage.
+	const makeBattle = (index: number, tier: Tier, nemesis: Nemesis): Battle => {
 		const drawn = drawMages(wanted, ownedExpansions, random);
 		if (drawn.fallback) magesFallback = true;
 		const friend = friends?.drawn[index];
@@ -133,7 +164,27 @@ export const buildExpedition = (
 			remainingResets: setup.marketResets,
 			remainingRerolls: setup.cardRerolls,
 		};
+	};
+
+	const battles: Battle[] = tiers.map((tier, index) => {
+		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions, random);
+		if (fallback) missingTiers.push(tier);
+		return makeBattle(index, tier, nemesis);
 	});
+
+	if (hasFifthBattle) {
+		const { nemesis, fallback } = pickFifthBattleNemesis(
+			ownedExpansions,
+			new Set(battles.map((battle) => battle.nemesis.id)),
+			random,
+		);
+		if (fallback) {
+			warnings.push(
+				"Aucun boss du 5e affrontement dans les boîtes sélectionnées : il a été tiré parmi toutes les boîtes.",
+			);
+		}
+		battles.push(makeBattle(battles.length, nemesis.tier, nemesis));
+	}
 
 	if (missingTiers.length > 0) {
 		warnings.push(
