@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import type { Tier } from "../types";
 import { allNemeses, NEMESIS_SOURCES } from "./catalog";
 import { ALL_EXPANSIONS } from "./expansions";
 
@@ -19,7 +20,8 @@ describe("Némésis", () => {
 
 	test("chaque Némésis est rangée sous son palier", () => {
 		for (const [tier, list] of Object.entries(allNemeses)) {
-			for (const nemesis of list) expect(nemesis.tier).toBe(Number(tier));
+			for (const nemesis of list)
+				expect(nemesis.tier).toBe(Number(tier) as Tier);
 		}
 	});
 

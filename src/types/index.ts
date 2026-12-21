@@ -89,7 +89,7 @@ export interface Nemesis {
 	difficulty: number;
 	description: string;
 	lore: string;
-	tier: number;
+	tier: Tier;
 	/**
 	 * Vie de départ. Absente quand la Némésis n'en a pas (« * » sur le wiki) :
 	 * les coups visent ses gueules, ses sorcières ou ses serviteurs.
