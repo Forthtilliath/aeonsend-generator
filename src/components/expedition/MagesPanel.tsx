@@ -31,6 +31,8 @@ export const MagesPanel = ({
 					className="anim-rise group rune-panel rune-panel--sunken p-3 text-center transition-[filter] hover:brightness-125 focus-visible:brightness-125"
 					style={{ "--delay": `${0.5 + idx * 0.1}s` } as CSSProperties}
 					aria-label={`${mage.name} : voir la fiche du mage`}
+					// Infobulle au survol (PC) : boîte et pouvoir, sans ouvrir la fiche.
+					title={`${mage.expansion}\n${mage.abilityTitle} : ${mage.abilityDescription}`}
 				>
 					<Info
 						className="absolute top-2 right-2 w-3.5 h-3.5 text-bone-500 group-hover:text-aether-300 transition-colors"

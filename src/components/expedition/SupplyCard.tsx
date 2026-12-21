@@ -33,6 +33,8 @@ export const SupplyCard = ({
 			data-type={card.type}
 			className="game-card"
 			aria-label={`${card.name} : voir la carte`}
+			// Infobulle au survol (PC) : la boîte, absente de la face.
+			title={`${card.name} · ${card.expansion}`}
 		>
 			<GameCardFace card={card} />
 		</button>
