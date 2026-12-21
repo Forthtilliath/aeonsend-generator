@@ -10,7 +10,9 @@ const STEP = 5;
 
 /**
  * Ajuste le texte à un cadre de hauteur fixe (une carte au format imposé) :
- * part de la plus grande taille et réduit jusqu'à ce qu'il tienne. Pose
+ * garde la plus grande taille (par pas de 5 %) à laquelle il tient, trouvée
+ * par dichotomie (4 mesures au plus au lieu de 14 : chaque mesure force un
+ * calcul de mise en page, et un marché affiche des dizaines de cartes). Pose
  * `--fit` (1 = taille normale) sur l'élément, que le CSS applique à la taille
  * de police. Si le texte ne tient toujours pas à la plus petite taille, pose
  * `data-overflow` (le cadre défile).
@@ -25,14 +27,29 @@ export const useFitText = <T extends HTMLElement>(content: unknown) => {
 		if (!el) return;
 
 		const overflows = () => el.scrollHeight > el.clientHeight + 1;
-		const fit = () => {
-			let scale = MAX_FIT;
+		const fitsAt = (scale: number) => {
 			el.style.setProperty("--fit", (scale / 100).toFixed(2));
-			while (overflows() && scale - STEP >= MIN_FIT) {
-				scale -= STEP;
-				el.style.setProperty("--fit", (scale / 100).toFixed(2));
+			return !overflows();
+		};
+		const fit = () => {
+			// Cas le plus courant (texte court) : une seule mesure.
+			let best = MAX_FIT;
+			if (!fitsAt(MAX_FIT)) {
+				// Plus grand pas qui tient entre MIN_FIT et MAX_FIT − STEP ; à défaut,
+				// MIN_FIT, et le texte déborde.
+				best = MIN_FIT;
+				let low = 0;
+				let high = (MAX_FIT - MIN_FIT) / STEP - 1;
+				while (low <= high) {
+					const middle = (low + high) >> 1;
+					const scale = MIN_FIT + middle * STEP;
+					if (fitsAt(scale)) {
+						best = scale;
+						low = middle + 1;
+					} else high = middle - 1;
+				}
 			}
-			const overflow = overflows();
+			const overflow = !fitsAt(best);
 			el.toggleAttribute("data-overflow", overflow);
 			// Cadre qui défile hors d'un bouton : atteignable au clavier.
 			if (overflow && !el.closest("button")) el.tabIndex = 0;

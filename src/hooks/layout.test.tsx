@@ -17,8 +17,12 @@ const clientHeight = Object.getOwnPropertyDescriptor(
 	"clientHeight",
 );
 
+/** Lectures de `scrollHeight` (une par mesure de mise en page). */
+let measures = 0;
+
 /** Cadre de 100 px de haut ; le texte mesure `textHeight` px à la taille normale. */
 const mockLayout = (textHeight: number) => {
+	measures = 0;
 	Object.defineProperty(HTMLElement.prototype, "clientHeight", {
 		configurable: true,
 		get: () => 100,
@@ -26,6 +30,7 @@ const mockLayout = (textHeight: number) => {
 	Object.defineProperty(HTMLElement.prototype, "scrollHeight", {
 		configurable: true,
 		get(this: HTMLElement) {
+			measures++;
 			const fit = Number(this.style.getPropertyValue("--fit") || 1);
 			return textHeight * fit;
 		},
@@ -58,14 +63,28 @@ describe("useFitText", () => {
 		expect(box.hasAttribute("tabindex")).toBe(false);
 	});
 
-	test("un texte trop long est réduit jusqu'à tenir", () => {
+	test("un texte trop long garde la plus grande taille qui tient", () => {
+		// 120 px × 0,80 = 96 px tient ; 120 px × 0,85 = 102 px déborde.
 		mockLayout(120);
 		render(<FitBox text="moyen" />);
-		const fit = Number(
-			screen.getByTestId("box").style.getPropertyValue("--fit"),
-		);
-		expect(fit).toBeLessThan(1);
-		expect(fit * 120).toBeLessThanOrEqual(101);
+		const box = screen.getByTestId("box");
+		expect(box.style.getPropertyValue("--fit")).toBe("0.80");
+		expect(box.hasAttribute("data-overflow")).toBe(false);
+	});
+
+	test("chaque taille de 70 à 140 % est trouvée, en 6 mesures au plus", () => {
+		for (let scale = 70; scale <= 140; scale += 5) {
+			// Texte qui tient tout juste à `scale` %, et plus au pas suivant.
+			mockLayout(10_000 / scale);
+			const { unmount } = render(<FitBox text={`taille ${scale}`} />);
+			const box = screen.getByTestId("box");
+			expect(box.style.getPropertyValue("--fit")).toBe(
+				(scale / 100).toFixed(2),
+			);
+			// Taille maximale, 4 pas de dichotomie, contrôle final.
+			expect(measures).toBeLessThanOrEqual(6);
+			unmount();
+		}
 	});
 
 	test("à 70 %, un texte qui déborde encore fait défiler le cadre", () => {
