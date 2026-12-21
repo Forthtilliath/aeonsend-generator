@@ -188,3 +188,17 @@ button.type-tile:hover {
 	text-shadow: 0 0 14px
 		color-mix(in oklab, var(--color-aether-400) 60%, transparent);
 }
+
+/* Lettrine calée par le navigateur : haut sur les capitales de la première
+   ligne, pied sur la ligne de base de la deuxième. Le flottant ci-dessus reste
+   pour les navigateurs qui ne la gèrent pas (Firefox). */
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+	.chronicle p::first-letter {
+		float: none;
+		margin: 0 0.5rem 0 0;
+		font-size: inherit;
+		line-height: inherit;
+		-webkit-initial-letter: 2;
+		initial-letter: 2;
+	}
+}
