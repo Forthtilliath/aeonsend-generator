@@ -8,6 +8,7 @@ import {
 	type TypedCard,
 } from "../../utils/boxContents";
 import { formatNemesisLife } from "../../utils/helpers";
+import { isPromoCard } from "../../utils/promoCards";
 import { SectionTitle } from "../ui/SectionTitle";
 
 interface BoxDetailProps {
@@ -36,15 +37,21 @@ const Gaps = ({ gaps }: { gaps: string[] }) =>
 const Section = ({
 	title,
 	count,
+	note,
 	children,
 }: {
 	title: string;
 	count: number;
+	note?: string;
 	children: ReactNode;
 }) => (
 	<section>
 		<SectionTitle>
-			{title} <span className="text-bone-400 text-sm">({count})</span>
+			{title}{" "}
+			<span className="text-bone-400 text-sm">
+				({count}
+				{note && `, ${note}`})
+			</span>
 		</SectionTitle>
 		{count === 0 ? (
 			<p className="text-sm italic text-bone-400">Aucun dans cette boîte.</p>
@@ -126,7 +133,15 @@ export const BoxDetail = ({
 			</ul>
 		</Section>
 
-		<Section title="Cartes du marché" count={box.cardCount}>
+		<Section
+			title="Cartes du marché"
+			count={box.cardCount}
+			note={
+				box.promoCount > 0
+					? `dont ${box.promoCount} promo${box.promoCount > 1 ? "s" : ""}`
+					: undefined
+			}
+		>
 			<div className="grid gap-4 md:grid-cols-3">
 				{CARD_GROUPS.map(({ type, label }) => (
 					<div key={type}>
@@ -142,7 +157,14 @@ export const BoxDetail = ({
 										onClick={() => onCardClick(card)}
 										className={`${ITEM_BUTTON} flex items-baseline justify-between gap-2 py-1.5 text-sm`}
 									>
-										<span className="text-bone-100">{card.name}</span>
+										<span className="text-bone-100">
+											{card.name}
+											{isPromoCard(card) && (
+												<span className="ml-1.5 text-xs text-aether-300">
+													promo
+												</span>
+											)}
+										</span>
 										<span className="shrink-0 tabular-nums text-xs text-bone-400">
 											{card.cost} éther{card.cost > 1 ? "s" : ""}
 										</span>

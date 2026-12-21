@@ -15,11 +15,19 @@ const waveOf = (expansion: Expansion): string =>
 	)?.label ?? "Hors vague";
 
 /** Un zéro saute aux yeux : élément peut-être oublié dans les données. */
-const Count = ({ value }: { value: number }) => (
+const Count = ({ value, extra = 0 }: { value: number; extra?: number }) => (
 	<td
 		className={`px-2 py-1.5 text-right tabular-nums ${value === 0 ? "text-ember-300" : "text-bone-200"}`}
 	>
 		{value}
+		{/* Cartes promo, à part : le total se compare au contenu officiel. */}
+		{extra > 0 && (
+			<span className="text-xs text-aether-300">
+				{" "}
+				+{extra}
+				<span className="sr-only"> promo</span>
+			</span>
+		)}
 	</td>
 );
 
@@ -96,7 +104,10 @@ export const BoxOverview = ({
 								</th>
 								<Count value={box.mages.length} />
 								<Count value={box.nemeses.length} />
-								<Count value={box.cardCount} />
+								<Count
+									value={box.cardCount - box.promoCount}
+									extra={box.promoCount}
+								/>
 							</tr>
 						))}
 					</tbody>

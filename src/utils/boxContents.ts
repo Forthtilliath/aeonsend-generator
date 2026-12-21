@@ -3,6 +3,7 @@ import { allCards, allMages, allNemeses } from "../data/catalog";
 import { ALL_EXPANSIONS } from "../data/expansions";
 import { MAGE_CARDS } from "../data/mageCards";
 import type { Card, CardType, Expansion, Mage, Nemesis } from "../types";
+import { isPromoCard } from "./promoCards";
 
 /** Carte du marché avec son type (les fichiers de cartes les rangent par type). */
 export interface TypedCard extends Card {
@@ -16,6 +17,8 @@ export interface BoxContents {
 	nemeses: Nemesis[];
 	cards: Record<CardType, TypedCard[]>;
 	cardCount: number;
+	/** Dont cartes promo (rangées dans la boîte, absentes de son contenu officiel). */
+	promoCount: number;
 }
 
 const byName = (a: { name: string }, b: { name: string }): number =>
@@ -48,6 +51,9 @@ export const getBoxContents = (expansion: Expansion): BoxContents => {
 		).sort((a, b) => a.tier - b.tier || byName(a, b)),
 		cards,
 		cardCount: cards.gem.length + cards.relic.length + cards.spell.length,
+		promoCount: Object.values(cards)
+			.flat()
+			.filter((card) => isPromoCard(card)).length,
 	};
 };
 
