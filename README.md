@@ -24,8 +24,10 @@ Le projet utilise [Bun](https://bun.sh).
 bun install        # dépendances
 bun run dev        # serveur de développement
 bun test           # tests unitaires
+bun run coverage   # tests + seuil de couverture global (97 % des lignes, 90 % des fonctions)
 bun run lint       # lint et format (Biome)
 bun run build      # vérification des types + build de production (dist/)
+bun run check      # tout avant de pousser : lint, couverture, build, contrôle du build
 bun run test:e2e   # tests visuels et de bout en bout (Playwright, Chromium)
 ```
 

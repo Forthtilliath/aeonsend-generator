@@ -11,6 +11,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "bun test",
+    "coverage": "bun test --coverage --coverage-reporter=lcov && bun scripts/check-coverage.ts",
+    "check": "bun run lint && bun run coverage && bun run build && bun run check:dist",
     "test:e2e": "playwright test",
     "check:dist": "bun scripts/check-dist.ts",
     "images": "bun scripts/to-avif.ts",

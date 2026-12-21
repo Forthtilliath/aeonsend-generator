@@ -1,3 +1,5 @@
 [test]
 # DOM simulé et remplacement de import.meta.glob (cf. src/testing/setup.ts).
 preload = ["./src/testing/setup.ts"]
+# Pas de coverageThreshold : Bun l'applique fichier par fichier. Seuil global
+# vérifié par `bun run coverage` (scripts/check-coverage.ts).

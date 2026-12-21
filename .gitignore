@@ -29,6 +29,9 @@ dist-ssr
 /playwright-report/
 /blob-report/
 
+# Rapport de couverture (bun run coverage)
+/coverage/
+
 # Scans bruts des plateaux (versions recadrées dans src/assets/mages)
 /mages/
 
