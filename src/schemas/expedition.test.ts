@@ -1,0 +1,111 @@
+import { describe, expect, test } from "bun:test";
+import { ALL_EXPANSIONS } from "../data/expansions";
+import { marketTemplates } from "../data/marketTemplates";
+import { at } from "../testing/at";
+import type { SetupConfig } from "../types";
+import { buildExpedition } from "../utils/expedition";
+import {
+	fromStoredExpedition,
+	type StoredExpedition,
+	storedExpeditionSchema,
+	toStoredExpedition,
+} from "./expedition";
+
+const setup: SetupConfig = {
+	numPlayers: 4,
+	extraMages: 3,
+	battleCount: 4,
+	tier: 1,
+	marketResets: 2,
+	cardRerolls: 3,
+	removeExcess: true,
+	xaxosOutcast: false,
+};
+const market = marketTemplates.get("balanced")?.config ?? [];
+const { expedition } = buildExpedition(
+	setup,
+	market,
+	new Set(ALL_EXPANSIONS),
+	new Set(),
+);
+const stored = toStoredExpedition(expedition);
+
+/** Copie modifiée de la forme enregistrée, passée par JSON comme le localStorage. */
+const tampered = (change: (copy: StoredExpedition) => void): unknown => {
+	const copy = JSON.parse(JSON.stringify(stored)) as StoredExpedition;
+	change(copy);
+	return copy;
+};
+const accepted = (value: unknown) =>
+	storedExpeditionSchema.safeParse(value).success;
+
+describe("expédition enregistrée", () => {
+	test("aller-retour : l'expédition relue est identique", () => {
+		const parsed = storedExpeditionSchema.safeParse(
+			JSON.parse(JSON.stringify(stored)),
+		);
+		if (!parsed.success || !parsed.data) throw new Error("rejetée");
+		expect(fromStoredExpedition(parsed.data)).toEqual(expedition);
+	});
+
+	test("forme réduite : des id, pas les textes des cartes", () => {
+		const json = JSON.stringify(stored);
+		const card = at(at(expedition.battles, 0).supply, 0);
+		expect(json).not.toContain(card.description);
+		expect(json.length).toBeLessThan(12_000);
+	});
+
+	test("null (aucune expédition) est accepté", () => {
+		expect(accepted(null)).toBe(true);
+	});
+
+	const rejected: Record<string, (copy: StoredExpedition) => void> = {
+		"carte inconnue": (copy) => {
+			at(at(copy.battles, 0).supply, 0).id = "XX99";
+		},
+		"mage inconnu": (copy) => {
+			at(copy.battles, 0).mages[0] = "inconnu";
+		},
+		"Némésis inconnue": (copy) => {
+			at(copy.battles, 0).nemesis = "<script>";
+		},
+		"version inconnue": (copy) => {
+			(copy as { version: number }).version = 2;
+		},
+		"relances hors bornes": (copy) => {
+			at(copy.battles, 0).remainingRerolls = 99;
+		},
+		"plus d'affrontements que la campagne": (copy) => {
+			copy.battles.push(at(copy.battles, 0));
+		},
+		"marché trop grand": (copy) => {
+			const battle = at(copy.battles, 0);
+			battle.supply = [...battle.supply, ...battle.supply];
+		},
+		"histoire démesurée": (copy) => {
+			copy.story.intro = "x".repeat(5000);
+		},
+		"aucun affrontement": (copy) => {
+			copy.battles = [];
+		},
+	};
+	for (const [label, change] of Object.entries(rejected)) {
+		test(`rejetée en bloc : ${label}`, () => {
+			expect(accepted(tampered(change))).toBe(false);
+		});
+	}
+
+	test("clés inconnues supprimées, rien n'est pollué", () => {
+		const parsed = storedExpeditionSchema.safeParse(
+			JSON.parse(
+				JSON.stringify({ ...stored, extra: 1 }).replace(
+					"{",
+					'{"__proto__":{"polluted":1},',
+				),
+			),
+		);
+		expect(parsed.success).toBe(true);
+		if (parsed.success) expect(parsed.data).not.toHaveProperty("extra");
+		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+	});
+});

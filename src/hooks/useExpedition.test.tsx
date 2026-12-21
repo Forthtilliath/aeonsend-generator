@@ -98,6 +98,49 @@ describe("useExpedition", () => {
 		]);
 	});
 
+	test("retrait annulé : la carte revient à sa place", () => {
+		const hook = renderExpedition();
+		const before = battleOf(hook).supply.map((c) => c.id);
+		act(() => hook.result.current.removeCard(0, 1));
+		expect(hook.result.current.undoable?.label).toBe("Carte retirée.");
+		act(() => hook.result.current.undoLast());
+		expect(battleOf(hook).supply.map((c) => c.id)).toEqual(before);
+		expect(hook.result.current.undoable).toBeNull();
+	});
+
+	test("relance annulée : carte et compteur rétablis", () => {
+		const hook = renderExpedition();
+		const before = battleOf(hook).supply.map((c) => c.id);
+		act(() =>
+			hook.result.current.rerollCard(
+				0,
+				at(battleOf(hook).supply, 0).position,
+				true,
+			),
+		);
+		expect(battleOf(hook).remainingRerolls).toBe(0);
+		act(() => hook.result.current.undoLast());
+		expect(battleOf(hook).supply.map((c) => c.id)).toEqual(before);
+		expect(battleOf(hook).remainingRerolls).toBe(1);
+	});
+
+	test("rien à annuler après une relance impossible ou un nouveau tirage", () => {
+		const hook = renderExpedition();
+		hook.rerender({ banned: allBanned });
+		act(() =>
+			hook.result.current.rerollCard(
+				0,
+				at(battleOf(hook).supply, 0).position,
+				true,
+			),
+		);
+		expect(hook.result.current.undoable).toBeNull();
+		hook.rerender({ banned: noBans });
+		act(() => hook.result.current.removeCard(0, 1));
+		act(() => hook.result.current.generate(setup, market));
+		expect(hook.result.current.undoable).toBeNull();
+	});
+
 	test("dismissWarnings et clear", () => {
 		const hook = renderHook(() => useExpedition(new Set(), noBans));
 		act(() => hook.result.current.generate(setup, market));

@@ -1,4 +1,11 @@
-import { useState } from "react";
+import { usePersistentState } from "@forthtilliath/react-kit/usePersistentState";
+import { useMemo, useState } from "react";
+import {
+	fromStoredExpedition,
+	type StoredExpedition,
+	storedExpeditionSchema,
+	toStoredExpedition,
+} from "../schemas/expedition";
 import type {
 	Battle,
 	Expansion,
@@ -7,6 +14,7 @@ import type {
 	SetupConfig,
 } from "../types";
 import { buildExpedition } from "../utils/expedition";
+import { STORAGE_KEYS } from "../utils/storageKeys";
 import {
 	generateSupply,
 	getIncompleteMarketWarning,
@@ -14,26 +22,63 @@ import {
 	rerollSupplyCard,
 } from "../utils/supply";
 
-/** Campagne tirée et actions sur les marchés de chaque affrontement. */
+const NO_EXPEDITION: StoredExpedition | null = null;
+
+/**
+ * Campagne tirée et actions sur les marchés de chaque affrontement. Elle est
+ * enregistrée sur l'appareil (forme réduite, validée par zod à la relecture) :
+ * un rechargement de page en pleine partie ne la perd pas.
+ */
 export const useExpedition = (
 	ownedExpansions: ReadonlySet<Expansion>,
 	bannedCards: ReadonlySet<string>,
 ) => {
-	const [expedition, setExpedition] = useState<Expedition | null>(null);
+	const { value: stored, setValue: setStored } = usePersistentState(
+		STORAGE_KEYS.expedition,
+		NO_EXPEDITION,
+		{ schema: storedExpeditionSchema },
+	);
+	const expedition = useMemo(
+		() => (stored ? fromStoredExpedition(stored) : null),
+		[stored],
+	);
 	const [warnings, setWarnings] = useState<string[]>([]);
+	/** Dernier retrait ou relance de carte, annulable : l'état d'avant. */
+	const [undo, setUndo] = useState<{
+		label: string;
+		previous: StoredExpedition;
+	} | null>(null);
 
+	const save = (next: Expedition | null): void => {
+		setStored(next ? toStoredExpedition(next) : null);
+		setUndo(null);
+	};
+
+	/**
+	 * Applique `update` à l'affrontement `index` ; `false` si rien ne change.
+	 * Les actions partent d'un clic : `expedition` est à jour à chaque appel.
+	 */
 	const updateBattle = (
 		index: number,
 		update: (battle: Battle, expedition: Expedition) => Battle | null,
+	): boolean => {
+		const battle = expedition?.battles[index];
+		if (!expedition || !battle) return false;
+		const next = update(battle, expedition);
+		if (!next) return false;
+		const battles = expedition.battles.map((b, i) => (i === index ? next : b));
+		save({ ...expedition, battles });
+		return true;
+	};
+
+	/** Comme `updateBattle`, en gardant l'état d'avant pour « Annuler ». */
+	const updateUndoable = (
+		label: string,
+		index: number,
+		update: (battle: Battle, expedition: Expedition) => Battle | null,
 	): void => {
-		setExpedition((prev) => {
-			const battle = prev?.battles[index];
-			if (!prev || !battle) return prev;
-			const next = update(battle, prev);
-			if (!next) return prev;
-			const battles = prev.battles.map((b, i) => (i === index ? next : b));
-			return { ...prev, battles };
-		});
+		const previous = stored;
+		if (updateBattle(index, update) && previous) setUndo({ label, previous });
 	};
 
 	const generate = (setup: SetupConfig, marketConfig: MarketCondition[]) => {
@@ -43,24 +88,23 @@ export const useExpedition = (
 			ownedExpansions,
 			bannedCards,
 		);
-		setExpedition(result.expedition);
+		save(result.expedition);
 		setWarnings(result.warnings);
 	};
 
 	const resetMarket = (index: number) => {
 		const battle = expedition?.battles[index];
 		if (!expedition || !battle || battle.remainingResets <= 0) return;
-		// Tiré hors de la mise à jour d'état, qui doit rester pure.
 		const supply = generateSupply(expedition.marketConfig, {
 			ownedExpansions,
 			xaxosOutcast: expedition.xaxosOutcast,
 			bannedCards,
 		});
-		updateBattle(index, (current) =>
-			current.remainingResets > 0
-				? { ...current, supply, remainingResets: current.remainingResets - 1 }
-				: null,
-		);
+		updateBattle(index, (current) => ({
+			...current,
+			supply,
+			remainingResets: current.remainingResets - 1,
+		}));
 		const warning = getIncompleteMarketWarning(
 			[supply.length],
 			expedition.marketConfig.length,
@@ -73,7 +117,7 @@ export const useExpedition = (
 	};
 
 	const rerollCard = (index: number, position: number, replace: boolean) =>
-		updateBattle(index, (battle, { xaxosOutcast }) => {
+		updateUndoable("Carte relancée.", index, (battle, { xaxosOutcast }) => {
 			if (battle.remainingRerolls <= 0) return null;
 			const supply = rerollSupplyCard(battle.supply, position, replace, {
 				ownedExpansions,
@@ -86,7 +130,7 @@ export const useExpedition = (
 		});
 
 	const removeCard = (index: number, position: number) =>
-		updateBattle(index, (battle) => ({
+		updateUndoable("Carte retirée.", index, (battle) => ({
 			...battle,
 			supply: removeSupplyCard(battle.supply, position),
 		}));
@@ -97,12 +141,21 @@ export const useExpedition = (
 		dismissWarnings: () => setWarnings([]),
 		/** Efface l'expédition (boîtes ou cartes bannies changées entre-temps). */
 		clear: () => {
-			setExpedition(null);
+			save(null);
 			setWarnings([]);
 		},
 		generate,
 		resetMarket,
 		rerollCard,
 		removeCard,
+		/** Dernière action annulable (nouvel objet à chaque action), ou `null`. */
+		undoable: undo,
+		/** Rétablit l'expédition d'avant le dernier retrait ou la dernière relance. */
+		undoLast: () => {
+			if (!undo) return;
+			setStored(undo.previous);
+			setUndo(null);
+		},
+		dismissUndo: () => setUndo(null),
 	};
 };
