@@ -141,7 +141,7 @@ export const BoxDetail = ({
 				title="Amis et ennemis"
 				count={box.friends.length + box.foes.length}
 			>
-				<FriendFoeList items={[...box.friends, ...box.foes]} />
+				<FriendFoeList items={[...box.friends, ...box.foes]} showGaps />
 			</Section>
 		)}
 
