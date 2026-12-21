@@ -7,7 +7,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 ### Ajouté
 
 - Relance de l'ami ou de l'ennemi d'un affrontement (bouton à côté de chacun, annulable quelques secondes). L'histoire les cite désormais avant chaque affrontement, export texte compris.
-- Lien « … sur le wiki » vers la page anglaise d'une carte, d'un mage, d'une Némésis, d'un ami ou d'un ennemi, et pastille « traduction maison » ou « création » dans leurs fiches.
+- Lien « … sur le wiki » vers la page anglaise d'une carte, d'un mage, d'une Némésis, d'un ami ou d'un ennemi, et pastille « traduction maison » ou « création » dans leurs fiches. Tous les mages officiels ont leur lien.
 - La carte agrandie indique sa boîte. Au survol sur ordinateur, une carte du marché affiche sa boîte, et un mage sa boîte et son pouvoir.
 - Campagne de 5 affrontements (vague 9, Beyond the Breach) : après les paliers 1 à 4, un boss tiré parmi les 19 Némésis prévues pour le 5e affrontement, sans reprendre une Némésis déjà affrontée. Les règles supplémentaires de sa carte de tirage restent à appliquer à la table.
 - Boîte non officielle « Forth – Les Aventuriers » (✦, après les vagues) : 3 mages inventés (Forth, Lyra, Nathalia) et 11 amis et 11 ennemis inventés. Non cochée par défaut ; cochez-la dans l'onglet Boîtes pour les tirer.
@@ -29,6 +29,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 ### Modifié
 
 - Amis et ennemis rangés en deux colonnes, les amis à gauche et les ennemis à droite (empilés sur mobile), dans la page « Contenu des boîtes » comme au tirage. Un nom trop long tient sur une ligne : il s'affiche en entier dans la fiche.
+- Changement d'onglet des réglages en fondu ; un ami ou un ennemi relancé apparaît en glissant, comme les mages.
 - Amis et ennemis : un appui ouvre leur fiche dans une fenêtre, comme pour les mages et les cartes. Le plateau (capacité avec sa jauge de charges, mise en place, règle) et les cartes de son paquet y sont présentés comme sur la table, teintés turquoise pour un ami, braise pour un ennemi.
 - Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
 
