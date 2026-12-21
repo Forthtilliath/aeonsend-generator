@@ -67,8 +67,9 @@ jobs:
       - name: Lint
         run: cd repo && bun run lint
 
-      - name: Tests
-        run: cd repo && bun test
+      # Seuil de couverture global (scripts/check-coverage.ts).
+      - name: Tests et couverture
+        run: cd repo && bun run coverage
 
       # « build » lance aussi la vérification des types (tsc -b).
       - name: Build
