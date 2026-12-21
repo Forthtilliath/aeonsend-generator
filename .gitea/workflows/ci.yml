@@ -14,7 +14,8 @@ jobs:
   verifier:
     name: verifier
     runs-on: nas-host
-    timeout-minutes: 20
+    # Dont jusqu'à 15 min pour l'aperçu Vercel.
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -43,6 +44,17 @@ jobs:
       # chez Vercel : un code autre que 0 ou 1 fait échouer le déploiement.
       - name: Étape d'ignore Vercel
         run: cd repo && bash scripts/check-vercel-ignore.sh
+
+      # Vrai build chez Vercel, en aperçu (jamais la production) : la PR n'est
+      # fusionnable que s'il réussit. Placé avant « Dépendances » : aucun code de
+      # dépendance n'a encore tourné quand le jeton est dans l'environnement.
+      # Secret requis dans Gitea : VERCEL_TOKEN (jeton limité à l'équipe du projet).
+      - name: Aperçu Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT: aeonsend-generator
+          VERCEL_SCOPE: slug=forthtilliaths-projects
+        run: cd repo && bun scripts/vercel-preview.ts
 
       # --ignore-scripts : les scripts d'installation des dépendances ne s'exécutent pas
       # (runner partagé entre plusieurs projets).
