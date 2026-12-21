@@ -52,7 +52,14 @@ describe("BoxContentsPage", () => {
 		const dialog = screen.getByRole("dialog", {
 			name: "Adelheim, le Forgeron",
 		});
-		expect(within(dialog).getByText("Adelheim, the Blacksmith")).toBeTruthy();
+		const wiki = within(dialog).getByRole("link", {
+			name: /Adelheim, the Blacksmith sur le wiki/,
+		});
+		expect(wiki.getAttribute("href")).toBe(
+			"https://aeonsend.wiki.gg/wiki/Adelheim%2C_the_Blacksmith",
+		);
+		expect(wiki.getAttribute("rel")).toBe("noopener noreferrer");
+		expect(within(dialog).getByText("traduction maison")).toBeTruthy();
 		expect(within(dialog).getByText("Paquet")).toBeTruthy();
 
 		await user.keyboard("{Escape}");

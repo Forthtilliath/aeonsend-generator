@@ -4,7 +4,9 @@ import userEvent from "@testing-library/user-event";
 import { getMageBoard, getMageTile } from "../../data/artwork";
 import { getMageBreaches, getMageExtraBreaches } from "../../data/breachTiles";
 import { allMages } from "../../data/catalog";
+import { isCreation, US_ONLY_EXPANSIONS } from "../../data/expansions";
 import type { Mage } from "../../types";
+import { wikiUrl } from "../../utils/wiki";
 import { BreachTiles } from "./BreachTiles";
 import { MageBoard } from "./MageBoard";
 import { MageModal } from "./MageModal";
@@ -70,6 +72,24 @@ describe("MageModal", () => {
 		expect(screen.getByText("Gagnez 2 vie")).toBeTruthy();
 		expect(screen.getByText("OU").tagName).toBe("P");
 		expect(screen.getByText("piochez 1 carte")).toBeTruthy();
+	});
+
+	test("boîte US : pastille « traduction maison » et lien vers le wiki", () => {
+		const us = find("d'une boîte US", (mage) =>
+			US_ONLY_EXPANSIONS.has(mage.expansion),
+		);
+		render(<MageModal mage={us} onClose={() => {}} />);
+		expect(screen.getByText("traduction maison")).toBeTruthy();
+		expect(
+			screen.getByRole("link", { name: /sur le wiki/ }).getAttribute("href"),
+		).toBe(wikiUrl(us.nameEn ?? ""));
+	});
+
+	test("création : pastille « création », sans lien vers le wiki", () => {
+		const creation = find("créé", (mage) => isCreation(mage.expansion));
+		render(<MageModal mage={creation} onClose={() => {}} />);
+		expect(screen.getByText("création")).toBeTruthy();
+		expect(screen.queryByRole("link")).toBeNull();
 	});
 });
 

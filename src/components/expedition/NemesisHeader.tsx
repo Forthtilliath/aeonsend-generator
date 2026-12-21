@@ -1,7 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
 import { getNemesisArt } from "../../data/artwork";
 import type { Battle } from "../../types";
+import { getContentSource } from "../../utils/contentSource";
 import { formatNemesisLife } from "../../utils/helpers";
+import { SourceBadge } from "../ui/SourceBadge";
+import { WikiLink } from "../ui/WikiLink";
 
 const ROMAN = ["I", "II", "III", "IV", "V"];
 
@@ -65,12 +68,14 @@ export const NemesisHeader = ({
 					</div>
 				</div>
 				<div
-					className="anim-rise flex gap-2 flex-wrap text-sm mb-2"
+					className="anim-rise flex gap-2 flex-wrap items-center text-sm mb-2"
 					style={delay(0.45)}
 				>
 					<Badge>Difficulté : {nemesis.difficulty}</Badge>
 					<Badge>Vie : {formatNemesisLife(nemesis)}</Badge>
 					<Badge>{nemesis.expansion}</Badge>
+					<SourceBadge source={getContentSource(nemesis.expansion)} />
+					<WikiLink nameEn={nemesis.nameEn} />
 				</div>
 				<p
 					className="anim-rise font-lore text-sm italic text-bone-300 mb-4"

@@ -1,9 +1,10 @@
 import { Fragment } from "react";
 import { getMageBoard, getMageTile } from "../../data/artwork";
-import { isCreation } from "../../data/expansions";
 import { PHASE_LABELS } from "../../data/phases";
 import type { Mage } from "../../types";
+import { getContentSource } from "../../utils/contentSource";
 import { Modal } from "../ui/Modal";
+import { OriginLine } from "../ui/OriginLine";
 import { BreachTiles } from "./BreachTiles";
 import { MageBoard } from "./MageBoard";
 import { MageCardsSection } from "./MageCardsSection";
@@ -53,8 +54,12 @@ export const MageModal = ({ mage, onClose }: MageModalProps) => {
 							<p className="font-lore italic text-aether-300">{mage.title}</p>
 							<p className="mt-2 text-xs uppercase tracking-[0.2em] text-bone-500">
 								{mage.expansion}
-								{isCreation(mage.expansion) && " · création non officielle"}
 							</p>
+							<OriginLine
+								className="mt-2"
+								source={getContentSource(mage.expansion)}
+								nameEn={mage.nameEn}
+							/>
 						</header>
 
 						<section className="rune-panel rune-panel--sunken p-4 text-center">

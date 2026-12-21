@@ -1,12 +1,10 @@
 import { createPortal } from "react-dom";
 import type { FriendFoe } from "../../types";
+import { getContentSource } from "../../utils/contentSource";
 import { Modal } from "../ui/Modal";
+import { OriginLine } from "../ui/OriginLine";
 import { FriendFoeBoard, FriendFoeCardRow } from "./FriendFoeCards";
-import {
-	friendFoeFullName,
-	friendFoeTags,
-	KIND_LABEL,
-} from "./friendFoeLabels";
+import { friendFoeFullName, KIND_LABEL } from "./friendFoeLabels";
 
 interface FriendFoeModalProps {
 	friendFoe: FriendFoe | null;
@@ -21,7 +19,6 @@ interface FriendFoeModalProps {
  */
 export const FriendFoeModal = ({ friendFoe, onClose }: FriendFoeModalProps) => {
 	if (!friendFoe) return null;
-	const tags = friendFoeTags(friendFoe);
 
 	return createPortal(
 		<Modal isOpen onClose={onClose} widthClassName="max-w-lg">
@@ -49,16 +46,14 @@ export const FriendFoeModal = ({ friendFoe, onClose }: FriendFoeModalProps) => {
 							>
 								{friendFoeFullName(friendFoe)}
 							</h3>
-							{friendFoe.nameEn && (
-								<p className="font-lore italic text-bone-400" lang="en">
-									{friendFoe.nameEn}
-								</p>
-							)}
-							{tags && (
-								<p className="mt-1 text-xs uppercase tracking-[0.2em] text-bone-500">
-									{tags}
-								</p>
-							)}
+							<OriginLine
+								className="mt-2"
+								source={getContentSource(
+									friendFoe.expansion,
+									friendFoe.houseTranslation,
+								)}
+								nameEn={friendFoe.nameEn}
+							/>
 						</header>
 						<FriendFoeBoard friendFoe={friendFoe} />
 						<FriendFoeCardRow
