@@ -15,6 +15,7 @@
     "check": "bun run lint && bun run coverage && bun run build && bun run check:dist",
     "test:e2e": "playwright test",
     "check:dist": "bun scripts/check-dist.ts",
+    "observatory": "bun scripts/observatory.ts",
     "images": "bun scripts/to-avif.ts",
     "sort:cards": "biome format --write src/data/fr/cards src/data/us/cards && bun scripts/sort-cards.ts && biome format --write src/data/fr/cards src/data/us/cards",
     "lint": "biome check ."

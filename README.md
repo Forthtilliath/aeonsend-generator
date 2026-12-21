@@ -29,6 +29,7 @@ bun run lint       # lint et format (Biome)
 bun run build      # vérification des types + build de production (dist/)
 bun run check      # tout avant de pousser : lint, couverture, build, contrôle du build
 bun run test:e2e   # tests visuels et de bout en bout (Playwright, Chromium)
+bun run observatory # après un déploiement qui touche aux en-têtes : note Mozilla Observatory (A+ attendu)
 ```
 
 Tests Playwright (`e2e/`) : captures de référence de chaque écran en mobile et en ordinateur (`e2e/__screenshots__`), contrôle d'accessibilité axe, parcours complet, CSP de production et PWA hors ligne, sur le build servi par `vite preview`. La galerie des cartes (`gallery.html`, serveur de développement seulement) vérifie qu'aucune carte agrandie ne garde un texte trop long. Avant le premier lancement : `node_modules/.bin/playwright install chromium`. Après un changement visuel voulu : `bun run test:e2e --update-snapshots`.
