@@ -14,8 +14,8 @@ jobs:
   verifier:
     name: verifier
     runs-on: nas-host
-    # Dont jusqu'à 15 min pour l'aperçu Vercel.
-    timeout-minutes: 30
+    # Dont jusqu'à 15 min pour l'aperçu Vercel et environ 10 pour Playwright.
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -78,3 +78,13 @@ jobs:
       # Build sans script ni style en ligne, ni adresse externe inattendue.
       - name: Contrôle du build
         run: cd repo && bun run check:dist
+
+      # Captures (série -linux), galerie des cartes, axe, CSP et hors ligne, sur
+      # le build de l'étape précédente. Chromium d'Alpine fourni par l'image du
+      # runner (à mettre à jour avec @playwright/test). Captures de référence
+      # Linux : workflow manuel « Captures Linux ».
+      - name: Tests e2e (Playwright)
+        env:
+          CI: "true"
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/chromium-browser
+        run: cd repo && bun run test:e2e
