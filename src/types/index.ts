@@ -1,6 +1,8 @@
 import type { BattleCount } from "../data/campaign";
 import type { Tuple } from "./helpers";
 
+export type { FriendFoe, FriendFoeCard, FriendFoeKind } from "./friendFoe";
+
 /** Nom français quand la boîte est sortie en VF (Matagot), sinon nom anglais. */
 export type Expansion =
 	| "Aeon's End"
