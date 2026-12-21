@@ -1,10 +1,31 @@
+import { readFileSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+interface VercelConfig {
+	headers: { source: string; headers: { key: string; value: string }[] }[];
+}
+
+/**
+ * En-têtes de sécurité de la production (CSP comprise), lus dans vercel.json :
+ * `vite preview` les sert aussi, et les tests Playwright les vérifient en vrai
+ * navigateur.
+ */
+const productionHeaders = (): Record<string, string> => {
+	const config = JSON.parse(
+		readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
+	) as VercelConfig;
+	const rule = config.headers.find((entry) => entry.source === "/(.*)");
+	if (!rule)
+		throw new Error("vercel.json : règle d'en-têtes « /(.*) » absente");
+	return Object.fromEntries(rule.headers.map(({ key, value }) => [key, value]));
+};
+
 // https://vite.dev/config/
 export default defineConfig({
+	preview: { headers: productionHeaders() },
 	plugins: [
 		tailwindcss(),
 		react(),
