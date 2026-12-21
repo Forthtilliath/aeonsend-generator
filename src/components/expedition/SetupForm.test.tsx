@@ -44,6 +44,14 @@ describe("SetupForm", () => {
 		expect(latest).toMatchObject({ battleCount: 1, tier: 3 });
 	});
 
+	test("campagne de 5 : le 5e affrontement est annoncé", async () => {
+		const user = userEvent.setup();
+		render(<Harness />);
+		await user.click(screen.getByRole("button", { name: "Campagne de 5" }));
+		expect(latest.battleCount).toBe(5);
+		expect(screen.getByText(/puis un boss du 5e affrontement/)).toBeTruthy();
+	});
+
 	test("affiche le total de mages tirés", async () => {
 		const user = userEvent.setup();
 		render(<Harness />);

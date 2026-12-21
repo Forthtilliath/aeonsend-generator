@@ -3,7 +3,7 @@ import { getNemesisArt } from "../../data/artwork";
 import type { Battle } from "../../types";
 import { formatNemesisLife } from "../../utils/helpers";
 
-const ROMAN = ["I", "II", "III", "IV"];
+const ROMAN = ["I", "II", "III", "IV", "V"];
 
 const Badge = ({ children }: { children: ReactNode }) => (
 	<span className="px-2 py-0.5 rounded-[3px] border border-ember-600/50 bg-ember-950/70 text-ember-200">

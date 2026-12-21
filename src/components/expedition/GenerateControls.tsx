@@ -1,6 +1,5 @@
 import { Sparkles, X } from "lucide-react";
 import { useState } from "react";
-import { CAMPAIGN_LENGTH } from "../../data/campaign";
 import type { SetupConfig } from "../../types";
 import { Button } from "../ui/Button";
 import { ExpeditionResetConfirm } from "./ExpeditionResetConfirm";
@@ -40,8 +39,8 @@ export const GenerateControls = ({
 				className="w-full"
 			>
 				<Sparkles className="w-5 h-5" />
-				{setup.battleCount === CAMPAIGN_LENGTH
-					? `Générer une campagne de ${CAMPAIGN_LENGTH} affrontements`
+				{setup.battleCount > 1
+					? `Générer une campagne de ${setup.battleCount} affrontements`
 					: `Générer un affrontement de palier ${setup.tier}`}
 			</Button>
 

@@ -1,5 +1,9 @@
 import { Users } from "lucide-react";
-import { type BattleCount, CAMPAIGN_LENGTH } from "../../data/campaign";
+import {
+	type BattleCount,
+	CAMPAIGN_LENGTH,
+	LONG_CAMPAIGN_LENGTH,
+} from "../../data/campaign";
 import { SETUP_LIMITS } from "../../schemas/storage";
 import type { SetupConfig, Tier } from "../../types";
 import { ALL_TIERS } from "../../utils/expedition";
@@ -54,6 +58,10 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 					options={[
 						{ value: 1, label: "1 affrontement" },
 						{ value: CAMPAIGN_LENGTH, label: `Campagne de ${CAMPAIGN_LENGTH}` },
+						{
+							value: LONG_CAMPAIGN_LENGTH,
+							label: `Campagne de ${LONG_CAMPAIGN_LENGTH}`,
+						},
 					]}
 					onChange={(battleCount) => update({ battleCount })}
 				/>
@@ -69,7 +77,9 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 					/>
 				) : (
 					<p className="text-sm text-bone-400 font-lore italic self-end pb-2">
-						Une némésis de chaque palier, du 1 au 4.
+						{setup.battleCount === LONG_CAMPAIGN_LENGTH
+							? "Une némésis de chaque palier, du 1 au 4, puis un boss du 5e affrontement (vague 9) : appliquez les règles de sa carte de tirage."
+							: "Une némésis de chaque palier, du 1 au 4."}
 					</p>
 				)}
 
