@@ -8,9 +8,11 @@ import {
 	getTypeLabel,
 	matchesCondition,
 	pickRandomItem,
+	pickWeightedItem,
 	plural,
 	secureRandom,
 } from "./helpers";
+import { createSeededRandom } from "./seededRandom";
 
 describe("formatCost / formatCardCost", () => {
 	const base = {
@@ -172,5 +174,27 @@ describe("copyTuple", () => {
 
 		expect(copy).not.toBe(original);
 		expect(copy).toEqual([1, 2, 3]);
+	});
+});
+
+describe("pickWeightedItem", () => {
+	test("respecte les poids", () => {
+		const random = createSeededRandom(3);
+		const counts = { a: 0, b: 0, c: 0 };
+		for (let i = 0; i < 6000; i++) {
+			const item = pickWeightedItem(
+				["a", "b", "c"] as const,
+				(x) => (x === "a" ? 4 : x === "b" ? 1 : 0),
+				random,
+			);
+			counts[item]++;
+		}
+		expect(counts.c).toBe(0);
+		expect(counts.a / counts.b).toBeGreaterThan(3.4);
+		expect(counts.a / counts.b).toBeLessThan(4.6);
+	});
+
+	test("tableau vide : erreur", () => {
+		expect(() => pickWeightedItem([], () => 1)).toThrow();
 	});
 });

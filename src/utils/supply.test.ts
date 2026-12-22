@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
+import { allCards } from "../data/catalog";
 import { at } from "../testing/at";
 import type { MarketCondition } from "../types";
+import { createSeededRandom } from "./seededRandom";
 import {
 	drawCard,
 	generateSupply,
@@ -10,6 +12,7 @@ import {
 	isCardAllowed,
 	removeSupplyCard,
 	rerollSupplyCard,
+	XAXOS_CARD_WEIGHT,
 } from "./supply";
 
 const any = (type: MarketCondition["type"]): MarketCondition => ({
@@ -152,5 +155,39 @@ describe("getIncompleteMarketWarning", () => {
 		expect(getIncompleteMarketWarning([1], 9)).toStartWith(
 			"Marché incomplet : seulement 1 carte pour 9 emplacements.",
 		);
+	});
+});
+
+describe("cartes de Xaxos : Paria", () => {
+	const xaxosIds = new Set(
+		[...allCards.gems, ...allCards.relics, ...allCards.spells]
+			.filter((card) => card.requiresXaxos)
+			.map((card) => card.id),
+	);
+	const shareOfXaxos = (xaxosOutcast: boolean): number => {
+		const random = createSeededRandom(7);
+		let hits = 0;
+		const draws = 4000;
+		for (let i = 0; i < draws; i++) {
+			const card = drawCard(any("any"), new Set(), { xaxosOutcast, random });
+			if (card && xaxosIds.has(card.id)) hits++;
+		}
+		return hits / draws;
+	};
+
+	test("plus probables quand Xaxos remplace Gravehold", () => {
+		const total =
+			allCards.gems.length + allCards.relics.length + allCards.spells.length;
+		const xaxos = xaxosIds.size;
+		const expected =
+			(xaxos * XAXOS_CARD_WEIGHT) / (total - xaxos + xaxos * XAXOS_CARD_WEIGHT);
+		const share = shareOfXaxos(true);
+		expect(share).toBeGreaterThan(expected * 0.75);
+		expect(share).toBeLessThan(expected * 1.25);
+		expect(share).toBeGreaterThan((xaxos / total) * 2);
+	});
+
+	test("jamais tirées sans Xaxos", () => {
+		expect(shareOfXaxos(false)).toBe(0);
 	});
 });
