@@ -4,6 +4,7 @@ import { fromStoredExpedition } from "../../schemas/expedition";
 import type { HistoryEntry } from "../../schemas/history";
 import { plural } from "../../utils/helpers";
 import { countResults, entryStatus } from "../../utils/history";
+import { revealedBattleCount } from "../../utils/reveal";
 import { Button } from "../ui/Button";
 import { HistoryEntryDetails } from "./HistoryEntryDetails";
 
@@ -37,6 +38,7 @@ export const HistoryEntryItem = ({
 		[entry.expedition],
 	);
 	const { battles, numPlayers } = expedition;
+	const revealed = revealedBattleCount(battles);
 	const { victories, defeats } = countResults(entry);
 	const won = entryStatus(entry) === "won";
 
@@ -69,7 +71,10 @@ export const HistoryEntryItem = ({
 				{plural(victories, "victoire")}, {defeats} {plural(defeats, "défaite")}
 			</p>
 			<p className="mt-1 text-sm text-bone-100">
-				{battles.map((battle) => battle.nemesis.name).join(" → ")}
+				{battles
+					// Suite de la campagne cachée tant que la Némésis n'est pas vaincue.
+					.map((battle, i) => (i < revealed ? battle.nemesis.name : "?"))
+					.join(" → ")}
 			</p>
 
 			<HistoryEntryDetails expedition={expedition} entry={entry} />
