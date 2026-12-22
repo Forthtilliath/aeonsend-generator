@@ -270,6 +270,8 @@ export const mages: Mage[] = [
 			{ count: 1, name: "Brasier condensé" },
 		],
 		startingDeck: [{ count: 5, name: "Cristal" }],
+		boardNote:
+			"Placez toutes les cartes Phénix coûtant 3 ou plus dans la zone d'échange. Posez le plateau du Phénix à côté de celui de Kiri, puis mélangez Étincelle du Phénix, Braise du Phénix et Flash du Phénix et placez-les face cachée à gauche du plateau du Phénix : c'est le paquet Phénix. La brèche du Phénix et celle de Kiri ne peuvent pas être détruites. Le Phénix n'est ni un allié ni un joueur.",
 		expansion: "Origins",
 	},
 	{

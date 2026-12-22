@@ -148,6 +148,17 @@
         "effect": "Une fois ouverte : préparez-y autant de sorts que vous voulez, +1 dégât"
       }
     },
+    "phoenix": {
+      "name": "Brèche du Phénix",
+      "effect": "Sur le plateau du Phénix, toujours ouverte et indestructible. À la fin de la phase de pioche de Kiri, préparez-y la première carte du paquet Phénix ; Kiri doit lancer ce sort pendant sa phase d'incantation, puis il va dans la défausse du Phénix. Seuls les sorts du paquet Phénix peuvent y être préparés.",
+      "open": {
+        "file": "PhoenixBreach.jpg",
+        "crop": [536, 56, 752, 752],
+        "boxes": [
+          { "box": [30, 436, 452, 48], "text": "BRÈCHE DU PHÉNIX OUVERTE" }
+        ]
+      }
+    },
     "sigil-1": {
       "name": "Brèche scellée I",
       "numeral": "I",
@@ -830,6 +841,7 @@
     "BTB02": { "breaches": { "3": "transfer" } },
     "BTB04": { "breaches": { "3": "rift-3", "4": "rift-4" } },
     "BTB05": { "breaches": { "4": "prototype" } },
-    "TR02": { "breaches": { "3": "intoned-3", "4": "intoned-4" } }
+    "TR02": { "breaches": { "3": "intoned-3", "4": "intoned-4" } },
+    "ORI01": { "extras": ["phoenix"] }
   }
 }
