@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { allNemeses } from "../data/catalog";
 import { toStoredExpedition } from "../schemas/expedition";
 import { HISTORY_LIMIT, type HistoryEntry } from "../schemas/history";
 import { at } from "../testing/at";
@@ -9,6 +10,8 @@ import {
 	EMPTY_HISTORY,
 	entryStatus,
 	mergeHistory,
+	RECENT_EXPEDITIONS,
+	recentNemesisIds,
 	recordExpedition,
 	removeEntry,
 	replayEntry,
@@ -72,6 +75,25 @@ describe("recordExpedition", () => {
 		expect(history.entries).toHaveLength(HISTORY_LIMIT);
 		expect(at(history.entries, 0).expedition.id).toBe(`e${HISTORY_LIMIT}`);
 		expect(history.entries.some((e) => e.expedition.id === "e0")).toBe(false);
+	});
+});
+
+describe("recentNemesisIds", () => {
+	test("Némésis des dernières expéditions seulement", () => {
+		const tiers = [1, 2, 3, 4] as const;
+		const nemesisOf = (index: number) =>
+			at(allNemeses[at(tiers, index % 4)], Math.floor(index / 4));
+		const entries = Array.from({ length: RECENT_EXPEDITIONS + 1 }, (_, i) => ({
+			...entry(`e${i}`, 100 - i),
+			expedition: stored(`e${i}`, {
+				battles: [makeBattle({ nemesis: nemesisOf(i) })],
+			}),
+		}));
+		const recent = recentNemesisIds(entries);
+		expect(recent.size).toBe(RECENT_EXPEDITIONS);
+		expect(recent.has(nemesisOf(0).id)).toBe(true);
+		expect(recent.has(nemesisOf(RECENT_EXPEDITIONS).id)).toBe(false);
+		expect(recentNemesisIds([])).toEqual(new Set());
 	});
 });
 

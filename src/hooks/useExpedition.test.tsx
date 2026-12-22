@@ -20,6 +20,7 @@ const setup: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
+	avoidRecentNemeses: false,
 };
 const market = marketTemplates.get("balanced")?.config ?? [];
 const allOwned = new Set<Expansion>(ALL_EXPANSIONS);
@@ -196,6 +197,16 @@ describe("useExpedition : historique", () => {
 		expect(entry.expansions).toEqual(ALL_EXPANSIONS);
 		expect(entry.limits).toEqual({ marketResets: 1, cardRerolls: 1 });
 		expect(hook.result.current.history.currentId).toBe(currentId(hook));
+	});
+
+	test("Némésis récentes évitées : un tirage, une Némésis jamais vue", () => {
+		const hook = renderExpedition();
+		const avoid = { ...setup, avoidRecentNemeses: true };
+		for (let i = 0; i < 3; i++) {
+			act(() => hook.result.current.generate(avoid, market));
+		}
+		const seen = entries(hook).map((e) => at(e.expedition.battles, 0).nemesis);
+		expect(new Set(seen).size).toBe(4);
 	});
 
 	test("setResult : issue enregistrée puis effacée, historique suivi", () => {
