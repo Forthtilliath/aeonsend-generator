@@ -15,7 +15,7 @@ Générateur d'expéditions et de marchés pour le jeu de société coopératif 
 - **Réglages et expédition en cours mémorisés** (boîtes possédées, cartes bannies, marché choisi, dernier tirage avec ses relances), sur l'appareil uniquement : un rechargement de la page ne perd rien.
 - **Historique des expéditions** : chaque tirage est gardé sur l'appareil avec l'issue de ses affrontements (victoire ou défaite). Une expédition passée se reprend là où elle en était, se rejoue ou se supprime.
 - **Sauvegarde** de l'historique et des réglages en JSON, à exporter, partager (Android) et importer sur un autre appareil.
-- **Campagne pas à pas** (affrontements révélés au fil des victoires) et **choix de l'équipe** quand on tire plus de mages que de joueurs.
+- **Campagne pas à pas** (chaque affrontement se révèle après la victoire du précédent) et **choix de l'équipe** quand on tire plus de mages que de joueurs.
 - **Export `.txt`** de l'expédition.
 - **Application installable (PWA)** sur mobile, utilisable hors ligne une fois chargée. Une nouvelle version est proposée par un bandeau, jamais imposée en pleine partie.
 

@@ -6,7 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
-- Campagne pas à pas (interrupteur de la configuration) : chaque affrontement reste caché jusqu'à la victoire du précédent, avec un bouton pour le révéler plus tôt. L'export texte ne dévoile que la partie révélée.
+- Campagne pas à pas : chaque affrontement reste caché jusqu'à la victoire contre la Némésis précédente (récit et épilogue compris). L'export texte et l'historique ne dévoilent que la partie révélée.
 - Mages en surnombre : un bouton « Retenir » sous chaque mage pour composer l'équipe, un mage par joueur. L'équipe est reprise dans l'export texte et l'historique.
 - La sauvegarde exportée depuis l'historique contient aussi les réglages (boîtes, cartes bannies, marchés, options de tirage). À l'import, l'app propose de remplacer ceux de l'appareil. Bouton « Partager » sur Android pour l'envoyer vers Drive, une messagerie ou un e-mail.
 - Historique des expéditions (icône en haut à droite) : chaque tirage y est gardé avec ses relances et l'issue de ses affrontements, à saisir sous chacun (Victoire ou Défaite). Une expédition passée se reprend là où elle en était, se rejoue (mêmes Némésis, mages et marchés, issues effacées) ou se supprime. Export et import en JSON, pour passer d'un appareil à l'autre ; un fichier invalide est refusé en entier. Changer de boîtes ou régénérer ne fait plus perdre l'expédition affichée.
