@@ -54,23 +54,19 @@ describe("GenExpedition", () => {
 		).toHaveLength(1);
 	});
 
-	test("campagne pas à pas : la suite se révèle après une victoire", async () => {
+	test("campagne pas à pas : la suite ne se révèle qu'après une victoire", async () => {
 		const user = userEvent.setup();
 		render(<GenExpedition />);
-		await user.click(
-			screen.getByRole("switch", { name: /Campagne pas à pas/ }),
-		);
 		await user.click(generateButton());
 		const battles = () =>
 			screen.queryAllByRole("region", { name: /^Affrontement \d/ });
 		expect(battles()).toHaveLength(1);
 		expect(screen.getByText(/Il se révélera quand/)).toBeTruthy();
+		expect(screen.queryByText("Épilogue")).toBeNull();
+		await user.click(screen.getByRole("button", { name: "Défaite" }));
+		expect(battles()).toHaveLength(1);
 		await user.click(screen.getByRole("button", { name: "Victoire" }));
 		expect(battles()).toHaveLength(2);
-		await user.click(
-			screen.getByRole("button", { name: "Révéler maintenant" }),
-		);
-		expect(battles()).toHaveLength(3);
 	});
 
 	test("libellé d'un affrontement seul, avec son palier", () => {

@@ -40,7 +40,6 @@ describe("buildExpeditionText", () => {
 	test("pas à pas : la suite cachée ne figure pas dans le fichier", () => {
 		const text = buildExpeditionText(
 			makeExpedition({
-				revealedBattles: 1,
 				battles: [
 					makeBattle({ nemesis: at(allNemeses[1], 0) }),
 					makeBattle({ number: 2, tier: 2, nemesis: at(allNemeses[2], 0) }),
@@ -109,10 +108,16 @@ describe("buildExpeditionText", () => {
 
 	test("campaign: title, battle order and transitions between battles", () => {
 		const tiers = [1, 2, 3, 4] as const;
+		// Toutes gagnées : la campagne entière est révélée, épilogue compris.
 		const expedition = makeExpedition({
 			numPlayers: 3,
 			battles: tiers.map((tier) =>
-				makeBattle({ number: tier, tier, nemesis: at(allNemeses[tier], 0) }),
+				makeBattle({
+					number: tier,
+					tier,
+					nemesis: at(allNemeses[tier], 0),
+					result: "victory",
+				}),
 			),
 			story: {
 				intro: "Début.",

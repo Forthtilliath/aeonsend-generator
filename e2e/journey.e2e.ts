@@ -22,7 +22,13 @@ test("parcours complet : générer, relancer, retirer, réinitialiser, exporter,
 	await generateButton(page).click();
 	const battle = firstBattle(page);
 	await expect(marketCards(battle)).toHaveCount(9);
-	await expect(battles(page)).toHaveCount(4);
+	// Pas à pas : la suite reste cachée jusqu'à la victoire.
+	await expect(battles(page)).toHaveCount(1);
+	await expect(page.getByText(/Il se révélera quand/)).toBeVisible();
+	await battle.getByRole("button", { name: "Victoire" }).click();
+	await expect(battles(page)).toHaveCount(2);
+	await battle.getByRole("button", { name: "Victoire" }).click();
+	await expect(battles(page)).toHaveCount(1);
 
 	// Relance : la nouvelle carte s'ajoute, une carte est en trop.
 	await battle

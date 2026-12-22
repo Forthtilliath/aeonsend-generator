@@ -1,12 +1,16 @@
 import { describe, expect, mock, spyOn, test } from "bun:test";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { allNemeses } from "../../data/catalog";
 import type { useExpeditionHistory } from "../../hooks/useExpeditionHistory";
+import { toStoredExpedition } from "../../schemas/expedition";
 import {
 	HISTORY_FILE_FORMAT,
 	HISTORY_VERSION,
 	type HistoryEntry,
 } from "../../schemas/history";
+import { at } from "../../testing/at";
+import { makeBattle, makeExpedition } from "../../testing/fixtures";
 import { makeHistoryEntry } from "../../testing/history";
 import { setNavigator } from "../../testing/navigator";
 import { buildHistoryFile } from "../../utils/historyFile";
@@ -85,6 +89,26 @@ describe("HistoryModal", () => {
 		expect(screen.getByText("Détails")).toBeTruthy();
 		expect(screen.getByText(/Affrontement 1 · palier 1/)).toBeTruthy();
 		expect(screen.getByText(entry.expansions.join(", "))).toBeTruthy();
+	});
+
+	test("campagne en cours : Némésis suivantes cachées jusqu'à la victoire", () => {
+		const first = makeBattle({ nemesis: at(allNemeses[1], 0) });
+		const second = makeBattle({
+			number: 2,
+			tier: 2,
+			nemesis: at(allNemeses[2], 0),
+		});
+		const entry = makeHistoryEntry("a", {
+			expedition: toStoredExpedition(
+				makeExpedition({ id: "a", battles: [first, second] }),
+			),
+		});
+		renderModal(makeHistory([entry]));
+		expect(screen.getByText(`${first.nemesis.name} → ?`)).toBeTruthy();
+		expect(screen.queryByText(new RegExp(second.nemesis.name))).toBeNull();
+		expect(
+			screen.getByText(/Encore 1 affrontement caché jusqu'à la victoire/),
+		).toBeTruthy();
 	});
 
 	test("supprimer demande confirmation", async () => {

@@ -111,22 +111,6 @@ describe("replayEntry", () => {
 		expect(battle.remainingRerolls).toBe(2);
 		expect(battle.supply).toEqual(at(played.expedition.battles, 0).supply);
 	});
-
-	test("pas à pas : on repart du premier affrontement", () => {
-		const played: HistoryEntry = {
-			...entry("a", 10),
-			expedition: {
-				...stored("a", {
-					battles: [makeBattle(), makeBattle({ number: 2, tier: 2 })],
-				}),
-				revealedBattles: 2,
-			},
-		};
-		expect(replayEntry(played, "b", 50).expedition.revealedBattles).toBe(1);
-		expect(
-			replayEntry(entry("c", 10), "d", 50).expedition.revealedBattles,
-		).toBeUndefined();
-	});
 });
 
 describe("mergeHistory", () => {

@@ -28,7 +28,6 @@ const setup: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
-	stepByStep: false,
 };
 
 describe("getTiers", () => {
