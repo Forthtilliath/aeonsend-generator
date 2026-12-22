@@ -16,7 +16,8 @@ Générateur d'expéditions et de marchés pour le jeu de société coopératif 
 - **Historique des expéditions** : chaque tirage est gardé sur l'appareil avec l'issue de ses affrontements (victoire ou défaite). Une expédition passée se reprend là où elle en était, se rejoue ou se supprime.
 - **Sauvegarde** de l'historique et des réglages en JSON, à exporter, partager (Android) et importer sur un autre appareil.
 - **Campagne pas à pas** (chaque affrontement se révèle après la victoire du précédent) et **choix de l'équipe** quand on tire plus de mages que de joueurs.
-- **Export `.txt`** de l'expédition.
+- **Export `.txt`**, **lien de partage** (l'expédition tient dans l'adresse, sans serveur) et **vue impression** de l'expédition.
+- **Options de tirage** : Xaxos : Paria (ses cartes deviennent plus fréquentes), amis et ennemis, Némésis des 5 dernières expéditions écartées.
 - **Application installable (PWA)** sur mobile, utilisable hors ligne une fois chargée. Une nouvelle version est proposée par un bandeau, jamais imposée en pleine partie.
 
 ## Développement
@@ -65,6 +66,7 @@ La PWA (installation, hors ligne) n'a plus de catégorie dans Lighthouse : c'est
 - Aucune donnée n'est envoyée nulle part : pas de compte, pas de traceur, tout reste dans le navigateur.
 - Les données relues depuis le `localStorage` sont validées par un schéma zod avant d'être utilisées. L'expédition en cours est enregistrée sous forme d'id (mages, Némésis, cartes), retrouvés dans les données du jeu : un id inconnu ou une borne dépassée la rejette en entier. Même principe pour l'historique, entrée par entrée.
 - Une sauvegarde importée est vérifiée avant tout ajout (taille limitée, schéma zod de chaque expédition et de chaque réglage) : à la première anomalie, le fichier entier est refusé et rien n'est appliqué. Les réglages ne remplacent ceux de l'appareil qu'après confirmation, en une seule fois.
+- Un lien de partage est traité de même : longueur bornée, décodage strict, schéma zod (id connus, bornes, emplacements du marché), puis affichage seulement si on l'accepte. Le lien ne contient que des id de cartes, de mages et de Némésis, jamais de données personnelles, et reste dans le navigateur (ancre `#`, jamais envoyée au serveur).
 - Le site est servi avec une Content-Security-Policy stricte et les en-têtes de sécurité usuels (voir [`vercel.json`](vercel.json)), Trusted Types compris : le navigateur refuse toute injection de HTML ou de script construite à partir d'une chaîne.
 - Dépendances auditées par `bun audit` à chaque PR. L'override `glob` de `package.json` corrige des failles de l'outillage du build (`workbox-build`, via le plugin PWA) : le garder tant que `bun audit` en signale sans lui.
 

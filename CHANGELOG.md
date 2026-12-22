@@ -6,6 +6,10 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Lien de partage : le bouton « Partager le lien » sous l'expédition ouvre le menu de partage du téléphone (ou copie le lien). Le destinataire voit la même campagne, qu'il découvre à son tour pas à pas ; un lien abîmé ou trafiqué est refusé sans rien afficher.
+- Vue impression (bouton « Imprimer » ou Ctrl+P) : l'expédition seule, en noir sur blanc, sans les boutons de jeu.
+- Option « Éviter les Némésis récentes » : les Némésis des 5 dernières expéditions de l'historique ne sont plus tirées, tant qu'il en reste d'autres dans les boîtes cochées.
+- Avec Xaxos : Paria, les cartes réservées à Xaxos sortent 4 fois plus souvent au marché.
 - Campagne pas à pas : chaque affrontement reste caché jusqu'à la victoire contre la Némésis précédente (récit et épilogue compris). L'export texte et l'historique ne dévoilent que la partie révélée.
 - Mages en surnombre : un bouton « Retenir » sous chaque mage pour composer l'équipe, un mage par joueur. L'équipe est reprise dans l'export texte et l'historique.
 - La sauvegarde exportée depuis l'historique contient aussi les réglages (boîtes, cartes bannies, marchés, options de tirage). À l'import, l'app propose de remplacer ceux de l'appareil. Bouton « Partager » sur Android pour l'envoyer vers Drive, une messagerie ou un e-mail.
@@ -25,6 +29,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Corrigé
 
+- Fulminer : « Lancer » commence un nouveau paragraphe, au lieu d'être collé à la phrase précédente.
 - Page « Contenu des boîtes » : le tableau s'affiche en entier à toutes les tailles d'écran (la colonne des cartes était coupée), et le coût d'une carte promo au nom long ne déborde plus de sa case.
 - Sur téléphone et tablette, la page ne glisse plus sur le côté une fois l'expédition générée.
 - Le site en ligne n'était plus mis à jour depuis le 20 décembre : chaque déploiement échouait.
@@ -34,6 +39,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Modifié
 
+- Les données du jeu sont rangées dans un fichier à part : une mise à jour du seul code se télécharge plus vite (114 Ko au lieu de 372).
 - Amis et ennemis rangés en deux colonnes, les amis à gauche et les ennemis à droite (empilés sur mobile), dans la page « Contenu des boîtes » comme au tirage. Un nom trop long tient sur une ligne : il s'affiche en entier dans la fiche.
 - Changement d'onglet des réglages en fondu ; l'ami et l'ennemi apparaissent en glissant, comme les mages.
 - Amis et ennemis : un appui ouvre leur fiche dans une fenêtre, comme pour les mages et les cartes. Le plateau (capacité avec sa jauge de charges, mise en place, règle) et les cartes de son paquet y sont présentés comme sur la table, teintés turquoise pour un ami, braise pour un ennemi.
