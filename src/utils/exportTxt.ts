@@ -6,6 +6,7 @@ import {
 	getTypeLabel,
 	plural,
 } from "./helpers";
+import { RESULT_LABELS } from "./history";
 import { storyBefore } from "./story";
 
 const RULE = "=".repeat(63);
@@ -50,6 +51,7 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 			"",
 			battle.nemesis.description,
 			`Difficulté : ${battle.nemesis.difficulty} | Vie : ${formatNemesisLife(battle.nemesis)}`,
+			...(battle.result ? [`Issue : ${RESULT_LABELS[battle.result]}`] : []),
 			"",
 			`MAGES (${battle.mages.length} ${plural(battle.mages.length, "tiré")}) :`,
 			...battle.mages.map((m) => `  - ${m.name} (${m.title})`),

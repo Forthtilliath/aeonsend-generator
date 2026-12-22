@@ -8,6 +8,7 @@ import {
 } from "../schemas/expedition";
 import type {
 	Battle,
+	BattleResult,
 	Expansion,
 	Expedition,
 	FriendFoeKind,
@@ -22,6 +23,7 @@ import {
 	removeSupplyCard,
 	rerollSupplyCard,
 } from "../utils/supply";
+import { useExpeditionHistory } from "./useExpeditionHistory";
 
 const NO_EXPEDITION: StoredExpedition | null = null;
 
@@ -50,10 +52,14 @@ export const useExpedition = (
 		previous: StoredExpedition;
 	} | null>(null);
 
-	const save = (next: Expedition | null): void => {
-		setStored(next ? toStoredExpedition(next) : null);
+	/** Affiche une expédition déjà enregistrée (historique) ou plus rien. */
+	const show = (next: StoredExpedition | null): void => {
+		setStored(next);
 		setUndo(null);
 	};
+	const save = (next: Expedition | null): void =>
+		show(next ? toStoredExpedition(next) : null);
+	const history = useExpeditionHistory(stored, show, ownedExpansions);
 
 	/**
 	 * Applique `update` à l'affrontement `index` ; `false` si rien ne change.
@@ -156,7 +162,14 @@ export const useExpedition = (
 			supply: removeSupplyCard(battle.supply, position),
 		}));
 
+	/** Issue de l'affrontement ; `null` l'efface (pas encore joué). */
+	const setResult = (index: number, result: BattleResult | null) =>
+		updateBattle(index, ({ result: _, ...battle }) =>
+			result ? { ...battle, result } : battle,
+		);
+
 	return {
+		history,
 		expedition,
 		warnings,
 		dismissWarnings: () => setWarnings([]),
@@ -170,6 +183,7 @@ export const useExpedition = (
 		rerollCard,
 		rerollFriendFoe,
 		removeCard,
+		setResult,
 		/** Dernière action annulable (nouvel objet à chaque action), ou `null`. */
 		undoable: undo,
 		/** Rétablit l'expédition d'avant le dernier retrait ou la dernière relance. */

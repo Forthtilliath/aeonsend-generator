@@ -27,6 +27,16 @@ describe("expeditionFileName", () => {
 });
 
 describe("buildExpeditionText", () => {
+	test("issue saisie : reprise sous la Némésis, absente sinon", () => {
+		const text = buildExpeditionText(
+			makeExpedition({
+				battles: [makeBattle({ result: "victory" }), makeBattle({ number: 2 })],
+			}),
+		);
+		expect(text).toContain("Issue : Victoire");
+		expect(text.match(/Issue :/g)).toHaveLength(1);
+	});
+
 	test("single battle: title, players, nemesis, mages and market", () => {
 		const expedition = makeExpedition({ numPlayers: 1 });
 		const battle = at(expedition.battles, 0);
