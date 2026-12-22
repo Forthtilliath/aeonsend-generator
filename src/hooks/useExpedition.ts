@@ -176,6 +176,11 @@ export const useExpedition = (
 			setWarnings([]);
 		},
 		generate,
+		/** Affiche une expédition reçue par lien de partage. */
+		load: (next: Expedition) => {
+			save(next);
+			setWarnings([]);
+		},
 		resetMarket,
 		rerollCard,
 		removeCard,

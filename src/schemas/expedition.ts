@@ -20,13 +20,15 @@ import { intBetween, marketConditionSchema, SETUP_LIMITS } from "./storage";
 // modifiée à la main ne peut rien injecter : tout id inconnu, toute borne
 // dépassée rejette l'expédition entière (on repart d'un écran vide).
 
-const CARDS = new Map<string, { card: Card; type: CardType }>([
+export const CARDS = new Map<string, { card: Card; type: CardType }>([
 	...allCards.gems.map((card) => [card.id, { card, type: "gem" }] as const),
 	...allCards.relics.map((card) => [card.id, { card, type: "relic" }] as const),
 	...allCards.spells.map((card) => [card.id, { card, type: "spell" }] as const),
 ]);
-const MAGES = new Map<string, Mage>(allMages.map((mage) => [mage.id, mage]));
-const NEMESES = new Map<string, Nemesis>(
+export const MAGES = new Map<string, Mage>(
+	allMages.map((mage) => [mage.id, mage]),
+);
+export const NEMESES = new Map<string, Nemesis>(
 	Object.values(allNemeses)
 		.flat()
 		.map((nemesis) => [nemesis.id, nemesis]),
@@ -35,20 +37,21 @@ const NEMESES = new Map<string, Nemesis>(
 const byId = (items: FriendFoe[]) =>
 	new Map<string, FriendFoe>(items.map((item) => [item.id, item]));
 // Maps séparées : un ennemi enregistré à la place de l'ami est rejeté.
-const FRIENDS = byId(allFriends);
-const FOES = byId(allFoes);
+export const FRIENDS = byId(allFriends);
+export const FOES = byId(allFoes);
 
-const knownId = (known: ReadonlyMap<string, unknown>, label: string) =>
+export const knownId = (known: ReadonlyMap<string, unknown>, label: string) =>
 	z.string().check(
 		z.maxLength(80),
 		z.refine((id) => known.has(id), `${label} inconnu(e)`),
 	);
 
 /** Taille du marché (9 emplacements) et plafond des mages tirés. */
-const MARKET_SIZE = 9;
+export const MARKET_SIZE = 9;
 /** Chaque relance sans remplacement ajoute une carte au marché. */
-const MAX_SUPPLY = MARKET_SIZE + SETUP_LIMITS.cardRerolls[1];
-const MAX_MAGES = SETUP_LIMITS.numPlayers[1] + SETUP_LIMITS.extraMages[1];
+export const MAX_SUPPLY = MARKET_SIZE + SETUP_LIMITS.cardRerolls[1];
+export const MAX_MAGES =
+	SETUP_LIMITS.numPlayers[1] + SETUP_LIMITS.extraMages[1];
 /** Plafond large : les textes de l'histoire font quelques centaines de caractères. */
 const storyText = z.string().check(z.maxLength(2000));
 

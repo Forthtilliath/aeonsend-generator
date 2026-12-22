@@ -1,14 +1,11 @@
-import { downloadTextBlob } from "@forthtilliath/ts-kit";
-import { FileText } from "lucide-react";
 import { Fragment } from "react";
 import type { useExpedition } from "../../hooks/useExpedition";
 import type { Expedition, Mage, SupplyCard } from "../../types";
-import { buildExpeditionText, expeditionFileName } from "../../utils/exportTxt";
 import { revealedBattleCount } from "../../utils/reveal";
 import { storyBefore } from "../../utils/story";
 import { getExcessBySlotType } from "../../utils/supply";
-import { Button } from "../ui/Button";
 import { BattleCard } from "./BattleCard";
+import { ExpeditionExports } from "./ExpeditionExports";
 import { HiddenBattles } from "./HiddenBattles";
 import { StoryBlock } from "./StoryBlock";
 
@@ -40,19 +37,7 @@ export const ExpeditionResults = ({
 
 	return (
 		<div className="space-y-4" id="expedition-results">
-			<Button
-				onClick={() =>
-					downloadTextBlob(
-						expeditionFileName(expedition),
-						buildExpeditionText(expedition),
-					)
-				}
-				variant="secondary"
-				className="w-full"
-			>
-				<FileText className="w-5 h-5" />
-				Télécharger en TXT
-			</Button>
+			<ExpeditionExports expedition={expedition} />
 
 			<StoryBlock
 				title="Prologue"

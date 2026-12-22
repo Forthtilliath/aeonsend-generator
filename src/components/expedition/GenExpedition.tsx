@@ -41,6 +41,7 @@ import { GenerateControls } from "./GenerateControls";
 import type { SettingsTab } from "./SettingsModal";
 import { SettingsSummary } from "./SettingsSummary";
 import { SetupForm } from "./SetupForm";
+import { SharedLinkPrompt } from "./SharedLinkPrompt";
 import { UndoToast } from "./UndoToast";
 
 // Modales lourdes (cartes de départ des mages, listes de cartes à bannir) :
@@ -120,6 +121,7 @@ const GenExpedition: FC = () => {
 		warnings,
 		dismissWarnings,
 		generate,
+		load,
 		clear,
 		undoable,
 		undoLast,
@@ -206,6 +208,12 @@ const GenExpedition: FC = () => {
 				/>
 			)}
 
+			<SharedLinkPrompt
+				onShow={(shared) => {
+					scrollToResults.current = true;
+					load(shared);
+				}}
+			/>
 			<UndoToast action={undoable} onUndo={undoLast} onDismiss={dismissUndo} />
 			<CardModal card={selectedCard} onClose={() => setSelectedCard(null)} />
 			<Suspense fallback={null}>
