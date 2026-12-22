@@ -61,20 +61,25 @@
 	paint-order: stroke fill;
 }
 
-/* Liste des bans des réglages : fanion réduit, grisé quand la carte est bannie. */
-.ban-card .cost-banner {
+/* Liste des bans des réglages et cartes de la page des boîtes : fanion réduit
+   (grisé, pour les bans, quand la carte est bannie). */
+.ban-card .cost-banner,
+.box-card .cost-banner {
 	--banner: 1.55rem;
 	right: 0.35rem;
 	padding: 0.2rem 0 0.45rem;
 }
 
-.ban-card .cost-banner__hex {
+.ban-card .cost-banner__hex,
+.box-card .cost-banner__hex {
 	width: 1.25rem;
 	height: 1.4rem;
 }
 
 .ban-card .cost-banner__hex > span:last-child,
-.ban-card .cost-banner__develop {
+.ban-card .cost-banner__develop,
+.box-card .cost-banner__hex > span:last-child,
+.box-card .cost-banner__develop {
 	font-size: 0.75rem;
 }
 

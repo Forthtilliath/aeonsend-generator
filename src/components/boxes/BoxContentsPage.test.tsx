@@ -32,7 +32,7 @@ describe("BoxContentsPage", () => {
 
 		const card = within(detail())
 			.getAllByRole("button")
-			.find((button) => button.textContent?.includes("éther"));
+			.find((button) => button.textContent?.includes("Coût :"));
 		if (!card) throw new Error("aucune carte dans Secrets Enfouis");
 		await user.click(card);
 		expect(screen.getByRole("dialog")).toBeTruthy();
@@ -99,5 +99,22 @@ describe("BoxContentsPage", () => {
 
 		await user.keyboard("{Escape}");
 		expect(screen.queryByRole("dialog")).toBeNull();
+	});
+
+	test("cartes promo : losange expliqué par une légende", async () => {
+		const user = userEvent.setup();
+		render(<BoxContentsPage />);
+		await user.click(screen.getByRole("button", { name: "Le Commencement" }));
+		expect(
+			within(detail()).getByText(/Carte promo : tirée seulement si/),
+		).toBeTruthy();
+		const promos = within(detail())
+			.getAllByRole("button")
+			.filter((button) => button.textContent?.includes("(promo)"));
+		expect(promos).toHaveLength(3);
+
+		// Sans promo, pas de légende.
+		await user.click(screen.getByRole("button", { name: "Le Vide" }));
+		expect(within(detail()).queryByText(/Carte promo :/)).toBeNull();
 	});
 });
