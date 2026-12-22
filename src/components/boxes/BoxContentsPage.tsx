@@ -64,7 +64,8 @@ export const BoxContentsPage = () => {
 				</p>
 			</header>
 
-			<div className="grid gap-5 md:grid-cols-[minmax(0,23rem)_1fr] md:items-start">
+			{/* Tableau à sa largeur naturelle : ses colonnes ne sont jamais coupées. */}
+			<div className="grid gap-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start">
 				<BoxOverview boxes={boxes} selected={selected} onSelect={select} />
 				{box && (
 					<section

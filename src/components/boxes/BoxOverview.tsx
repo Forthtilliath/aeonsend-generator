@@ -23,7 +23,7 @@ const waveOf = (expansion: Expansion): string =>
 /** Un zéro saute aux yeux : élément peut-être oublié dans les données. */
 const Count = ({ value, extra = 0 }: { value: number; extra?: number }) => (
 	<td
-		className={`px-2 py-1.5 text-right tabular-nums ${value === 0 ? "text-ember-300" : "text-bone-200"}`}
+		className={`whitespace-nowrap px-1 py-1.5 text-right tabular-nums sm:px-2 ${value === 0 ? "text-ember-300" : "text-bone-200"}`}
 	>
 		{value}
 		{/* Cartes promo, à part : le total se compare au contenu officiel. */}
@@ -45,7 +45,7 @@ const FriendFoeCount = ({
 	friends: number;
 	foes: number;
 }) => (
-	<td className="px-2 py-1.5 text-right tabular-nums text-bone-200">
+	<td className="px-1 py-1.5 text-right tabular-nums text-bone-200 sm:px-2">
 		{friends + foes === 0 ? (
 			<span className="text-bone-500">
 				<span aria-hidden="true">–</span>
@@ -76,22 +76,37 @@ export const BoxOverview = ({
 					Nombre d'éléments par boîte ; un nom ouvre le détail de la boîte
 				</caption>
 				<thead>
-					<tr className="text-xs uppercase tracking-wider text-bone-400">
-						<th scope="col" className="px-2 py-1.5 text-left font-normal">
+					<tr className="text-xs text-bone-400 sm:uppercase">
+						<th
+							scope="col"
+							className="px-1 py-1.5 text-left font-normal sm:px-2"
+						>
 							Boîte
 						</th>
-						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+						<th
+							scope="col"
+							className="px-1 py-1.5 text-right font-normal sm:px-2"
+						>
 							Mages
 						</th>
-						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+						<th
+							scope="col"
+							className="px-1 py-1.5 text-right font-normal sm:px-2"
+						>
 							Némésis
 						</th>
-						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+						<th
+							scope="col"
+							className="px-1 py-1.5 text-right font-normal sm:px-2"
+						>
 							<abbr title="Amis / ennemis" className="no-underline">
 								A/E
 							</abbr>
 						</th>
-						<th scope="col" className="px-2 py-1.5 text-right font-normal">
+						<th
+							scope="col"
+							className="px-1 py-1.5 text-right font-normal sm:px-2"
+						>
 							Cartes
 						</th>
 					</tr>
@@ -102,7 +117,7 @@ export const BoxOverview = ({
 							<th
 								scope="rowgroup"
 								colSpan={5}
-								className="px-2 pt-2 pb-1 text-left font-display text-xs text-aether-300/80"
+								className="px-1 pt-2 pb-1 text-left sm:px-2 font-display text-xs text-aether-300/80"
 							>
 								{wave}
 							</th>
@@ -114,7 +129,10 @@ export const BoxOverview = ({
 									box.expansion === selected ? "bg-aether-500/10" : undefined
 								}
 							>
-								<th scope="row" className="px-2 py-0.5 text-left font-normal">
+								<th
+									scope="row"
+									className="px-1 py-0.5 text-left font-normal sm:px-2"
+								>
 									<button
 										type="button"
 										onClick={() => onSelect(box.expansion)}
