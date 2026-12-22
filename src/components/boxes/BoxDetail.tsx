@@ -169,12 +169,15 @@ export const BoxDetail = ({
 										onClick={() => onCardClick(card)}
 										className={`${ITEM_BUTTON} flex items-baseline justify-between gap-2 py-1.5 text-sm`}
 									>
-										<span className="text-bone-100">
+										{/* min-w-0 et espace avant « promo » : un nom long passe à la
+										    ligne au lieu de pousser le coût hors de la case. */}
+										<span className="min-w-0 text-bone-100">
 											{card.name}
 											{isPromoCard(card) && (
-												<span className="ml-1.5 text-xs text-aether-300">
-													promo
-												</span>
+												<>
+													{" "}
+													<span className="text-xs text-aether-300">promo</span>
+												</>
 											)}
 										</span>
 										<span className="shrink-0 tabular-nums text-xs text-bone-400">
