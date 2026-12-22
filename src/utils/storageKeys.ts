@@ -12,4 +12,5 @@ export const STORAGE_KEYS = {
 	customMarket: "customMarket",
 	userMarketPresets: "userMarketPresets",
 	expedition: "expedition",
+	history: "expeditionHistory",
 } as const;

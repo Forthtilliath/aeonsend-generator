@@ -235,7 +235,11 @@ export interface Battle {
 	supply: SupplyCard[];
 	remainingResets: number;
 	remainingRerolls: number;
+	/** Issue saisie par les joueurs ; absente tant que l'affrontement n'est pas joué. */
+	result?: BattleResult;
 }
+
+export type BattleResult = "victory" | "defeat";
 
 export interface Story {
 	intro: string;

@@ -73,32 +73,34 @@ const storedBattleSchema = z.object({
 		.check(z.maxLength(MAX_SUPPLY)),
 	remainingResets: intBetween(0, SETUP_LIMITS.marketResets[1]),
 	remainingRerolls: intBetween(0, SETUP_LIMITS.cardRerolls[1]),
+	// Absent tant que l'affrontement n'est pas joué (et avant l'historique).
+	result: z.optional(z.enum(["victory", "defeat"])),
 });
 
-export const storedExpeditionSchema = z.nullable(
-	z.object({
-		/** Format de l'enregistrement : à incrémenter s'il change. */
-		version: z.literal(1),
-		id: z.string().check(z.minLength(1), z.maxLength(64)),
-		battles: z
-			.array(storedBattleSchema)
-			.check(z.minLength(1), z.maxLength(MAX_BATTLES)),
-		marketConfig: z
-			.array(marketConditionSchema)
-			.check(z.minLength(1), z.maxLength(MARKET_SIZE)),
-		xaxosOutcast: z.boolean(),
-		numPlayers: intBetween(...SETUP_LIMITS.numPlayers),
-		story: z.object({
-			intro: storyText,
-			transitions: z.array(storyText).check(z.maxLength(MAX_BATTLES - 1)),
-			epilogue: storyText,
-		}),
+/** Expédition enregistrée, sans `null` : sert aussi à l'historique. */
+export const storedExpeditionObjectSchema = z.object({
+	/** Format de l'enregistrement : à incrémenter s'il change. */
+	version: z.literal(1),
+	id: z.string().check(z.minLength(1), z.maxLength(64)),
+	battles: z
+		.array(storedBattleSchema)
+		.check(z.minLength(1), z.maxLength(MAX_BATTLES)),
+	marketConfig: z
+		.array(marketConditionSchema)
+		.check(z.minLength(1), z.maxLength(MARKET_SIZE)),
+	xaxosOutcast: z.boolean(),
+	numPlayers: intBetween(...SETUP_LIMITS.numPlayers),
+	story: z.object({
+		intro: storyText,
+		transitions: z.array(storyText).check(z.maxLength(MAX_BATTLES - 1)),
+		epilogue: storyText,
 	}),
-);
+});
 
-export type StoredExpedition = NonNullable<
-	z.infer<typeof storedExpeditionSchema>
->;
+/** Expédition en cours : `null` quand aucune n'est affichée. */
+export const storedExpeditionSchema = z.nullable(storedExpeditionObjectSchema);
+
+export type StoredExpedition = z.infer<typeof storedExpeditionObjectSchema>;
 
 /** Forme enregistrée d'une expédition. */
 export const toStoredExpedition = (
@@ -120,6 +122,7 @@ export const toStoredExpedition = (
 		})),
 		remainingResets: battle.remainingResets,
 		remainingRerolls: battle.remainingRerolls,
+		...(battle.result && { result: battle.result }),
 	})),
 	marketConfig: expedition.marketConfig,
 	xaxosOutcast: expedition.xaxosOutcast,
@@ -152,6 +155,7 @@ export const fromStoredExpedition = (stored: StoredExpedition): Expedition => ({
 			}),
 			remainingResets: battle.remainingResets,
 			remainingRerolls: battle.remainingRerolls,
+			...(battle.result && { result: battle.result }),
 		}),
 	),
 	marketConfig: stored.marketConfig,

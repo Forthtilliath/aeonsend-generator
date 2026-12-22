@@ -72,7 +72,7 @@ export const selectedMarketSchema = z
  * Avant validation : retire les boîtes masquées et remplace les anciens noms.
  * Toute autre valeur est laissée telle quelle, donc rejetée si elle est inconnue.
  */
-const normalizeExpansions = (value: unknown): unknown =>
+export const normalizeExpansions = (value: unknown): unknown =>
 	Array.isArray(value)
 		? value
 				.filter(
