@@ -38,9 +38,16 @@ export const BoxContentsPage = () => {
 
 	const select = (expansion: Expansion): void => {
 		setSelected(expansion);
-		// Sur téléphone, le détail est sous le tableau : on l'amène à l'écran.
 		const detail = document.getElementById("box-detail");
-		if (detail && detail.getBoundingClientRect().top > window.innerHeight) {
+		// Sur ordinateur, le détail suit le défilement à côté du tableau : il
+		// repart du haut pour la nouvelle boîte.
+		const scroller = document.getElementById("box-detail-scroll");
+		if (scroller) scroller.scrollTop = 0;
+		// Sur téléphone, le détail est sous le tableau ; sur ordinateur, tout en
+		// bas de la liste, il remonte avec la fin de la grille : on ramène son
+		// haut à l'écran.
+		const top = detail?.getBoundingClientRect().top ?? 0;
+		if (detail && (top > window.innerHeight || top < 0)) {
 			const reduceMotion = window.matchMedia?.(
 				"(prefers-reduced-motion: reduce)",
 			).matches;
@@ -73,7 +80,9 @@ export const BoxContentsPage = () => {
 					<section
 						id="box-detail"
 						aria-labelledby="box-detail-title"
-						className="scroll-mt-4"
+						// Ordinateur : toujours visible à côté du tableau, même en bas de
+						// la liste ; défile seul (dans BoxDetail) s'il est plus haut que l'écran.
+						className="scroll-mt-4 lg:sticky lg:top-4"
 					>
 						<BoxDetail
 							box={box}

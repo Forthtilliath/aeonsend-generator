@@ -109,3 +109,17 @@ test("parcours complet : générer, relancer, retirer, réinitialiser, exporter,
 		firstBattle(page).getByRole("button", { name: "Réinitialiser (1)" }),
 	).toBeEnabled();
 });
+
+test("contenu des boîtes : une boîte choisie en bas de la liste s'affiche à l'écran", async ({
+	page,
+}) => {
+	await page.goto("/#/boites");
+	// Tout en bas de la page, puis la dernière boîte de la liste.
+	await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+	const box = page.getByRole("button", { name: "Forth – Les Aventuriers" });
+	await box.click();
+	// Titre du détail entièrement dans la fenêtre, sans remonter la page.
+	const title = page.locator("#box-detail-title");
+	await expect(title).toHaveText("Forth – Les Aventuriers");
+	await expect(title).toBeInViewport({ ratio: 1 });
+});
