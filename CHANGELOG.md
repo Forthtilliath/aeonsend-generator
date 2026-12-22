@@ -10,7 +10,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 - Mages en surnombre : un bouton « Retenir » sous chaque mage pour composer l'équipe, un mage par joueur. L'équipe est reprise dans l'export texte et l'historique.
 - La sauvegarde exportée depuis l'historique contient aussi les réglages (boîtes, cartes bannies, marchés, options de tirage). À l'import, l'app propose de remplacer ceux de l'appareil. Bouton « Partager » sur Android pour l'envoyer vers Drive, une messagerie ou un e-mail.
 - Historique des expéditions (icône en haut à droite) : chaque tirage y est gardé avec ses relances et l'issue de ses affrontements, à saisir sous chacun (Victoire ou Défaite). Une expédition passée se reprend là où elle en était, se rejoue (mêmes Némésis, mages et marchés, issues effacées) ou se supprime. Export et import en JSON, pour passer d'un appareil à l'autre ; un fichier invalide est refusé en entier. Changer de boîtes ou régénérer ne fait plus perdre l'expédition affichée.
-- Relance de l'ami ou de l'ennemi d'un affrontement (bouton à côté de chacun, annulable quelques secondes). L'histoire les cite désormais avant chaque affrontement, export texte compris.
+- L'histoire cite l'ami et l'ennemi avant chaque affrontement, export texte compris.
 - Lien « … sur le wiki » vers la page anglaise d'une carte, d'un mage, d'une Némésis, d'un ami ou d'un ennemi, et pastille « traduction maison » ou « création » dans leurs fiches. Tous les mages officiels ont leur lien.
 - La carte agrandie indique sa boîte. Au survol sur ordinateur, une carte du marché affiche sa boîte, et un mage sa boîte et son pouvoir.
 - Campagne de 5 affrontements (vague 9, Beyond the Breach) : après les paliers 1 à 4, un boss tiré parmi les 19 Némésis prévues pour le 5e affrontement, sans reprendre une Némésis déjà affrontée. Les règles supplémentaires de sa carte de tirage restent à appliquer à la table.
@@ -35,7 +35,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 ### Modifié
 
 - Amis et ennemis rangés en deux colonnes, les amis à gauche et les ennemis à droite (empilés sur mobile), dans la page « Contenu des boîtes » comme au tirage. Un nom trop long tient sur une ligne : il s'affiche en entier dans la fiche.
-- Changement d'onglet des réglages en fondu ; un ami ou un ennemi relancé apparaît en glissant, comme les mages.
+- Changement d'onglet des réglages en fondu ; l'ami et l'ennemi apparaissent en glissant, comme les mages.
 - Amis et ennemis : un appui ouvre leur fiche dans une fenêtre, comme pour les mages et les cartes. Le plateau (capacité avec sa jauge de charges, mise en place, règle) et les cartes de son paquet y sont présentés comme sur la table, teintés turquoise pour un ami, braise pour un ennemi.
 - Une boîte autonome (◆) reste toujours cochée : la dernière ne se décoche plus, et « Tout décocher » garde la première. Une sélection enregistrée sans boîte autonome reçoit Aeon's End.
 
