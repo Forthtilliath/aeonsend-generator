@@ -40,7 +40,11 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 		storyBefore(expedition, 0) ?? story.intro,
 	];
 
-	battles.forEach((battle, idx) => {
+	// Campagne pas à pas : la suite cachée à l'écran l'est aussi dans le fichier.
+	const revealed = expedition.revealedBattles ?? battles.length;
+	const hidden = battles.length - revealed;
+
+	battles.slice(0, revealed).forEach((battle, idx) => {
 		const transition = idx > 0 ? storyBefore(expedition, idx) : undefined;
 		if (transition) lines.push("", transition);
 		lines.push(
@@ -54,7 +58,10 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 			...(battle.result ? [`Issue : ${RESULT_LABELS[battle.result]}`] : []),
 			"",
 			`MAGES (${battle.mages.length} ${plural(battle.mages.length, "tiré")}) :`,
-			...battle.mages.map((m) => `  - ${m.name} (${m.title})`),
+			...battle.mages.map(
+				(m) =>
+					`  - ${m.name} (${m.title})${battle.team?.includes(m.id) ? " [retenu]" : ""}`,
+			),
 			...friendFoeLines(battle),
 			"",
 			"MARCHÉ :",
@@ -65,7 +72,15 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 		);
 	});
 
-	lines.push("", RULE, "", story.epilogue, "");
+	lines.push(
+		"",
+		RULE,
+		"",
+		hidden > 0
+			? `Campagne pas à pas : encore ${hidden} ${plural(hidden, "affrontement")} ${plural(hidden, "caché")}.`
+			: story.epilogue,
+		"",
+	);
 	return lines.join("\n");
 };
 

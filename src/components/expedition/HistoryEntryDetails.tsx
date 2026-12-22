@@ -37,7 +37,13 @@ export const HistoryEntryDetails = ({
 					</p>
 					<p className="text-bone-300">
 						<span className={TERM}>Mages : </span>
-						{battle.mages.map((mage) => mage.name).join(", ")}
+						{battle.mages
+							.map((mage) =>
+								battle.team?.includes(mage.id)
+									? `${mage.name} (retenu)`
+									: mage.name,
+							)
+							.join(", ")}
 					</p>
 					{(battle.friend || battle.foe) && (
 						<p className="text-bone-300">

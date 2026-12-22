@@ -27,6 +27,7 @@ interface BattleCardProps {
 	onRerollCard: (cardPosition: number) => void;
 	onRerollFriendFoe: (kind: FriendFoeKind) => void;
 	onSetResult: (result: BattleResult | null) => void;
+	onToggleTeam: (mageId: string) => void;
 }
 
 /** Les cartes du premier tirage arrivent après la Némésis et les mages, une à une. */
@@ -46,6 +47,7 @@ export const BattleCard = ({
 	onRerollCard,
 	onRerollFriendFoe,
 	onSetResult,
+	onToggleTeam,
 }: BattleCardProps) => {
 	const canReroll = battle.remainingRerolls > 0;
 	// Les animations démarrent quand l'affrontement entre à l'écran.
@@ -76,7 +78,9 @@ export const BattleCard = ({
 				<MagesPanel
 					mages={battle.mages}
 					numPlayers={numPlayers}
+					team={battle.team}
 					onMageClick={onMageClick}
+					onToggleTeam={onToggleTeam}
 				/>
 
 				<FriendFoePanel
