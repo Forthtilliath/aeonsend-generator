@@ -37,6 +37,35 @@ describe("buildExpeditionText", () => {
 		expect(text.match(/Issue :/g)).toHaveLength(1);
 	});
 
+	test("pas à pas : la suite cachée ne figure pas dans le fichier", () => {
+		const text = buildExpeditionText(
+			makeExpedition({
+				revealedBattles: 1,
+				battles: [
+					makeBattle({ nemesis: at(allNemeses[1], 0) }),
+					makeBattle({ number: 2, tier: 2, nemesis: at(allNemeses[2], 0) }),
+				],
+				story: { intro: "Début.", transitions: ["Vers 2."], epilogue: "Fin." },
+			}),
+		);
+		expect(text).toContain("AFFRONTEMENT 1");
+		expect(text).not.toContain("AFFRONTEMENT 2");
+		expect(text).not.toContain("Vers 2.");
+		expect(text).not.toContain("Fin.");
+		expect(text).toContain("encore 1 affrontement caché");
+	});
+
+	test("équipe retenue : mages marqués", () => {
+		const battle = makeBattle();
+		const [kept, other] = battle.mages;
+		if (!kept || !other) throw new Error("deux mages attendus");
+		const text = buildExpeditionText(
+			makeExpedition({ battles: [{ ...battle, team: [kept.id] }] }),
+		);
+		expect(text).toContain(`${kept.name} (${kept.title}) [retenu]`);
+		expect(text).not.toContain(`${other.name} (${other.title}) [retenu]`);
+	});
+
 	test("single battle: title, players, nemesis, mages and market", () => {
 		const expedition = makeExpedition({ numPlayers: 1 });
 		const battle = at(expedition.battles, 0);

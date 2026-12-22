@@ -15,6 +15,7 @@ const BASE: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
+	stepByStep: false,
 };
 
 let latest: SetupConfig = BASE;
@@ -90,6 +91,17 @@ describe("SetupForm", () => {
 			screen.getByRole("switch", { name: /Xaxos : Paria remplace Gravehold/ }),
 		);
 		expect(latest.xaxosOutcast).toBe(true);
+	});
+
+	test("interrupteur pas à pas, seulement en campagne", async () => {
+		const user = userEvent.setup();
+		render(<Harness />);
+		await user.click(
+			screen.getByRole("switch", { name: /Campagne pas à pas/ }),
+		);
+		expect(latest.stepByStep).toBe(true);
+		await user.click(screen.getByRole("button", { name: "1 affrontement" }));
+		expect(screen.queryByRole("switch", { name: /pas à pas/ })).toBeNull();
 	});
 
 	test("interrupteur Amis et ennemis", async () => {

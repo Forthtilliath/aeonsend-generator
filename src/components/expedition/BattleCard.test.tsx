@@ -7,6 +7,8 @@ import { makeBattle } from "../../testing/fixtures";
 import type { Battle } from "../../types";
 import { BattleCard } from "./BattleCard";
 
+const firstMageId = (): string => at(makeBattle().mages, 0).id;
+
 const renderBattle = (battle: Battle, excess: Record<string, boolean> = {}) => {
 	const handlers = {
 		onResetMarket: mock(),
@@ -16,6 +18,7 @@ const renderBattle = (battle: Battle, excess: Record<string, boolean> = {}) => {
 		onRerollCard: mock(),
 		onRerollFriendFoe: mock(),
 		onSetResult: mock(),
+		onToggleTeam: mock(),
 	};
 	render(
 		<BattleCard
@@ -129,23 +132,56 @@ describe("BattleCard", () => {
 		expect(handlers.onRerollFriendFoe).toHaveBeenCalledWith("friend");
 	});
 
-	test("plus de mages que de joueurs : invite à composer l'équipe", () => {
-		const battle = makeBattle();
-		render(
-			<BattleCard
-				battle={battle}
-				numPlayers={1}
-				excessBySlotType={{}}
-				onResetMarket={mock()}
-				onCardClick={mock()}
-				onMageClick={mock()}
-				onRemoveCard={mock()}
-				onRerollCard={mock()}
-				onRerollFriendFoe={mock()}
-				onSetResult={mock()}
-			/>,
-		);
-		expect(screen.getByText(/composez votre équipe/)).toBeTruthy();
+	describe("mages en surnombre", () => {
+		const renderTeam = (team?: string[]) => {
+			const battle = makeBattle();
+			const onToggleTeam = mock();
+			render(
+				<BattleCard
+					battle={{ ...battle, ...(team && { team }) }}
+					numPlayers={1}
+					excessBySlotType={{}}
+					onResetMarket={mock()}
+					onCardClick={mock()}
+					onMageClick={mock()}
+					onRemoveCard={mock()}
+					onRerollCard={mock()}
+					onRerollFriendFoe={mock()}
+					onSetResult={mock()}
+					onToggleTeam={onToggleTeam}
+				/>,
+			);
+			const [first, second] = battle.mages;
+			if (!first || !second) throw new Error("deux mages attendus");
+			const toggle = (name: string) =>
+				screen.getByRole("button", {
+					name: `Retenir ${name} dans l'équipe`,
+				}) as HTMLButtonElement;
+			return { first, second, toggle, onToggleTeam };
+		};
+
+		test("invite à retenir l'équipe ; un clic retient le mage", async () => {
+			const { first, toggle, onToggleTeam } = renderTeam();
+			expect(screen.getByText(/retenez votre équipe \(0\/1\)/)).toBeTruthy();
+			await userEvent.setup().click(toggle(first.name));
+			expect(onToggleTeam).toHaveBeenCalledWith(first.id);
+		});
+
+		test("équipe complète : mage retenu marqué, les autres en attente", () => {
+			const { first, second, toggle } = renderTeam([firstMageId()]);
+			expect(screen.getByText(/Équipe complète \(1\/1\)/)).toBeTruthy();
+			expect(toggle(first.name).getAttribute("aria-pressed")).toBe("true");
+			expect(toggle(first.name).textContent).toBe("Retenu");
+			expect(toggle(second.name).disabled).toBe(true);
+		});
+
+		test("autant de mages que de joueurs : pas de choix", () => {
+			renderBattle(makeBattle());
+			expect(
+				screen.getByText("Votre équipe pour cet affrontement."),
+			).toBeTruthy();
+			expect(screen.queryByRole("button", { name: /^Retenir/ })).toBeNull();
+		});
 	});
 
 	test("issue de l'affrontement : choisir, puis effacer d'un second clic", async () => {

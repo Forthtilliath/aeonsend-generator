@@ -20,6 +20,7 @@ const setup: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
+	stepByStep: false,
 };
 const market = marketTemplates.get("balanced")?.config ?? [];
 const allOwned = new Set<Expansion>(ALL_EXPANSIONS);
@@ -175,6 +176,57 @@ describe("useExpedition", () => {
 		expect(hook.result.current.warnings).toEqual([]);
 		act(() => hook.result.current.clear());
 		expect(hook.result.current.expedition).toBeNull();
+	});
+});
+
+describe("useExpedition : équipe et pas à pas", () => {
+	const renderWith = (patch: Partial<SetupConfig>) => {
+		const hook = renderHook(() => useExpedition(allOwned, noBans));
+		act(() => hook.result.current.generate({ ...setup, ...patch }, market));
+		return hook;
+	};
+
+	test("toggleTeamMage : retient, refuse au-delà d'un mage par joueur, retire", () => {
+		const hook = renderWith({ numPlayers: 1, extraMages: 2 });
+		const [first, second] = battleOf(hook).mages;
+		if (!first || !second) throw new Error("trois mages attendus");
+		act(() => hook.result.current.toggleTeamMage(0, first.id));
+		expect(battleOf(hook).team).toEqual([first.id]);
+		act(() => hook.result.current.toggleTeamMage(0, second.id));
+		expect(battleOf(hook).team).toEqual([first.id]);
+		act(() => hook.result.current.toggleTeamMage(0, first.id));
+		expect(battleOf(hook).team).toBeUndefined();
+	});
+
+	test("toggleTeamMage : un mage hors du tirage est ignoré", () => {
+		const hook = renderWith({ numPlayers: 1, extraMages: 1 });
+		act(() => hook.result.current.toggleTeamMage(0, "inconnu"));
+		expect(battleOf(hook).team).toBeUndefined();
+	});
+
+	test("pas à pas : une victoire révèle la suite, une défaite non", () => {
+		const hook = renderWith({ battleCount: 4, stepByStep: true });
+		const revealed = () => hook.result.current.expedition?.revealedBattles;
+		expect(revealed()).toBe(1);
+		act(() => hook.result.current.setResult(0, "defeat"));
+		expect(revealed()).toBe(1);
+		act(() => hook.result.current.setResult(0, "victory"));
+		expect(revealed()).toBe(2);
+		act(() => hook.result.current.setResult(0, null));
+		expect(revealed()).toBe(2);
+	});
+
+	test("revealNext : révèle sans attendre, jusqu'au dernier affrontement", () => {
+		const hook = renderWith({ battleCount: 4, stepByStep: true });
+		for (let i = 0; i < 5; i++) act(() => hook.result.current.revealNext());
+		expect(hook.result.current.expedition?.revealedBattles).toBe(4);
+	});
+
+	test("sans pas à pas : tout est visible, revealNext ne change rien", () => {
+		const hook = renderWith({ battleCount: 4 });
+		act(() => hook.result.current.revealNext());
+		act(() => hook.result.current.setResult(0, "victory"));
+		expect(hook.result.current.expedition?.revealedBattles).toBeUndefined();
 	});
 });
 
