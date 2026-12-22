@@ -9,6 +9,7 @@ import {
 } from "../../schemas/history";
 import { makeHistoryEntry } from "../../testing/history";
 import { buildHistoryFile } from "../../utils/historyFile";
+import { STORAGE_KEYS } from "../../utils/storageKeys";
 import { HistoryModal } from "./HistoryModal";
 
 type History = ReturnType<typeof useExpeditionHistory>;
@@ -41,7 +42,7 @@ const items = (): HTMLElement[] =>
 	) as HTMLElement[];
 
 describe("HistoryModal", () => {
-	test("historique vide : invitation à générer, export désactivé", () => {
+	test("historique vide : invitation à générer, réglages exportables", () => {
 		renderModal(makeHistory([]));
 		expect(screen.getByRole("dialog", { name: "Historique" })).toBeTruthy();
 		expect(screen.getByText(/Aucune expédition/)).toBeTruthy();
@@ -51,7 +52,7 @@ describe("HistoryModal", () => {
 					name: "Exporter",
 				}) as HTMLButtonElement
 			).disabled,
-		).toBe(true);
+		).toBe(false);
 	});
 
 	test("expédition affichée repérée ; reprendre une autre l'affiche", async () => {
@@ -111,7 +112,7 @@ describe("HistoryModal", () => {
 		const { user } = renderModal(makeHistory([makeHistoryEntry("a")]));
 		await user.click(screen.getByRole("button", { name: "Exporter" }));
 		const anchor = click.mock.contexts[0] as unknown as HTMLAnchorElement;
-		expect(anchor.download).toMatch(/^aeons-end-historique-\d{8}-\d{4}\.json$/);
+		expect(anchor.download).toMatch(/^aeons-end-sauvegarde-\d{8}-\d{4}\.json$/);
 		createUrl.mockRestore();
 		click.mockRestore();
 	});
@@ -122,10 +123,11 @@ describe("HistoryModal", () => {
 		const entry = makeHistoryEntry("a");
 		const text = buildHistoryFile(
 			{ version: HISTORY_VERSION, entries: [entry] },
+			{},
 			new Date(),
 		);
 		await user.upload(
-			screen.getByLabelText("Fichier d'historique à importer"),
+			screen.getByLabelText("Fichier de sauvegarde à importer"),
 			new File([text], "h.json", { type: "application/json" }),
 		);
 		expect(await screen.findByRole("status")).toBeTruthy();
@@ -133,6 +135,75 @@ describe("HistoryModal", () => {
 			"Import réussi : 1 expédition ajoutée.",
 		);
 		expect(history.importEntries).toHaveBeenCalledWith([entry]);
+	});
+
+	describe("réglages joints au fichier", () => {
+		const upload = async (user: ReturnType<typeof userEvent.setup>) => {
+			const text = buildHistoryFile(
+				{ version: HISTORY_VERSION, entries: [] },
+				{ includePromos: true },
+				new Date(),
+			);
+			await user.upload(
+				screen.getByLabelText("Fichier de sauvegarde à importer"),
+				new File([text], "h.txt", { type: "text/plain" }),
+			);
+			return screen.findByRole("alertdialog", {
+				name: "Appliquer les réglages du fichier ?",
+			});
+		};
+
+		test("remplacer : les réglages du fichier sont appliqués", async () => {
+			const { user } = renderModal(makeHistory([]));
+			const confirm = await upload(user);
+			await user.click(
+				within(confirm).getByRole("button", { name: "Remplacer" }),
+			);
+			expect(localStorage.getItem(STORAGE_KEYS.includePromos)).toBe("true");
+			expect(screen.getByRole("status").textContent).toBe(
+				"Réglages du fichier appliqués.",
+			);
+			expect(screen.queryByRole("alertdialog")).toBeNull();
+		});
+
+		test("garder les miens : rien ne change", async () => {
+			const { user } = renderModal(makeHistory([]));
+			const confirm = await upload(user);
+			await user.click(
+				within(confirm).getByRole("button", { name: "Garder les miens" }),
+			);
+			expect(localStorage.getItem(STORAGE_KEYS.includePromos)).toBeNull();
+			expect(screen.queryByRole("alertdialog")).toBeNull();
+		});
+	});
+
+	test("partager : bouton présent si le navigateur partage des fichiers", async () => {
+		const share = mock(async () => {});
+		Object.assign(navigator, { canShare: () => true, share });
+		const { user } = renderModal(makeHistory([makeHistoryEntry("a")]));
+		await user.click(screen.getByRole("button", { name: "Partager" }));
+		expect(share).toHaveBeenCalledTimes(1);
+		Object.assign(navigator, { canShare: undefined, share: undefined });
+	});
+
+	test("partage en échec : message d'erreur", async () => {
+		Object.assign(navigator, {
+			canShare: () => true,
+			share: async () => {
+				throw new Error("refusé");
+			},
+		});
+		const { user } = renderModal(makeHistory([]));
+		await user.click(screen.getByRole("button", { name: "Partager" }));
+		expect((await screen.findByRole("alert")).textContent).toContain(
+			"Partage impossible",
+		);
+		Object.assign(navigator, { canShare: undefined, share: undefined });
+	});
+
+	test("sans partage de fichier : pas de bouton Partager", () => {
+		renderModal(makeHistory([]));
+		expect(screen.queryByRole("button", { name: "Partager" })).toBeNull();
 	});
 
 	test("import invalide : rien n'est appliqué, erreur affichée", async () => {
@@ -144,7 +215,7 @@ describe("HistoryModal", () => {
 			entries: [{ ...makeHistoryEntry("a"), limits: null }],
 		});
 		await user.upload(
-			screen.getByLabelText("Fichier d'historique à importer"),
+			screen.getByLabelText("Fichier de sauvegarde à importer"),
 			new File([text], "h.json", { type: "application/json" }),
 		);
 		expect((await screen.findByRole("alert")).textContent).toContain(
