@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { HOME_ROUTE } from "../../hooks/useHashRoute";
-import type { Expansion, Mage, SupplyCard } from "../../types";
+import type { Expansion, Mage, Nemesis, SupplyCard } from "../../types";
 import {
 	getBoxContents,
 	listBoxes,
@@ -11,6 +11,7 @@ import { CardModal } from "../expedition/CardModal";
 import { PageShell } from "../ui/PageShell";
 import { BoxDetail } from "./BoxDetail";
 import { BoxOverview } from "./BoxOverview";
+import { NemesisModal } from "./NemesisModal";
 
 const MageModal = lazy(() =>
 	import("../expedition/MageModal").then((m) => ({ default: m.MageModal })),
@@ -32,6 +33,7 @@ export const BoxContentsPage = () => {
 	const [selected, setSelected] = useState<Expansion>("Aeon's End");
 	const [selectedCard, setSelectedCard] = useState<SupplyCard | null>(null);
 	const [selectedMage, setSelectedMage] = useState<Mage | null>(null);
+	const [selectedNemesis, setSelectedNemesis] = useState<Nemesis | null>(null);
 	const box = boxes.find((b) => b.expansion === selected) ?? boxes[0];
 
 	const select = (expansion: Expansion): void => {
@@ -76,6 +78,7 @@ export const BoxContentsPage = () => {
 						<BoxDetail
 							box={box}
 							onMageClick={setSelectedMage}
+							onNemesisClick={setSelectedNemesis}
 							onCardClick={(card) => setSelectedCard(toSupply(card))}
 						/>
 					</section>
@@ -83,6 +86,10 @@ export const BoxContentsPage = () => {
 			</div>
 
 			<CardModal card={selectedCard} onClose={() => setSelectedCard(null)} />
+			<NemesisModal
+				nemesis={selectedNemesis}
+				onClose={() => setSelectedNemesis(null)}
+			/>
 			<Suspense fallback={null}>
 				{selectedMage && (
 					<MageModal

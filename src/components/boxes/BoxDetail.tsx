@@ -4,7 +4,7 @@ import {
 	isStandalone,
 	US_ONLY_EXPANSIONS,
 } from "../../data/expansions";
-import type { CardType, Mage } from "../../types";
+import type { CardType, Mage, Nemesis } from "../../types";
 import {
 	type BoxContents,
 	getMageGaps,
@@ -20,6 +20,7 @@ import { FriendFoeList } from "./FriendFoeList";
 interface BoxDetailProps {
 	box: BoxContents;
 	onMageClick: (mage: Mage) => void;
+	onNemesisClick: (nemesis: Nemesis) => void;
 	onCardClick: (card: TypedCard) => void;
 }
 
@@ -66,6 +67,7 @@ const Section = ({
 export const BoxDetail = ({
 	box,
 	onMageClick,
+	onNemesisClick,
 	onCardClick,
 }: BoxDetailProps) => (
 	<div className="rune-panel p-4 md:p-5 space-y-6">
@@ -119,18 +121,21 @@ export const BoxDetail = ({
 		<Section title="Némésis" count={box.nemeses.length}>
 			<ul className="grid gap-2 sm:grid-cols-2">
 				{box.nemeses.map((nemesis) => (
-					<li
-						key={nemesis.id}
-						className="rounded-[3px] border border-ember-800/70 bg-abyss-850/60 px-3 py-2"
-					>
-						<span className="block font-semibold text-bone-50">
-							{nemesis.name}
-						</span>
-						<span className="block text-xs text-bone-300">
-							Palier {nemesis.tier} · difficulté {nemesis.difficulty} · vie{" "}
-							{formatNemesisLife(nemesis)}
-						</span>
-						<Gaps gaps={getNemesisGaps(nemesis)} />
+					<li key={nemesis.id}>
+						<button
+							type="button"
+							onClick={() => onNemesisClick(nemesis)}
+							className="w-full text-left rounded-[3px] border border-ember-800/70 bg-abyss-850/60 px-3 py-2 transition-colors hover:border-ember-500"
+						>
+							<span className="block font-semibold text-bone-50">
+								{nemesis.name}
+							</span>
+							<span className="block text-xs text-bone-300">
+								Palier {nemesis.tier} · difficulté {nemesis.difficulty} · vie{" "}
+								{formatNemesisLife(nemesis)}
+							</span>
+							<Gaps gaps={getNemesisGaps(nemesis)} />
+						</button>
 					</li>
 				))}
 			</ul>
