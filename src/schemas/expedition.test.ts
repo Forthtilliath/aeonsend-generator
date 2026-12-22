@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { allMages } from "../data/catalog";
 import { ALL_EXPANSIONS } from "../data/expansions";
 import { marketTemplates } from "../data/marketTemplates";
 import { at } from "../testing/at";
@@ -122,7 +123,11 @@ describe("expédition enregistrée", () => {
 			copy.battles = [];
 		},
 		"équipe : mage absent du tirage": (copy) => {
-			at(copy.battles, 0).team = [at(at(copy.battles, 1).mages, 0)];
+			// Un mage connu, mais pas tiré pour cet affrontement (le tirage est
+			// au hasard : un mage d'un autre affrontement pourrait y figurer aussi).
+			const drawn = new Set(at(copy.battles, 0).mages);
+			const absent = allMages.find((mage) => !drawn.has(mage.id));
+			at(copy.battles, 0).team = [absent?.id ?? ""];
 		},
 		"équipe : mage en double": (copy) => {
 			const mage = at(at(copy.battles, 0).mages, 0);
