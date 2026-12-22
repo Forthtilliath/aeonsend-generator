@@ -12,7 +12,7 @@ import { StoryBlock } from "./StoryBlock";
 
 type ExpeditionActions = Pick<
 	ReturnType<typeof useExpedition>,
-	"resetMarket" | "rerollCard" | "removeCard" | "rerollFriendFoe"
+	"resetMarket" | "rerollCard" | "removeCard" | "rerollFriendFoe" | "setResult"
 >;
 
 interface ExpeditionResultsProps {
@@ -81,6 +81,7 @@ export const ExpeditionResults = ({
 								actions.rerollCard(idx, position, replaceOnReroll)
 							}
 							onRerollFriendFoe={(kind) => actions.rerollFriendFoe(idx, kind)}
+							onSetResult={(result) => actions.setResult(idx, result)}
 						/>
 					</Fragment>
 				);

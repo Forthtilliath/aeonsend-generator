@@ -15,6 +15,7 @@ const renderBattle = (battle: Battle, excess: Record<string, boolean> = {}) => {
 		onRemoveCard: mock(),
 		onRerollCard: mock(),
 		onRerollFriendFoe: mock(),
+		onSetResult: mock(),
 	};
 	render(
 		<BattleCard
@@ -141,8 +142,27 @@ describe("BattleCard", () => {
 				onRemoveCard={mock()}
 				onRerollCard={mock()}
 				onRerollFriendFoe={mock()}
+				onSetResult={mock()}
 			/>,
 		);
 		expect(screen.getByText(/composez votre équipe/)).toBeTruthy();
+	});
+
+	test("issue de l'affrontement : choisir, puis effacer d'un second clic", async () => {
+		const user = userEvent.setup();
+		const handlers = renderBattle(makeBattle());
+		const victory = screen.getByRole("button", { name: "Victoire" });
+		expect(victory.getAttribute("aria-pressed")).toBe("false");
+		await user.click(victory);
+		expect(handlers.onSetResult).toHaveBeenCalledWith("victory");
+
+		const won = renderBattle(makeBattle({ result: "defeat" }));
+		const defeats = screen.getAllByRole("button", { name: "Défaite" });
+		const pressed = defeats.find(
+			(button) => button.getAttribute("aria-pressed") === "true",
+		);
+		expect(pressed).toBeTruthy();
+		if (pressed) await user.click(pressed);
+		expect(won.onSetResult).toHaveBeenCalledWith(null);
 	});
 });

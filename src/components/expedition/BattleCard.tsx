@@ -1,9 +1,16 @@
 import { useIntersectionObserver } from "@forthtilliath/react-kit/useIntersectionObserver";
 import { RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
-import type { Battle, FriendFoeKind, Mage, SupplyCard } from "../../types";
+import type {
+	Battle,
+	BattleResult,
+	FriendFoeKind,
+	Mage,
+	SupplyCard,
+} from "../../types";
 import { plural } from "../../utils/helpers";
 import { Card } from "../ui/Card";
+import { BattleResultPicker } from "./BattleResultPicker";
 import { FriendFoePanel } from "./FriendFoePanel";
 import { MagesPanel } from "./MagesPanel";
 import { NemesisHeader } from "./NemesisHeader";
@@ -19,6 +26,7 @@ interface BattleCardProps {
 	onRemoveCard: (cardPosition: number) => void;
 	onRerollCard: (cardPosition: number) => void;
 	onRerollFriendFoe: (kind: FriendFoeKind) => void;
+	onSetResult: (result: BattleResult | null) => void;
 }
 
 /** Les cartes du premier tirage arrivent après la Némésis et les mages, une à une. */
@@ -37,6 +45,7 @@ export const BattleCard = ({
 	onRemoveCard,
 	onRerollCard,
 	onRerollFriendFoe,
+	onSetResult,
 }: BattleCardProps) => {
 	const canReroll = battle.remainingRerolls > 0;
 	// Les animations démarrent quand l'affrontement entre à l'écran.
@@ -113,6 +122,8 @@ export const BattleCard = ({
 						/>
 					))}
 				</div>
+
+				<BattleResultPicker result={battle.result} onChange={onSetResult} />
 			</Card>
 		</section>
 	);
