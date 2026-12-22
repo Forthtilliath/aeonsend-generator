@@ -2,6 +2,7 @@ import { z } from "zod/mini";
 import { ALL_EXPANSIONS } from "../data/expansions";
 import type { Expansion } from "../types";
 import { storedExpeditionObjectSchema } from "./expedition";
+import { preferencesSchema } from "./preferences";
 import { intBetween, normalizeExpansions, SETUP_LIMITS } from "./storage";
 
 // Historique des expéditions : chaque tirage y entre et suit ses changements
@@ -16,6 +17,11 @@ export const HISTORY_LIMIT = 100;
 export const HISTORY_VERSION = 1;
 /** Identifiant du fichier d'export : un autre JSON est refusé d'emblée. */
 export const HISTORY_FILE_FORMAT = "aeonsend-generator/history";
+/**
+ * Version du fichier exporté. 2 : réglages joints (`preferences`) ; un fichier
+ * de version 1 (historique seul) reste importable.
+ */
+export const HISTORY_FILE_VERSION = 2;
 
 /** Horodatage en millisecondes (bornes de `Date`). */
 const timestamp = intBetween(0, 8.64e15);
@@ -51,7 +57,8 @@ const hasUniqueIds = (entries: HistoryEntry[]): boolean =>
  */
 export const historyFileSchema = z.object({
 	format: z.literal(HISTORY_FILE_FORMAT),
-	version: z.literal(HISTORY_VERSION),
+	version: z.literal([1, HISTORY_FILE_VERSION]),
+	preferences: z.optional(preferencesSchema),
 	entries: z
 		.array(historyEntrySchema)
 		.check(
