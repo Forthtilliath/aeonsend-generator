@@ -6,6 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Plateaux de Forth, Lyra et Nathalia (boîte « Forth – Les Aventuriers ») dans leur fiche.
 - Lien de partage : le bouton « Partager le lien » sous l'expédition ouvre le menu de partage du téléphone (ou copie le lien). Le destinataire voit la même campagne, qu'il découvre à son tour pas à pas ; un lien abîmé ou trafiqué est refusé sans rien afficher.
 - Vue impression (bouton « Imprimer » ou Ctrl+P) : l'expédition seule, en noir sur blanc, sans les boutons de jeu.
 - Option « Éviter les Némésis récentes » : les Némésis des 5 dernières expéditions de l'historique ne sont plus tirées, tant qu'il en reste d'autres dans les boîtes cochées.
