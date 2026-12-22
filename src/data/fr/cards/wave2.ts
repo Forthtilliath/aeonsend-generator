@@ -355,7 +355,7 @@ export const cards: CardsByType = {
 			nameEn: "Fulminate",
 			cost: 5,
 			description:
-				"Lorsque préparé, les autres sorts que vous lancez infligent 1 dégât supplémentaire.Lancer : Infligez 3 dégâts.",
+				"Lorsque préparé, les autres sorts que vous lancez infligent 1 dégât supplémentaire.<br>Lancer : Infligez 3 dégâts.",
 			keyword: "link",
 			expansion: "Le Vide",
 		},
