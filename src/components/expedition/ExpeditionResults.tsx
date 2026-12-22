@@ -8,11 +8,18 @@ import { storyBefore } from "../../utils/story";
 import { getExcessBySlotType } from "../../utils/supply";
 import { Button } from "../ui/Button";
 import { BattleCard } from "./BattleCard";
+import { HiddenBattles } from "./HiddenBattles";
 import { StoryBlock } from "./StoryBlock";
 
 type ExpeditionActions = Pick<
 	ReturnType<typeof useExpedition>,
-	"resetMarket" | "rerollCard" | "removeCard" | "rerollFriendFoe" | "setResult"
+	| "resetMarket"
+	| "rerollCard"
+	| "removeCard"
+	| "rerollFriendFoe"
+	| "setResult"
+	| "revealNext"
+	| "toggleTeamMage"
 >;
 
 interface ExpeditionResultsProps {
@@ -32,6 +39,9 @@ export const ExpeditionResults = ({
 }: ExpeditionResultsProps) => {
 	const { battles, story } = expedition;
 	const isCampaign = battles.length > 1;
+	// Campagne pas à pas : les affrontements suivants restent cachés.
+	const revealed = expedition.revealedBattles ?? battles.length;
+	const hidden = battles.slice(revealed);
 
 	return (
 		<div className="space-y-4" id="expedition-results">
@@ -54,7 +64,7 @@ export const ExpeditionResults = ({
 				text={storyBefore(expedition, 0) ?? story.intro}
 			/>
 
-			{battles.map((battle, idx) => {
+			{battles.slice(0, revealed).map((battle, idx) => {
 				const transition = idx > 0 ? storyBefore(expedition, idx) : undefined;
 				return (
 					// Clé liée au tirage : un nouveau tirage remonte la carte et rejoue ses
@@ -82,15 +92,20 @@ export const ExpeditionResults = ({
 							}
 							onRerollFriendFoe={(kind) => actions.rerollFriendFoe(idx, kind)}
 							onSetResult={(result) => actions.setResult(idx, result)}
+							onToggleTeam={(mageId) => actions.toggleTeamMage(idx, mageId)}
 						/>
 					</Fragment>
 				);
 			})}
 
-			<StoryBlock
-				title={isCampaign ? "Épilogue" : "Et ensuite ?"}
-				text={story.epilogue}
-			/>
+			{hidden.length > 0 ? (
+				<HiddenBattles hidden={hidden} onReveal={actions.revealNext} />
+			) : (
+				<StoryBlock
+					title={isCampaign ? "Épilogue" : "Et ensuite ?"}
+					text={story.epilogue}
+				/>
+			)}
 		</div>
 	);
 };
