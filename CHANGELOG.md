@@ -6,6 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Historique des expéditions (icône en haut à droite) : chaque tirage y est gardé avec ses relances et l'issue de ses affrontements, à saisir sous chacun (Victoire ou Défaite). Une expédition passée se reprend là où elle en était, se rejoue (mêmes Némésis, mages et marchés, issues effacées) ou se supprime. Export et import en JSON, pour passer d'un appareil à l'autre ; un fichier invalide est refusé en entier. Changer de boîtes ou régénérer ne fait plus perdre l'expédition affichée.
 - Relance de l'ami ou de l'ennemi d'un affrontement (bouton à côté de chacun, annulable quelques secondes). L'histoire les cite désormais avant chaque affrontement, export texte compris.
 - Lien « … sur le wiki » vers la page anglaise d'une carte, d'un mage, d'une Némésis, d'un ami ou d'un ennemi, et pastille « traduction maison » ou « création » dans leurs fiches. Tous les mages officiels ont leur lien.
 - La carte agrandie indique sa boîte. Au survol sur ordinateur, une carte du marché affiche sa boîte, et un mage sa boîte et son pouvoir.

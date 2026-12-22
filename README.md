@@ -13,6 +13,7 @@ Générateur d'expéditions et de marchés pour le jeu de société coopératif 
 - **Histoire générée** entre les Némésis de la campagne.
 - **Toutes les boîtes**, de la vague 1 à la vague 10, avec leur nom français et regroupées par vague : seules les cartes de vos boîtes sont tirées.
 - **Réglages et expédition en cours mémorisés** (boîtes possédées, cartes bannies, marché choisi, dernier tirage avec ses relances), sur l'appareil uniquement : un rechargement de la page ne perd rien.
+- **Historique des expéditions** : chaque tirage est gardé sur l'appareil avec l'issue de ses affrontements (victoire ou défaite). Une expédition passée se reprend là où elle en était, se rejoue ou se supprime ; l'historique s'exporte et s'importe en JSON.
 - **Export `.txt`** de l'expédition.
 - **Application installable (PWA)** sur mobile, utilisable hors ligne une fois chargée. Une nouvelle version est proposée par un bandeau, jamais imposée en pleine partie.
 
@@ -60,7 +61,8 @@ La PWA (installation, hors ligne) n'a plus de catégorie dans Lighthouse : c'est
 ## Sécurité et vie privée
 
 - Aucune donnée n'est envoyée nulle part : pas de compte, pas de traceur, tout reste dans le navigateur.
-- Les données relues depuis le `localStorage` sont validées par un schéma zod avant d'être utilisées. L'expédition en cours est enregistrée sous forme d'id (mages, Némésis, cartes), retrouvés dans les données du jeu : un id inconnu ou une borne dépassée la rejette en entier.
+- Les données relues depuis le `localStorage` sont validées par un schéma zod avant d'être utilisées. L'expédition en cours est enregistrée sous forme d'id (mages, Némésis, cartes), retrouvés dans les données du jeu : un id inconnu ou une borne dépassée la rejette en entier. Même principe pour l'historique, entrée par entrée.
+- Un historique importé est vérifié avant tout ajout (taille limitée, schéma zod de chaque expédition) : à la première anomalie, le fichier entier est refusé et rien n'est appliqué.
 - Le site est servi avec une Content-Security-Policy stricte et les en-têtes de sécurité usuels (voir [`vercel.json`](vercel.json)), Trusted Types compris : le navigateur refuse toute injection de HTML ou de script construite à partir d'une chaîne.
 
 ## Licence
