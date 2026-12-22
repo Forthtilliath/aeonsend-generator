@@ -58,7 +58,8 @@ export class AppErrorBoundary extends Component<
 					<p className="text-sm text-bone-300">
 						L'application a rencontré une erreur. Rechargez la page ; si
 						l'erreur revient, réinitialisez les réglages enregistrés sur cet
-						appareil (boîtes, cartes bannies, marchés et expédition en cours).
+						appareil (boîtes, cartes bannies, marchés, expédition en cours et
+						historique des expéditions).
 					</p>
 					<div className="flex flex-wrap justify-center gap-2">
 						<Button variant="secondary" onClick={this.reload}>

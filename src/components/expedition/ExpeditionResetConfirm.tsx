@@ -21,9 +21,9 @@ interface ExpeditionResetConfirmProps {
 export const ExpeditionResetConfirm = ({
 	onConfirm,
 	onCancel,
-	title = "Effacer l'expédition en cours ?",
-	children = "Les relances et réinitialisations du marché tirent dans vos boîtes et vos cartes autorisées. Ce changement efface donc l'expédition générée : il faudra la générer de nouveau.",
-	confirmLabel = "Effacer et appliquer",
+	title = "Retirer l'expédition en cours ?",
+	children = "Les relances et réinitialisations du marché tirent dans vos boîtes et vos cartes autorisées. Ce changement retire donc l'expédition de l'écran : elle reste dans l'historique, mais ses relances tireront dans la nouvelle sélection si vous la reprenez.",
+	confirmLabel = "Retirer et appliquer",
 	className = "mb-4",
 }: ExpeditionResetConfirmProps) => {
 	const titleId = useId();

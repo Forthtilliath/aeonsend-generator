@@ -27,7 +27,7 @@ interface SettingsModalProps {
 	/** Cartes promo tirables (le joueur les possède). */
 	includePromos: boolean;
 	onIncludePromosChange: (include: boolean) => void;
-	/** Une expédition est affichée : changer boîtes ou cartes l'effacera. */
+	/** Une expédition est affichée : changer boîtes ou cartes la retire. */
 	expeditionInProgress: boolean;
 	/** Un changement de boîtes ou de cartes attend la confirmation. */
 	pendingChange: boolean;
@@ -92,8 +92,8 @@ export const SettingsModal = ({
 					expeditionInProgress &&
 					tab !== "market" && (
 						<p className="mb-3 text-center text-xs italic text-ember-300">
-							Expédition en cours : changer de boîtes ou de cartes bannies
-							l'effacera.
+							Expédition en cours : changer de boîtes ou de cartes bannies la
+							retirera de l'écran (elle reste dans l'historique).
 						</p>
 					)
 				)}

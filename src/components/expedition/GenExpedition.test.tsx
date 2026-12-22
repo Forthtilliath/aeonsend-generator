@@ -21,6 +21,39 @@ describe("GenExpedition", () => {
 		expect(results()).not.toBeNull();
 	});
 
+	test("historique : le tirage y figure, se rejoue et se reprend", async () => {
+		const user = userEvent.setup();
+		render(<GenExpedition />);
+		await user.click(generateButton());
+		await user.click(
+			screen.getAllByRole("button", { name: "Victoire" })[0] as HTMLElement,
+		);
+		await user.click(screen.getByRole("button", { name: "Historique" }));
+		const dialog = await screen.findByRole("dialog", { name: "Historique" });
+		expect(within(dialog).getByText("Affichée")).toBeTruthy();
+		expect(within(dialog).getByText(/1 victoire, 0 défaite/)).toBeTruthy();
+		// Rejouer : même expédition, issues effacées.
+		await user.click(within(dialog).getByRole("button", { name: "Rejouer" }));
+		expect(screen.queryByRole("dialog")).toBeNull();
+		expect(results()).not.toBeNull();
+		expect(
+			screen.queryAllByRole("button", { name: "Victoire", pressed: true }),
+		).toHaveLength(0);
+		await user.click(screen.getByRole("button", { name: "Historique" }));
+		const reopened = await screen.findByRole("dialog", { name: "Historique" });
+		const [replayed, original] = Array.from(
+			within(reopened).getByRole("list", { name: "Expéditions passées" })
+				.children,
+		) as HTMLElement[];
+		if (!replayed || !original) throw new Error("deux expéditions attendues");
+		await user.click(
+			within(original).getByRole("button", { name: "Reprendre" }),
+		);
+		expect(
+			screen.getAllByRole("button", { name: "Victoire", pressed: true }),
+		).toHaveLength(1);
+	});
+
 	test("libellé d'un affrontement seul, avec son palier", () => {
 		localStorage.setItem(
 			"setupConfig",
@@ -191,7 +224,7 @@ describe("GenExpedition", () => {
 		test("affiche la confirmation, focus sur « Annuler »", async () => {
 			await startAndChange();
 			const confirm = screen.getByRole("alertdialog");
-			expect(confirm.textContent).toContain("Effacer l'expédition en cours");
+			expect(confirm.textContent).toContain("Retirer l'expédition en cours");
 			expect(document.activeElement?.textContent).toContain("Annuler");
 		});
 
@@ -203,10 +236,10 @@ describe("GenExpedition", () => {
 			expect(results()).not.toBeNull();
 		});
 
-		test("« Effacer et appliquer » efface l'expédition", async () => {
+		test("« Retirer et appliquer » retire l'expédition", async () => {
 			const user = await startAndChange();
 			await user.click(
-				screen.getByRole("button", { name: "Effacer et appliquer" }),
+				screen.getByRole("button", { name: "Retirer et appliquer" }),
 			);
 			expect(stored("ownedExpansions")).toEqual(["Aeon's End"]);
 			expect(results()).toBeNull();

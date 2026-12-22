@@ -52,8 +52,8 @@ export const GenerateControls = ({
 					onConfirm={generate}
 					onCancel={() => setConfirming(false)}
 				>
-					L'expédition affichée, avec ses relances et réinitialisations du
-					marché, sera remplacée par un nouveau tirage.
+					L'expédition affichée sera remplacée par un nouveau tirage. Elle reste
+					dans l'historique, d'où vous pourrez la reprendre.
 				</ExpeditionResetConfirm>
 			)}
 
