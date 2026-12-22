@@ -79,7 +79,7 @@ export const BattleCard = ({
 
 				<div className="flex flex-wrap items-center justify-between gap-2 mb-3">
 					<h3 className="rune-title text-base">Votre marché</h3>
-					<div className="flex flex-wrap gap-2 text-sm">
+					<div className="battle-controls flex flex-wrap gap-2 text-sm">
 						{canReroll && (
 							<span className="px-3 py-1 rounded-full border border-aether-600/60 bg-aether-900/60 text-aether-200">
 								{battle.remainingRerolls}{" "}

@@ -8,8 +8,8 @@ import type { ReactNode } from "react";
 export const PageShell = ({ children }: { children: ReactNode }) => (
 	<div className="min-h-dvh overflow-x-clip text-bone-100 px-4 pb-10 md:px-6">
 		<div className="cavern" aria-hidden="true" />
-		<div className="max-w-5xl mx-auto space-y-5">{children}</div>
-		<footer className="mt-10 text-center text-xs text-bone-400">
+		<div className="page-content max-w-5xl mx-auto space-y-5">{children}</div>
+		<footer className="page-footer mt-10 text-center text-xs text-bone-400">
 			Version {__APP_VERSION__}
 		</footer>
 	</div>

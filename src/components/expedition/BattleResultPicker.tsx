@@ -26,7 +26,7 @@ export const BattleResultPicker = ({
 	result,
 	onChange,
 }: BattleResultPickerProps) => (
-	<fieldset className="mt-4 flex flex-col gap-2 border-t border-abyss-600/60 pt-3 sm:flex-row sm:items-center">
+	<fieldset className="battle-result mt-4 flex flex-col gap-2 border-t border-abyss-600/60 pt-3 sm:flex-row sm:items-center">
 		<legend className="sr-only">Issue de l'affrontement</legend>
 		<span aria-hidden="true" className="text-sm text-bone-300 sm:mr-auto">
 			Issue de l'affrontement

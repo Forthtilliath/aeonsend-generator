@@ -1,0 +1,67 @@
+/*
+ * Vue impression (bouton « Imprimer » ou Ctrl+P) : l'expédition seule, en noir
+ * sur blanc. Le thème est sombre et les navigateurs n'impriment pas les fonds :
+ * sans ces règles, le texte clair disparaîtrait sur le papier blanc.
+ */
+/* biome-ignore-start lint/complexity/noImportantStyles: l'impression doit l'emporter sur les classes utilitaires et les styles en ligne du thème */
+@media print {
+	@page {
+		margin: 12mm;
+	}
+
+	html,
+	body {
+		background: #fff !important;
+	}
+
+	/* Tout sauf l'expédition : en-tête, réglages, formulaire, bandeaux, fenêtres. */
+	.page-content > :not(#expedition-results),
+	.cavern,
+	.page-footer,
+	.fixed {
+		display: none !important;
+	}
+
+	/* Commandes de jeu : relances, retrait, réinitialisation, issue à saisir. */
+	.card-actions,
+	.battle-controls,
+	.battle-result,
+	[aria-pressed="false"] {
+		display: none !important;
+	}
+
+	/* Illustration de fond des Némésis : décor, coûteux en encre (les icônes
+	   d'éther dans le texte des cartes restent). */
+	.nemesis-art {
+		display: none !important;
+	}
+
+	#expedition-results *,
+	#expedition-results *::before,
+	#expedition-results *::after,
+	#expedition-results *::first-letter {
+		color: #000 !important;
+		background: transparent !important;
+		border-color: #999 !important;
+		box-shadow: none !important;
+		text-shadow: none !important;
+		filter: none !important;
+		/* Les éléments animés à l'apparition sont figés dans leur état visible. */
+		animation: none !important;
+		transition: none !important;
+		opacity: 1 !important;
+	}
+
+	/* Hors des SVG : en CSS, `transform` l'emporte sur l'attribut du même nom,
+	   et les icônes (éther…) qui en dépendent sortiraient de leur cadre. */
+	#expedition-results :not(svg, svg *) {
+		transform: none !important;
+	}
+
+	/* Une carte, un mage, un bloc d'histoire : jamais coupés entre deux pages. */
+	.game-card,
+	.rune-panel {
+		break-inside: avoid;
+	}
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: fin de la vue impression */
