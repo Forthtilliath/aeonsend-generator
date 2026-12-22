@@ -16,7 +16,6 @@ type ExpeditionActions = Pick<
 	| "resetMarket"
 	| "rerollCard"
 	| "removeCard"
-	| "rerollFriendFoe"
 	| "setResult"
 	| "revealNext"
 	| "toggleTeamMage"
@@ -90,7 +89,6 @@ export const ExpeditionResults = ({
 							onRerollCard={(position) =>
 								actions.rerollCard(idx, position, replaceOnReroll)
 							}
-							onRerollFriendFoe={(kind) => actions.rerollFriendFoe(idx, kind)}
 							onSetResult={(result) => actions.setResult(idx, result)}
 							onToggleTeam={(mageId) => actions.toggleTeamMage(idx, mageId)}
 						/>

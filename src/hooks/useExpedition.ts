@@ -11,11 +11,10 @@ import type {
 	BattleResult,
 	Expansion,
 	Expedition,
-	FriendFoeKind,
 	MarketCondition,
 	SetupConfig,
 } from "../types";
-import { buildExpedition, pickReplacementFriendFoe } from "../utils/expedition";
+import { buildExpedition } from "../utils/expedition";
 import { STORAGE_KEYS } from "../utils/storageKeys";
 import {
 	generateSupply,
@@ -143,26 +142,6 @@ export const useExpedition = (
 				: null;
 		});
 
-	/** Remplace l'ami ou l'ennemi de l'affrontement (annulable, sans compteur). */
-	const rerollFriendFoe = (index: number, kind: FriendFoeKind) =>
-		updateUndoable(
-			kind === "friend" ? "Ami relancé." : "Ennemi relancé.",
-			index,
-			(battle, { battles }) => {
-				if (!battle[kind]) return null;
-				const next = pickReplacementFriendFoe(
-					battles,
-					index,
-					kind,
-					ownedExpansions,
-				);
-				if (!next) return null;
-				return kind === "friend"
-					? { ...battle, friend: next }
-					: { ...battle, foe: next };
-			},
-		);
-
 	const removeCard = (index: number, position: number) =>
 		updateUndoable("Carte retirée.", index, (battle) => ({
 			...battle,
@@ -230,7 +209,6 @@ export const useExpedition = (
 		generate,
 		resetMarket,
 		rerollCard,
-		rerollFriendFoe,
 		removeCard,
 		setResult,
 		revealNext,

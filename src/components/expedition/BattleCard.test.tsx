@@ -16,7 +16,6 @@ const renderBattle = (battle: Battle, excess: Record<string, boolean> = {}) => {
 		onMageClick: mock(),
 		onRemoveCard: mock(),
 		onRerollCard: mock(),
-		onRerollFriendFoe: mock(),
 		onSetResult: mock(),
 		onToggleTeam: mock(),
 	};
@@ -115,21 +114,19 @@ describe("BattleCard", () => {
 		expect(handlers.onRemoveCard).toHaveBeenCalledWith(gem.position);
 	});
 
-	test("relance de l'ami et de l'ennemi", async () => {
-		const user = userEvent.setup();
+	test("ami et ennemi affichés, sans relance possible", () => {
 		const friend = at(allFriends, 0);
 		const foe = at(allFoes, 0);
-		const handlers = renderBattle(makeBattle({ friend, foe }));
-		await user.click(
-			screen.getByRole("button", { name: `Relancer ${foe.name}` }),
+		renderBattle(makeBattle({ friend, foe }));
+		expect(screen.getByRole("list", { name: "Amis" }).textContent).toContain(
+			friend.name,
 		);
-		expect(handlers.onRerollFriendFoe).toHaveBeenCalledWith("foe");
-		await user.click(
-			screen.getByRole("button", {
-				name: `Relancer ${friend.name}, ${friend.title}`,
-			}),
+		expect(screen.getByRole("list", { name: "Ennemis" }).textContent).toContain(
+			foe.name,
 		);
-		expect(handlers.onRerollFriendFoe).toHaveBeenCalledWith("friend");
+		expect(
+			screen.queryByRole("button", { name: `Relancer ${foe.name}` }),
+		).toBeNull();
 	});
 
 	describe("mages en surnombre", () => {
@@ -146,7 +143,6 @@ describe("BattleCard", () => {
 					onMageClick={mock()}
 					onRemoveCard={mock()}
 					onRerollCard={mock()}
-					onRerollFriendFoe={mock()}
 					onSetResult={mock()}
 					onToggleTeam={onToggleTeam}
 				/>,

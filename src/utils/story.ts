@@ -89,8 +89,8 @@ const stableIndex = (key: string, length: number): number =>
 
 /**
  * Phrase sur l'ami et l'ennemi de l'affrontement, ou `null` s'il en manque un.
- * Calculée à l'affichage et non enregistrée avec l'histoire : elle suit une
- * relance de l'ami ou de l'ennemi sans changer le reste du récit.
+ * Calculée à l'affichage et non enregistrée avec l'histoire : elle reprend
+ * toujours l'ami et l'ennemi enregistrés pour l'affrontement.
  */
 export const friendFoeSentence = ({
 	number,

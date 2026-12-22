@@ -1,4 +1,3 @@
-import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import type { FriendFoe } from "../../types";
 import { getFriendFoeGaps } from "../../utils/boxContents";
@@ -60,13 +59,8 @@ const FriendFoeButton = ({
 interface FriendFoeListProps {
 	items: FriendFoe[];
 	showGaps?: boolean;
-	/**
-	 * Classes de chaque élément (animation d'entrée au tirage). Un élément
-	 * relancé change de clé : il est recréé et rejoue son animation.
-	 */
+	/** Classes de chaque élément (animation d'entrée au tirage). */
 	itemClassName?: string;
-	/** Relance au tirage ; absente dans la page des boîtes. */
-	onReroll?: (friendFoe: FriendFoe) => void;
 }
 
 const COLUMN_LABEL = { friend: "Amis", foe: "Ennemis" } as const;
@@ -79,7 +73,6 @@ export const FriendFoeList = ({
 	items,
 	showGaps = false,
 	itemClassName = "",
-	onReroll,
 }: FriendFoeListProps) => {
 	const [selected, setSelected] = useState<FriendFoe | null>(null);
 	const columns = (["friend", "foe"] as const)
@@ -107,19 +100,6 @@ export const FriendFoeList = ({
 									onClick={() => setSelected(friendFoe)}
 									showGaps={showGaps}
 								/>
-								{onReroll && (
-									<button
-										type="button"
-										onClick={() => onReroll(friendFoe)}
-										className="shrink-0 px-2 rounded-[3px] border border-abyss-600 text-bone-400 hover:text-aether-300 hover:border-aether-600 transition-colors"
-										title={
-											kind === "friend" ? "Relancer l'ami" : "Relancer l'ennemi"
-										}
-										aria-label={`Relancer ${friendFoeFullName(friendFoe)}`}
-									>
-										<RefreshCw className="w-4 h-4" aria-hidden="true" />
-									</button>
-								)}
 							</li>
 						))}
 					</ul>

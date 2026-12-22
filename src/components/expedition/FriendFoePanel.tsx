@@ -1,16 +1,10 @@
-import type { Battle, FriendFoe, FriendFoeKind } from "../../types";
+import type { Battle, FriendFoe } from "../../types";
 import { FriendFoeList } from "../boxes/FriendFoeList";
 
-interface FriendFoePanelProps extends Pick<Battle, "friend" | "foe"> {
-	onReroll?: (kind: FriendFoeKind) => void;
-}
+type FriendFoePanelProps = Pick<Battle, "friend" | "foe">;
 
 /** Ami et ennemi tirés pour un affrontement ; rien si le réglage est coupé. */
-export const FriendFoePanel = ({
-	friend,
-	foe,
-	onReroll,
-}: FriendFoePanelProps) => {
+export const FriendFoePanel = ({ friend, foe }: FriendFoePanelProps) => {
 	const items = [friend, foe].filter((item): item is FriendFoe => !!item);
 	return items.length > 0 ? (
 		<section className="mb-5">
@@ -22,7 +16,6 @@ export const FriendFoePanel = ({
 				items={items}
 				// Révélée avec l'affrontement (data-revealed de BattleCard).
 				itemClassName="anim-rise"
-				onReroll={onReroll && ((item) => onReroll(item.kind))}
 			/>
 		</section>
 	) : null;

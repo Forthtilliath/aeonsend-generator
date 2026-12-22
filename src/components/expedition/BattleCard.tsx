@@ -1,13 +1,7 @@
 import { useIntersectionObserver } from "@forthtilliath/react-kit/useIntersectionObserver";
 import { RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
-import type {
-	Battle,
-	BattleResult,
-	FriendFoeKind,
-	Mage,
-	SupplyCard,
-} from "../../types";
+import type { Battle, BattleResult, Mage, SupplyCard } from "../../types";
 import { plural } from "../../utils/helpers";
 import { Card } from "../ui/Card";
 import { BattleResultPicker } from "./BattleResultPicker";
@@ -25,7 +19,6 @@ interface BattleCardProps {
 	onMageClick: (mage: Mage) => void;
 	onRemoveCard: (cardPosition: number) => void;
 	onRerollCard: (cardPosition: number) => void;
-	onRerollFriendFoe: (kind: FriendFoeKind) => void;
 	onSetResult: (result: BattleResult | null) => void;
 	onToggleTeam: (mageId: string) => void;
 }
@@ -45,7 +38,6 @@ export const BattleCard = ({
 	onMageClick,
 	onRemoveCard,
 	onRerollCard,
-	onRerollFriendFoe,
 	onSetResult,
 	onToggleTeam,
 }: BattleCardProps) => {
@@ -83,11 +75,7 @@ export const BattleCard = ({
 					onToggleTeam={onToggleTeam}
 				/>
 
-				<FriendFoePanel
-					friend={battle.friend}
-					foe={battle.foe}
-					onReroll={onRerollFriendFoe}
-				/>
+				<FriendFoePanel friend={battle.friend} foe={battle.foe} />
 
 				<div className="flex flex-wrap items-center justify-between gap-2 mb-3">
 					<h3 className="rune-title text-base">Votre marché</h3>
