@@ -34,7 +34,15 @@ $refs = [AppDomain]::CurrentDomain.GetAssemblies() |
 	Where-Object { -not $_.IsDynamic -and $_.Location -and $_.GetName().Name -match '^(System\.Drawing|System\.Private\.Windows)' } |
 	ForEach-Object Location | Sort-Object -Unique
 Add-Type -ReferencedAssemblies (@($refs) + 'System.Collections') -Path (Get-ChildItem (Join-Path $PSScriptRoot 'breach-tiles\*.cs')).FullName
-[TileText]::LoadFont((Join-Path $Root 'src\assets\fonts\charter\charter-bold.ttf'))
+# System.Drawing ne lit pas le woff2 servi par l'app : le TTF d'origine est
+# extrait une fois de l'historique git (commit qui a ajouté la police).
+$FontFile = Join-Path $Cache 'charter-bold.ttf'
+if (-not (Test-Path $FontFile)) {
+	$p = Start-Process git -ArgumentList '-C', $Root, 'show', '1b9711e:src/assets/fonts/charter/charter-bold.ttf' `
+		-RedirectStandardOutput $FontFile -NoNewWindow -Wait -PassThru
+	if ($p.ExitCode -ne 0) { Remove-Item $FontFile -ErrorAction SilentlyContinue; throw 'Police Charter introuvable dans l''historique git' }
+}
+[TileText]::LoadFont($FontFile)
 
 # --- Téléchargement des images du wiki ---
 function Get-WikiFile([string]$Name) {
@@ -93,7 +101,11 @@ function New-ClosedFace($tile, $face) {
 foreach ($entry in $Data.tiles.PSObject.Properties) {
 	$id, $tile = $entry.Name, $entry.Value
 	if ($Only -and $id -notin $Only) { continue }
-	$open = [TileImage]::Normalize((Get-WikiFile $tile.open.file), 0)
+	# `crop` (x, y, largeur, hauteur) : brèche posée sur un plateau, découpée telle quelle.
+	$open = if ($tile.open.crop) {
+		$c = $tile.open.crop
+		[TileImage]::Crop((Get-WikiFile $tile.open.file), $c[0], $c[1], $c[2], $c[3])
+	} else { [TileImage]::Normalize((Get-WikiFile $tile.open.file), 0) }
 	Write-Boxes $open $tile.open
 	# PNG sans perte : seule la conversion en AVIF compresse.
 	$open.Save((Join-Path $OutDir "$id-open.png"), [System.Drawing.Imaging.ImageFormat]::Png); $open.Dispose()
