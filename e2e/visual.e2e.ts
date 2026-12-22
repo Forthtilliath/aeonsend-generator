@@ -44,6 +44,19 @@ test("contenu des boîtes, puis retour au générateur", async ({ page }) => {
 	await expect(generateButton(page)).toBeVisible();
 });
 
+test("fiche d'une Némésis (contenu des boîtes)", async ({ page }) => {
+	await page.goto("/#/boites");
+	await page.getByRole("button", { name: "Legacy", exact: true }).click();
+	await page
+		.locator("#box-detail")
+		.getByRole("button", { name: /^Deathmind/ })
+		.click();
+	const dialog = page.getByRole("dialog", { name: "Deathmind" });
+	await settle(page);
+	await expect(dialog).toHaveScreenshot("fiche-nemesis.png");
+	await expectAccessible(page);
+});
+
 test("campagne de 4, puis carte du marché agrandie", async ({ page }) => {
 	await page.goto("/");
 	await generateButton(page).click();

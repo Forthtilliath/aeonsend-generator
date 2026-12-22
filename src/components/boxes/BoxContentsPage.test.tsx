@@ -81,4 +81,23 @@ describe("BoxContentsPage", () => {
 		await user.keyboard("{Escape}");
 		expect(screen.queryByRole("dialog")).toBeNull();
 	});
+
+	test("Némésis : fiche en fenêtre, boss du 5e affrontement signalé", async () => {
+		const user = userEvent.setup();
+		render(<BoxContentsPage />);
+		await user.click(screen.getByRole("button", { name: "Legacy" }));
+		await user.click(
+			within(detail()).getByRole("button", { name: /^Deathmind/ }),
+		);
+		const dialog = screen.getByRole("dialog", { name: "Deathmind" });
+		expect(within(dialog).getByText("Némésis · palier 4")).toBeTruthy();
+		expect(within(dialog).getByText("Vie : 80")).toBeTruthy();
+		expect(within(dialog).getByText(/boss du 5e affrontement/)).toBeTruthy();
+		expect(
+			within(dialog).getByRole("link", { name: /Deathmind sur le wiki/ }),
+		).toBeTruthy();
+
+		await user.keyboard("{Escape}");
+		expect(screen.queryByRole("dialog")).toBeNull();
+	});
 });
