@@ -1,3 +1,5 @@
+import type { SetupConfig } from "../types";
+
 /**
  * Affrontements d'une campagne : un par palier, du 1 au 4. Seul endroit où ce
  * nombre est écrit (type, schéma, formulaire, libellés, tirage des paliers).
@@ -21,3 +23,16 @@ export const BATTLE_COUNTS = [
 ] as const;
 
 export type BattleCount = (typeof BATTLE_COUNTS)[number];
+
+/** Réglages de tirage tant que le joueur n'a rien changé. */
+export const DEFAULT_SETUP: SetupConfig = {
+	numPlayers: 2,
+	extraMages: 2,
+	battleCount: CAMPAIGN_LENGTH,
+	tier: 1,
+	marketResets: 1,
+	cardRerolls: 2,
+	removeExcess: true,
+	xaxosOutcast: false,
+	friendsFoes: false,
+};

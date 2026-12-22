@@ -8,7 +8,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { CAMPAIGN_LENGTH } from "../../data/campaign";
+import { DEFAULT_SETUP } from "../../data/campaign";
 import { ALL_EXPANSIONS, OFFICIAL_EXPANSIONS } from "../../data/expansions";
 import { useExpedition } from "../../hooks/useExpedition";
 import { useMarket } from "../../hooks/useMarket";
@@ -55,18 +55,6 @@ const HistoryModal = lazy(() =>
 const SettingsModal = lazy(() =>
 	import("./SettingsModal").then((m) => ({ default: m.SettingsModal })),
 );
-
-const DEFAULT_SETUP: SetupConfig = {
-	numPlayers: 2,
-	extraMages: 2,
-	battleCount: CAMPAIGN_LENGTH,
-	tier: 1,
-	marketResets: 1,
-	cardRerolls: 2,
-	removeExcess: true,
-	xaxosOutcast: false,
-	friendsFoes: false,
-};
 
 const GenExpedition: FC = () => {
 	const [selectedCard, setSelectedCard] = useState<SupplyCard | null>(null);
