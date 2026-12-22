@@ -8,6 +8,7 @@ import {
 	type HistoryEntry,
 } from "../../schemas/history";
 import { makeHistoryEntry } from "../../testing/history";
+import { setNavigator } from "../../testing/navigator";
 import { buildHistoryFile } from "../../utils/historyFile";
 import { STORAGE_KEYS } from "../../utils/storageKeys";
 import { HistoryModal } from "./HistoryModal";
@@ -179,15 +180,15 @@ describe("HistoryModal", () => {
 
 	test("partager : bouton présent si le navigateur partage des fichiers", async () => {
 		const share = mock(async () => {});
-		Object.assign(navigator, { canShare: () => true, share });
+		setNavigator({ canShare: () => true, share });
 		const { user } = renderModal(makeHistory([makeHistoryEntry("a")]));
 		await user.click(screen.getByRole("button", { name: "Partager" }));
 		expect(share).toHaveBeenCalledTimes(1);
-		Object.assign(navigator, { canShare: undefined, share: undefined });
+		setNavigator({ canShare: undefined, share: undefined });
 	});
 
 	test("partage en échec : message d'erreur", async () => {
-		Object.assign(navigator, {
+		setNavigator({
 			canShare: () => true,
 			share: async () => {
 				throw new Error("refusé");
@@ -198,7 +199,7 @@ describe("HistoryModal", () => {
 		expect((await screen.findByRole("alert")).textContent).toContain(
 			"Partage impossible",
 		);
-		Object.assign(navigator, { canShare: undefined, share: undefined });
+		setNavigator({ canShare: undefined, share: undefined });
 	});
 
 	test("sans partage de fichier : pas de bouton Partager", () => {

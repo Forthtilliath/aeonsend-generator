@@ -1,19 +1,14 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
+import { setNavigator } from "../testing/navigator";
 import { shareableFile, shareFile } from "./shareFile";
 
-const setNavigator = (props: Partial<Navigator>): void => {
-	for (const [key, value] of Object.entries(props)) {
-		Object.defineProperty(navigator, key, { value, configurable: true });
-	}
-};
-
 afterEach(() => {
-	setNavigator({ canShare: undefined, share: undefined } as never);
+	setNavigator({ canShare: undefined, share: undefined });
 });
 
 describe("shareableFile", () => {
 	test("navigateur sans partage de fichier : null", () => {
-		setNavigator({ canShare: undefined } as never);
+		setNavigator({ canShare: undefined });
 		expect(shareableFile("a.json", "{}")).toBeNull();
 	});
 
