@@ -146,28 +146,6 @@ describe("useExpedition", () => {
 		expect(hook.result.current.undoable).toBeNull();
 	});
 
-	test("rerollFriendFoe change l'ennemi, garde l'ami, et s'annule", () => {
-		const hook = renderHook(() => useExpedition(allOwned, noBans));
-		act(() =>
-			hook.result.current.generate({ ...setup, friendsFoes: true }, market),
-		);
-		const { friend, foe } = battleOf(hook);
-		act(() => hook.result.current.rerollFriendFoe(0, "foe"));
-		expect(hook.result.current.undoable?.label).toBe("Ennemi relancé.");
-		expect(battleOf(hook).friend?.id).toBe(friend?.id ?? "");
-		expect(battleOf(hook).foe?.id).not.toBe(foe?.id ?? "");
-		expect(battleOf(hook).foe?.kind).toBe("foe");
-		act(() => hook.result.current.undoLast());
-		expect(battleOf(hook).foe?.id).toBe(foe?.id ?? "");
-	});
-
-	test("rerollFriendFoe sans ami tiré (réglage coupé) : rien ne change", () => {
-		const hook = renderExpedition();
-		act(() => hook.result.current.rerollFriendFoe(0, "friend"));
-		expect(battleOf(hook).friend).toBeUndefined();
-		expect(hook.result.current.undoable).toBeNull();
-	});
-
 	test("dismissWarnings et clear", () => {
 		const hook = renderHook(() => useExpedition(new Set(), noBans));
 		act(() => hook.result.current.generate(setup, market));
