@@ -22,6 +22,8 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Corrigé
 
+- Page « Contenu des boîtes » : le tableau s'affiche en entier à toutes les tailles d'écran (la colonne des cartes était coupée), et le coût d'une carte promo au nom long ne déborde plus de sa case.
+- Sur téléphone et tablette, la page ne glisse plus sur le côté une fois l'expédition générée.
 - Le site en ligne n'était plus mis à jour depuis le 20 décembre : chaque déploiement échouait.
 - Lettrine du récit (prologue, transitions, épilogue) alignée sur les deux premières lignes du texte.
 - Difficulté et palier des Némésis des premières boîtes, qui ne correspondaient pas au jeu (Rage Incarnée, Reine Carapace, Maggoth…).
