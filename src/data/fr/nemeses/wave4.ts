@@ -1,0 +1,86 @@
+import type { Nemesis } from "../../../types";
+
+// Némésis d'une vague, rangées par boîte puis palier (voir fr/index.ts).
+export const nemeses: Nemesis[] = [
+	// Vague 4 : Une Ère Nouvelle
+	{
+		id: "maggoth",
+		name: "Maggoth",
+		nameEn: "Maggoth",
+		difficulty: 3,
+		description: "Le nid qui grouille de larves",
+		lore: "Une matrice qui survécut à la couvée d'une Reine Carapace, étudiée et nourrie d'énergie par Arachnos jusqu'à grandir. Son nid se remplit de larves et de mouches.",
+		tier: 1,
+		hp: 45,
+		expansion: "Une Ère Nouvelle",
+	},
+	{
+		id: "arachnos",
+		name: "Arachnos",
+		nameEn: "Arachnos",
+		difficulty: 4,
+		description: "Le mage exilé et son rituel",
+		lore: "Ancien mage des brèches exilé pour s'être rebellé, Arachnos poursuit un rituel dangereux. S'il l'achève, il devient le Dévoreur de mondes.",
+		tier: 2,
+		hp: 70,
+		expansion: "Une Ère Nouvelle",
+	},
+	{
+		id: "ageless-walker",
+		name: "Rôdeur Éternel",
+		nameEn: "Ageless Walker",
+		difficulty: 5,
+		description: "Le disciple de Xaxos changé en Sans-Nom",
+		lore: "Jadis Karak, disciple de Xaxos, l'Ageless Walker est devenu un Sans-Nom monstrueux après un rituel manqué. Il exile les cartes des mages et les accable de la malédiction du vieillissement.",
+		tier: 3,
+		hp: 80,
+		expansion: "Une Ère Nouvelle",
+	},
+	{
+		id: "fenrix",
+		name: "Fenrix",
+		nameEn: "Fenrix",
+		difficulty: 7,
+		description: "Le loup nourri d'énergie du Vide",
+		lore: "Un loup capturé sur lequel Arachnos testa son rituel, nourri d'énergie du Vide. Fenrix déploie ses griffes, que seuls les mages bien placés peuvent blesser.",
+		tier: 4,
+		hp: 60,
+		expansion: "Une Ère Nouvelle",
+	},
+	// Vague 4 : Rêves Brisés
+	{
+		id: "the-wailing",
+		name: "La Lamentation",
+		nameEn: "The Wailing",
+		difficulty: 6,
+		description: "Le fléau d'onyx",
+		lore: "Un Sans-Nom qui répand l'onyx comme une peste : ses victimes se figent dans la pierre. Il désigne une cible et l'accable d'onyx fêlé.",
+		tier: 3,
+		hp: 50,
+		expansion: "Rêves Brisés",
+	},
+	// Vague 4 : De Vieux Souvenirs
+	{
+		id: "the-wanderer",
+		name: "Le Nomade",
+		nameEn: "The Wanderer",
+		difficulty: 5,
+		description: "Une forme instable que rien n'atteint",
+		lore: "Brama le rapproche d'un ancien Sans-Nom, le Wayward One, à la forme tout aussi instable. Protégé par quatre pylônes, The Wanderer ne cède qu'à l'éther dépensé contre lui.",
+		tier: 3,
+		hp: 40,
+		expansion: "De Vieux Souvenirs",
+	},
+	// Vague 4 : À l'État Sauvage
+	{
+		id: "necroswarm",
+		name: "Roncier Funeste",
+		nameEn: "Necroswarm",
+		difficulty: 7,
+		description: "Les ronces qui marchent sur Gravehold",
+		lore: "Sans-Nom lié aux plantes, la Necroswarm menace de sa pourriture les fermes de la Nouvelle Gravehold, et ses ronces se ruent vers la cité.",
+		tier: 4,
+		hp: 70,
+		expansion: "À l'État Sauvage",
+	},
+];

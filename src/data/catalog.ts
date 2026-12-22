@@ -1,10 +1,8 @@
 import type { CardsByType, Mage, Nemesis, Tier } from "../types";
 import { mages as creationMages } from "./creations/mages";
 import { FIFTH_BATTLE_NEMESIS_IDS } from "./fifthBattle";
-import { FR_CARD_FILES } from "./fr";
-import { mages as frMages } from "./mages";
-import { nemeses as frNemeses } from "./nemeses";
-import { US_CARD_FILES, usMages, usNemeses } from "./us";
+import { FR_CARD_FILES, FR_NEMESIS_FILES, frMages, frNemeses } from "./fr";
+import { US_CARD_FILES, US_NEMESIS_FILES, usMages, usNemeses } from "./us";
 
 /**
  * Fichiers de cartes (chemin depuis src/data), chacun rangé par vague, boîte
@@ -29,8 +27,8 @@ export const allMages: Mage[] = [...frMages, ...usMages, ...creationMages];
 
 /** Toutes les Némésis, rangées par vague et boîte : FR puis traductions maison. */
 export const NEMESIS_SOURCES: Record<string, Nemesis[]> = {
-	"nemeses.ts": frNemeses,
-	"us/nemeses.ts": usNemeses,
+	...FR_NEMESIS_FILES,
+	...US_NEMESIS_FILES,
 };
 
 const nemesesOfTier = (tier: Tier): Nemesis[] =>

@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { US_ONLY_EXPANSIONS } from "../expansions";
-import { FR_CARD_FILES } from "../fr";
-import { mages as frMages } from "../mages";
+import { FR_CARD_FILES, frMages } from "../fr";
 import { US_CARD_FILES, usMages, usNemeses } from ".";
 
 const usCards = Object.values(US_CARD_FILES).flatMap((file) =>

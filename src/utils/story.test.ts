@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { allNemeses } from "../data/catalog";
+import { frMages as mages } from "../data/fr";
 import { allFoes, allFriends } from "../data/friendsFoes";
-import { mages } from "../data/mages";
 import { FIFTH_BATTLE_ESCALATIONS } from "../data/story";
 import { at } from "../testing/at";
 import type { Battle } from "../types";

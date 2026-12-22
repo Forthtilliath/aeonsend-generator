@@ -1,0 +1,85 @@
+import type { Nemesis } from "../../../types";
+
+// Némésis d'une vague, rangées par boîte puis palier (voir fr/index.ts).
+export const nemeses: Nemesis[] = [
+	// Vague 5 : Les Parias
+	{
+		// Pas de vie propre : chacune de ses quatre gueules a 20 points de vie.
+		id: "experiment-153",
+		name: "Expérience 153",
+		nameEn: "Experiment 153",
+		difficulty: 3,
+		description: "Le lapin corrompu par le Vide",
+		lore: "Un lapin corrompu par l'essence du Vide est devenu Experiment 153. Ses quatre gueules encaissent les coups à sa place : il tombe quand la dernière est détruite.",
+		tier: 1,
+		expansion: "Les Parias",
+	},
+	{
+		id: "thief-of-dreams",
+		name: "Voleur des Rêves",
+		nameEn: "Thief of Dreams",
+		difficulty: 4,
+		description: "La créature qui déforme l'air et l'esprit",
+		lore: "Créature née des portails, le Thief of Dreams déforme l'air et émousse la concentration. Il vole des cartes et les fait défiler dans ses rêves jusqu'à frapper.",
+		tier: 2,
+		hp: 80,
+		expansion: "Les Parias",
+	},
+	{
+		id: "risen-thrall",
+		name: "Nécrosbire",
+		nameEn: "Risen Thrall",
+		difficulty: 5,
+		description: "Une armée de morts et d'illusions",
+		lore: "Z'hana se souvient de l'attaque du Knight of Shackles : son armée de serfs, dont la moitié n'est qu'illusion, montre toute sa puissance.",
+		tier: 3,
+		hp: 50,
+		expansion: "Les Parias",
+	},
+	{
+		id: "fountain-of-souls",
+		name: "Fontaine des Âmes",
+		nameEn: "Fountain of Souls",
+		difficulty: 8,
+		description: "La créature vivante faite d'éther",
+		lore: "Xaxos l'a découverte en cartographiant le Vide : la Fountain of Souls est une créature vivante d'éther, autour de laquelle les âmes tournent sans fin.",
+		tier: 4,
+		hp: 70,
+		expansion: "Les Parias",
+	},
+	// Vague 5 : Retour à Gravehold
+	{
+		id: "fortress",
+		name: "Forteresse",
+		nameEn: "Fortress",
+		difficulty: 5,
+		description: "La bête qui s'est bâti une carapace de ruines",
+		lore: "Sans-Nom aquatique géant, la Fortress s'est bâti une carapace avec les ruines de Gravehold. Ses gravats absorbent les coups tandis qu'elle avance.",
+		tier: 2,
+		hp: 90,
+		expansion: "Retour à Gravehold",
+	},
+	{
+		id: "burrower",
+		name: "Fouisseur",
+		nameEn: "Burrower",
+		difficulty: 8,
+		description: "Le monstre qui creuse sous la cité",
+		lore: "Cairna sent un monstre géant traverser les tunnels, laissant derrière lui des sols effondrés ou mouvants. Le Burrower piège la réserve et la détruit.",
+		tier: 4,
+		hp: 80,
+		expansion: "Retour à Gravehold",
+	},
+	// Vague 5 : Le Village du Sud
+	{
+		id: "the-burning-kor",
+		name: "Kor l'Ardent",
+		nameEn: "The Burning Kor",
+		difficulty: 7,
+		description: "La créature de flammes qui brûle la forêt",
+		lore: "Une créature faite de flammes embrase la forêt autour du village d'Azer. Ses braises se rallument partout et marchent sur Gravehold.",
+		tier: 4,
+		hp: 60,
+		expansion: "Le Village du Sud",
+	},
+];
