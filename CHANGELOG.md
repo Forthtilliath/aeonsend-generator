@@ -6,6 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Page « Contenu des boîtes » : un appui sur une Némésis ouvre sa fiche (illustration, palier, difficulté, vie, histoire, lien vers le wiki, et mention quand elle peut être le boss du 5e affrontement).
 - Plateaux de Forth, Lyra et Nathalia (boîte « Forth – Les Aventuriers ») dans leur fiche.
 - Lien de partage : le bouton « Partager le lien » sous l'expédition ouvre le menu de partage du téléphone (ou copie le lien). Le destinataire voit la même campagne, qu'il découvre à son tour pas à pas ; un lien abîmé ou trafiqué est refusé sans rien afficher.
 - Vue impression (bouton « Imprimer » ou Ctrl+P) : l'expédition seule, en noir sur blanc, sans les boutons de jeu.
