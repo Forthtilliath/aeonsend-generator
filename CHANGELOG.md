@@ -6,6 +6,7 @@ Les changements notables de l'application. Format inspiré de [Keep a Changelog]
 
 ### Ajouté
 
+- Page « Contenu des boîtes » : sur ordinateur, le détail de la boîte reste à côté de la liste quand on la fait défiler, et une boîte choisie en bas s'affiche sans remonter. Coût des cartes dans le fanion des cartes (plus de place pour le nom), cartes promo marquées d'un losange, avec sa légende.
 - Fiche de Kiri et Phénix : la brèche du Phénix parmi les tuiles en plus (avec sa règle), et la mise en place du Phénix dans l'encadré du plateau.
 - Page « Contenu des boîtes » : un appui sur une Némésis ouvre sa fiche (illustration, palier, difficulté, vie, histoire, lien vers le wiki, et mention quand elle peut être le boss du 5e affrontement).
 - Plateaux de Forth, Lyra et Nathalia (boîte « Forth – Les Aventuriers ») dans leur fiche.
