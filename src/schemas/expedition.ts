@@ -111,18 +111,12 @@ export const storedExpeditionObjectSchema = z
 			transitions: z.array(storyText).check(z.maxLength(MAX_BATTLES - 1)),
 			epilogue: storyText,
 		}),
-		// Campagne pas à pas seulement (absent avant son ajout).
-		revealedBattles: z.optional(intBetween(1, MAX_BATTLES)),
 	})
 	.check(
 		z.refine(
 			({ battles, numPlayers }) =>
 				battles.every(({ team = [] }) => team.length <= numPlayers),
 			"Équipe plus nombreuse que les joueurs",
-		),
-		z.refine(
-			({ battles, revealedBattles = 1 }) => revealedBattles <= battles.length,
-			"Plus d'affrontements révélés que de tirés",
 		),
 	);
 
@@ -158,9 +152,6 @@ export const toStoredExpedition = (
 	xaxosOutcast: expedition.xaxosOutcast,
 	numPlayers: expedition.numPlayers,
 	story: expedition.story,
-	...(expedition.revealedBattles !== undefined && {
-		revealedBattles: expedition.revealedBattles,
-	}),
 });
 
 /** Les id ont été vérifiés par le schéma : un manque ici est un bug. */
@@ -196,7 +187,4 @@ export const fromStoredExpedition = (stored: StoredExpedition): Expedition => ({
 	xaxosOutcast: stored.xaxosOutcast,
 	numPlayers: stored.numPlayers,
 	story: stored.story,
-	...(stored.revealedBattles !== undefined && {
-		revealedBattles: stored.revealedBattles,
-	}),
 });

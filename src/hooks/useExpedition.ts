@@ -26,13 +26,6 @@ import { useExpeditionHistory } from "./useExpeditionHistory";
 
 const NO_EXPEDITION: StoredExpedition | null = null;
 
-/** Affrontements révélés : jamais moins qu'avant, jamais plus que tirés. */
-const revealedAfter = (expedition: Expedition, wanted: number): number =>
-	Math.min(
-		expedition.battles.length,
-		Math.max(expedition.revealedBattles ?? 1, wanted),
-	);
-
 /**
  * Campagne tirée et actions sur les marchés de chaque affrontement. Elle est
  * enregistrée sur l'appareil (forme réduite, validée par zod à la relecture) :
@@ -149,37 +142,13 @@ export const useExpedition = (
 		}));
 
 	/**
-	 * Issue de l'affrontement ; `null` l'efface (pas encore joué). En campagne
-	 * pas à pas, une victoire révèle l'affrontement suivant.
+	 * Issue de l'affrontement ; `null` l'efface (pas encore joué). Une victoire
+	 * révèle l'affrontement suivant (utils/reveal.ts).
 	 */
-	const setResult = (index: number, result: BattleResult | null) => {
-		if (!expedition?.battles[index]) return;
-		const battles = expedition.battles.map((battle, i) => {
-			if (i !== index) return battle;
-			const { result: _, ...rest } = battle;
-			return result ? { ...rest, result } : rest;
-		});
-		save({
-			...expedition,
-			battles,
-			...(expedition.revealedBattles !== undefined &&
-				result === "victory" && {
-					revealedBattles: revealedAfter(expedition, index + 2),
-				}),
-		});
-	};
-
-	/** Campagne pas à pas : révèle l'affrontement suivant sans attendre. */
-	const revealNext = () => {
-		if (expedition?.revealedBattles === undefined) return;
-		save({
-			...expedition,
-			revealedBattles: revealedAfter(
-				expedition,
-				expedition.revealedBattles + 1,
-			),
-		});
-	};
+	const setResult = (index: number, result: BattleResult | null) =>
+		updateBattle(index, ({ result: _, ...battle }) =>
+			result ? { ...battle, result } : battle,
+		);
 
 	/**
 	 * Mages en surnombre : retient le mage dans l'équipe ou l'en retire. Une
@@ -211,7 +180,6 @@ export const useExpedition = (
 		rerollCard,
 		removeCard,
 		setResult,
-		revealNext,
 		toggleTeamMage,
 		/** Dernière action annulable (nouvel objet à chaque action), ou `null`. */
 		undoable: undo,

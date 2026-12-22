@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import type { useExpedition } from "../../hooks/useExpedition";
 import type { Expedition, Mage, SupplyCard } from "../../types";
 import { buildExpeditionText, expeditionFileName } from "../../utils/exportTxt";
+import { revealedBattleCount } from "../../utils/reveal";
 import { storyBefore } from "../../utils/story";
 import { getExcessBySlotType } from "../../utils/supply";
 import { Button } from "../ui/Button";
@@ -13,12 +14,7 @@ import { StoryBlock } from "./StoryBlock";
 
 type ExpeditionActions = Pick<
 	ReturnType<typeof useExpedition>,
-	| "resetMarket"
-	| "rerollCard"
-	| "removeCard"
-	| "setResult"
-	| "revealNext"
-	| "toggleTeamMage"
+	"resetMarket" | "rerollCard" | "removeCard" | "setResult" | "toggleTeamMage"
 >;
 
 interface ExpeditionResultsProps {
@@ -38,8 +34,8 @@ export const ExpeditionResults = ({
 }: ExpeditionResultsProps) => {
 	const { battles, story } = expedition;
 	const isCampaign = battles.length > 1;
-	// Campagne pas à pas : les affrontements suivants restent cachés.
-	const revealed = expedition.revealedBattles ?? battles.length;
+	// Pas à pas : la suite reste cachée tant que la Némésis n'est pas vaincue.
+	const revealed = revealedBattleCount(battles);
 	const hidden = battles.slice(revealed);
 
 	return (
@@ -97,7 +93,7 @@ export const ExpeditionResults = ({
 			})}
 
 			{hidden.length > 0 ? (
-				<HiddenBattles hidden={hidden} onReveal={actions.revealNext} />
+				<HiddenBattles hidden={hidden} />
 			) : (
 				<StoryBlock
 					title={isCampaign ? "Épilogue" : "Et ensuite ?"}

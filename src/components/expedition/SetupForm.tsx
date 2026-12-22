@@ -99,16 +99,6 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 				/>
 			</div>
 
-			{setup.battleCount > 1 && (
-				<Switch
-					className="mt-4"
-					checked={setup.stepByStep}
-					onChange={(stepByStep) => update({ stepByStep })}
-					label="Campagne pas à pas"
-					hint="Chaque affrontement reste caché jusqu'à la victoire du précédent (un bouton permet de le révéler plus tôt)."
-				/>
-			)}
-
 			<Switch
 				className="mt-4"
 				checked={setup.xaxosOutcast}

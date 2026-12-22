@@ -111,7 +111,6 @@ export const setupConfigSchema = z.object({
 	xaxosOutcast: z._default(z.boolean(), false),
 	// Idem : désactivé par défaut.
 	friendsFoes: z._default(z.boolean(), false),
-	stepByStep: z._default(z.boolean(), false),
 }) satisfies z.ZodMiniType<SetupConfig>;
 
 const cardKeys = z

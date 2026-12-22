@@ -1,17 +1,15 @@
-import { Eye, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import type { Battle } from "../../types";
 import { plural } from "../../utils/helpers";
-import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 
 interface HiddenBattlesProps {
 	/** Affrontements encore cachés, dans l'ordre. */
 	hidden: Battle[];
-	onReveal: () => void;
 }
 
 /** Campagne pas à pas : la suite reste cachée jusqu'à la victoire en cours. */
-export const HiddenBattles = ({ hidden, onReveal }: HiddenBattlesProps) => {
+export const HiddenBattles = ({ hidden }: HiddenBattlesProps) => {
 	const [next] = hidden;
 	if (!next) return null;
 	const others = hidden.length - 1;
@@ -27,15 +25,6 @@ export const HiddenBattles = ({ hidden, onReveal }: HiddenBattlesProps) => {
 				{others > 0 &&
 					` Encore ${others} ${plural(others, "affrontement")} ${plural(others, "caché")} ensuite.`}
 			</p>
-			<Button
-				variant="secondary"
-				size="sm"
-				className="mx-auto mt-3"
-				onClick={onReveal}
-			>
-				<Eye className="h-4 w-4" aria-hidden="true" />
-				Révéler maintenant
-			</Button>
 		</Card>
 	);
 };

@@ -263,11 +263,6 @@ export interface Expedition {
 	xaxosOutcast: boolean;
 	numPlayers: number;
 	story: Story;
-	/**
-	 * Campagne pas à pas : nombre d'affrontements révélés, les suivants restent
-	 * cachés. Absent : tous sont visibles.
-	 */
-	revealedBattles?: number;
 }
 
 /** Réglages saisis par les joueurs avant le tirage. */
@@ -283,8 +278,6 @@ export interface SetupConfig {
 	xaxosOutcast: boolean;
 	/** Tire un ami et un ennemi par affrontement (module du Commencement). */
 	friendsFoes: boolean;
-	/** Campagne pas à pas : chaque affrontement se révèle après le précédent. */
-	stepByStep: boolean;
 }
 
 export interface MarketTemplate {

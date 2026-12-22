@@ -7,6 +7,7 @@ import {
 	plural,
 } from "./helpers";
 import { RESULT_LABELS } from "./history";
+import { revealedBattleCount } from "./reveal";
 import { storyBefore } from "./story";
 
 const RULE = "=".repeat(63);
@@ -41,7 +42,7 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 	];
 
 	// Campagne pas à pas : la suite cachée à l'écran l'est aussi dans le fichier.
-	const revealed = expedition.revealedBattles ?? battles.length;
+	const revealed = revealedBattleCount(battles);
 	const hidden = battles.length - revealed;
 
 	battles.slice(0, revealed).forEach((battle, idx) => {
@@ -77,7 +78,7 @@ export const buildExpeditionText = (expedition: Expedition): string => {
 		RULE,
 		"",
 		hidden > 0
-			? `Campagne pas à pas : encore ${hidden} ${plural(hidden, "affrontement")} ${plural(hidden, "caché")}.`
+			? `Suite cachée jusqu'à la victoire : encore ${hidden} ${plural(hidden, "affrontement")} ${plural(hidden, "caché")}.`
 			: story.epilogue,
 		"",
 	);

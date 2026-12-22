@@ -22,7 +22,6 @@ const setup: SetupConfig = {
 	xaxosOutcast: false,
 	// Actif : l'aller-retour couvre aussi l'ami et l'ennemi de chaque affrontement.
 	friendsFoes: true,
-	stepByStep: false,
 };
 const market = marketTemplates.get("balanced")?.config ?? [];
 const { expedition } = buildExpedition(
@@ -71,11 +70,10 @@ describe("expédition enregistrée", () => {
 		).toBe(true);
 	});
 
-	test("équipe retenue et campagne pas à pas : aller-retour", () => {
+	test("équipe retenue : aller-retour", () => {
 		const battle = at(expedition.battles, 0);
 		const withTeam = {
 			...expedition,
-			revealedBattles: 2,
 			battles: [
 				{ ...battle, team: battle.mages.slice(0, 2).map((mage) => mage.id) },
 				...expedition.battles.slice(1),
@@ -137,9 +135,6 @@ describe("expédition enregistrée", () => {
 		"équipe plus nombreuse que les joueurs": (copy) => {
 			copy.numPlayers = 1;
 			at(copy.battles, 0).team = at(copy.battles, 0).mages.slice(0, 2);
-		},
-		"plus d'affrontements révélés que de tirés": (copy) => {
-			copy.revealedBattles = copy.battles.length + 1;
 		},
 	};
 	for (const [label, change] of Object.entries(rejected)) {
