@@ -46,7 +46,9 @@ export const HistoryModal = ({
 				</div>
 				<p className="mb-4 text-center text-xs italic text-bone-400">
 					Chaque tirage est gardé sur cet appareil, avec ses relances et l'issue
-					de ses affrontements ({HISTORY_LIMIT} expéditions au plus).
+					de ses affrontements ({HISTORY_LIMIT} expéditions au plus). La
+					sauvegarde y joint vos réglages, pour tout retrouver sur un autre
+					appareil.
 				</p>
 
 				<HistoryTransfer

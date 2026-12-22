@@ -1,14 +1,22 @@
 import { downloadTextBlob } from "@forthtilliath/ts-kit";
-import { Download, Upload } from "lucide-react";
+import { Download, Share2, Upload } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
 import type { HistoryEntry, StoredHistory } from "../../schemas/history";
+import type { Preferences } from "../../schemas/preferences";
 import { plural } from "../../utils/helpers";
 import {
 	buildHistoryFile,
 	historyFileName,
 	readHistoryFile,
 } from "../../utils/historyFile";
+import {
+	applyPreferences,
+	hasPreferences,
+	readPreferences,
+} from "../../utils/preferences";
+import { shareableFile, shareFile } from "../../utils/shareFile";
 import { Button } from "../ui/Button";
+import { PreferencesImportConfirm } from "./PreferencesImportConfirm";
 
 interface HistoryTransferProps {
 	history: StoredHistory;
@@ -30,21 +38,46 @@ const importSummary = (added: number, updated: number): string => {
 	return `Import réussi : ${parts.join(", ")}.`;
 };
 
-/** Export et import de l'historique en JSON (fichier vérifié avant tout ajout). */
+/**
+ * Sauvegarde en JSON : historique et réglages, à télécharger ou à partager
+ * vers un autre appareil. Le fichier importé est vérifié avant tout ajout.
+ */
 export const HistoryTransfer = ({
 	history,
 	onImport,
 }: HistoryTransferProps) => {
 	const inputRef = useRef<HTMLInputElement>(null);
 	const [message, setMessage] = useState<Message | null>(null);
+	// Le navigateur sait-il partager un fichier (Android, Windows…) ?
+	const [canShare] = useState(() => shareableFile("test.json", "{}") !== null);
+	const [pendingPreferences, setPendingPreferences] =
+		useState<Preferences | null>(null);
+
+	const buildFile = (): { name: string; text: string } => {
+		const now = new Date();
+		return {
+			name: historyFileName(now),
+			text: buildHistoryFile(history, readPreferences(), now),
+		};
+	};
 
 	const exportFile = (): void => {
-		const now = new Date();
-		downloadTextBlob(
-			historyFileName(now),
-			buildHistoryFile(history, now),
-			"application/json",
-		);
+		const { name, text } = buildFile();
+		downloadTextBlob(name, text, "application/json");
+	};
+
+	const share = async (): Promise<void> => {
+		const { name, text } = buildFile();
+		const file = shareableFile(name, text);
+		const outcome = file
+			? await shareFile(file, "Sauvegarde Aeon's End")
+			: "failed";
+		if (outcome === "failed") {
+			setMessage({
+				tone: "error",
+				text: "Partage impossible : utilisez « Exporter ».",
+			});
+		}
 	};
 
 	const importFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -53,6 +86,7 @@ export const HistoryTransfer = ({
 		// Le même fichier pourra être choisi de nouveau.
 		input.value = "";
 		if (!file) return;
+		setPendingPreferences(null);
 		const result = await readHistoryFile(file);
 		if (!result.ok) {
 			setMessage({ tone: "error", text: result.error });
@@ -60,6 +94,23 @@ export const HistoryTransfer = ({
 		}
 		const { added, updated } = onImport(result.entries);
 		setMessage({ tone: "ok", text: importSummary(added, updated) });
+		if (result.preferences && hasPreferences(result.preferences)) {
+			setPendingPreferences(result.preferences);
+		}
+	};
+
+	const answerPreferences = (apply: boolean): void => {
+		if (!pendingPreferences) return;
+		setPendingPreferences(null);
+		if (!apply) return;
+		setMessage(
+			applyPreferences(pendingPreferences)
+				? { tone: "ok", text: "Réglages du fichier appliqués." }
+				: {
+						tone: "error",
+						text: "L'appareil a refusé l'enregistrement : vos réglages n'ont pas changé.",
+					},
+		);
 	};
 
 	return (
@@ -70,11 +121,21 @@ export const HistoryTransfer = ({
 					size="sm"
 					className="flex-1"
 					onClick={exportFile}
-					disabled={history.entries.length === 0}
 				>
 					<Download className="h-4 w-4" aria-hidden="true" />
 					Exporter
 				</Button>
+				{canShare && (
+					<Button
+						variant="secondary"
+						size="sm"
+						className="flex-1"
+						onClick={share}
+					>
+						<Share2 className="h-4 w-4" aria-hidden="true" />
+						Partager
+					</Button>
+				)}
 				<Button
 					variant="secondary"
 					size="sm"
@@ -87,9 +148,9 @@ export const HistoryTransfer = ({
 				<input
 					ref={inputRef}
 					type="file"
-					accept="application/json,.json"
+					accept="application/json,.json,text/plain,.txt"
 					className="hidden"
-					aria-label="Fichier d'historique à importer"
+					aria-label="Fichier de sauvegarde à importer"
 					onChange={importFile}
 				/>
 			</div>
@@ -102,6 +163,12 @@ export const HistoryTransfer = ({
 				>
 					{message.text}
 				</p>
+			)}
+			{pendingPreferences && (
+				<PreferencesImportConfirm
+					onApply={() => answerPreferences(true)}
+					onKeep={() => answerPreferences(false)}
+				/>
 			)}
 		</div>
 	);
