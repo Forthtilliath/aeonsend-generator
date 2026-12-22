@@ -237,6 +237,11 @@ export interface Battle {
 	remainingRerolls: number;
 	/** Issue saisie par les joueurs ; absente tant que l'affrontement n'est pas joué. */
 	result?: BattleResult;
+	/**
+	 * Mages en surnombre : id de ceux retenus dans l'équipe (parmi `mages`, un
+	 * par joueur au plus). Absent tant que personne n'est retenu.
+	 */
+	team?: string[];
 }
 
 export type BattleResult = "victory" | "defeat";
@@ -258,6 +263,11 @@ export interface Expedition {
 	xaxosOutcast: boolean;
 	numPlayers: number;
 	story: Story;
+	/**
+	 * Campagne pas à pas : nombre d'affrontements révélés, les suivants restent
+	 * cachés. Absent : tous sont visibles.
+	 */
+	revealedBattles?: number;
 }
 
 /** Réglages saisis par les joueurs avant le tirage. */
@@ -273,6 +283,8 @@ export interface SetupConfig {
 	xaxosOutcast: boolean;
 	/** Tire un ami et un ennemi par affrontement (module du Commencement). */
 	friendsFoes: boolean;
+	/** Campagne pas à pas : chaque affrontement se révèle après le précédent. */
+	stepByStep: boolean;
 }
 
 export interface MarketTemplate {

@@ -52,50 +52,79 @@ const MAX_MAGES = SETUP_LIMITS.numPlayers[1] + SETUP_LIMITS.extraMages[1];
 /** Plafond large : les textes de l'histoire font quelques centaines de caractères. */
 const storyText = z.string().check(z.maxLength(2000));
 
-const storedBattleSchema = z.object({
-	number: intBetween(1, MAX_BATTLES),
-	tier: z.literal([1, 2, 3, 4]),
-	nemesis: knownId(NEMESES, "Némésis"),
-	mages: z
-		.array(knownId(MAGES, "Mage"))
-		.check(z.minLength(1), z.maxLength(MAX_MAGES)),
-	// Absents quand le réglage « Amis et ennemis » est coupé (et avant son ajout).
-	friend: z.optional(knownId(FRIENDS, "Ami")),
-	foe: z.optional(knownId(FOES, "Ennemi")),
-	supply: z
-		.array(
-			z.object({
-				id: knownId(CARDS, "Carte"),
-				position: intBetween(1, MAX_SUPPLY),
-				criteria: marketConditionSchema,
-			}),
-		)
-		.check(z.maxLength(MAX_SUPPLY)),
-	remainingResets: intBetween(0, SETUP_LIMITS.marketResets[1]),
-	remainingRerolls: intBetween(0, SETUP_LIMITS.cardRerolls[1]),
-	// Absent tant que l'affrontement n'est pas joué (et avant l'historique).
-	result: z.optional(z.enum(["victory", "defeat"])),
-});
+const storedBattleSchema = z
+	.object({
+		number: intBetween(1, MAX_BATTLES),
+		tier: z.literal([1, 2, 3, 4]),
+		nemesis: knownId(NEMESES, "Némésis"),
+		mages: z
+			.array(knownId(MAGES, "Mage"))
+			.check(z.minLength(1), z.maxLength(MAX_MAGES)),
+		// Absents quand le réglage « Amis et ennemis » est coupé (et avant son ajout).
+		friend: z.optional(knownId(FRIENDS, "Ami")),
+		foe: z.optional(knownId(FOES, "Ennemi")),
+		supply: z
+			.array(
+				z.object({
+					id: knownId(CARDS, "Carte"),
+					position: intBetween(1, MAX_SUPPLY),
+					criteria: marketConditionSchema,
+				}),
+			)
+			.check(z.maxLength(MAX_SUPPLY)),
+		remainingResets: intBetween(0, SETUP_LIMITS.marketResets[1]),
+		remainingRerolls: intBetween(0, SETUP_LIMITS.cardRerolls[1]),
+		// Absent tant que l'affrontement n'est pas joué (et avant l'historique).
+		result: z.optional(z.enum(["victory", "defeat"])),
+		// Absente tant que personne n'est retenu (et avant son ajout).
+		team: z.optional(
+			z
+				.array(knownId(MAGES, "Mage"))
+				.check(z.maxLength(SETUP_LIMITS.numPlayers[1])),
+		),
+	})
+	.check(
+		z.refine(
+			({ mages, team = [] }) =>
+				new Set(team).size === team.length &&
+				team.every((id) => mages.includes(id)),
+			"Équipe : mage absent du tirage ou en double",
+		),
+	);
 
 /** Expédition enregistrée, sans `null` : sert aussi à l'historique. */
-export const storedExpeditionObjectSchema = z.object({
-	/** Format de l'enregistrement : à incrémenter s'il change. */
-	version: z.literal(1),
-	id: z.string().check(z.minLength(1), z.maxLength(64)),
-	battles: z
-		.array(storedBattleSchema)
-		.check(z.minLength(1), z.maxLength(MAX_BATTLES)),
-	marketConfig: z
-		.array(marketConditionSchema)
-		.check(z.minLength(1), z.maxLength(MARKET_SIZE)),
-	xaxosOutcast: z.boolean(),
-	numPlayers: intBetween(...SETUP_LIMITS.numPlayers),
-	story: z.object({
-		intro: storyText,
-		transitions: z.array(storyText).check(z.maxLength(MAX_BATTLES - 1)),
-		epilogue: storyText,
-	}),
-});
+export const storedExpeditionObjectSchema = z
+	.object({
+		/** Format de l'enregistrement : à incrémenter s'il change. */
+		version: z.literal(1),
+		id: z.string().check(z.minLength(1), z.maxLength(64)),
+		battles: z
+			.array(storedBattleSchema)
+			.check(z.minLength(1), z.maxLength(MAX_BATTLES)),
+		marketConfig: z
+			.array(marketConditionSchema)
+			.check(z.minLength(1), z.maxLength(MARKET_SIZE)),
+		xaxosOutcast: z.boolean(),
+		numPlayers: intBetween(...SETUP_LIMITS.numPlayers),
+		story: z.object({
+			intro: storyText,
+			transitions: z.array(storyText).check(z.maxLength(MAX_BATTLES - 1)),
+			epilogue: storyText,
+		}),
+		// Campagne pas à pas seulement (absent avant son ajout).
+		revealedBattles: z.optional(intBetween(1, MAX_BATTLES)),
+	})
+	.check(
+		z.refine(
+			({ battles, numPlayers }) =>
+				battles.every(({ team = [] }) => team.length <= numPlayers),
+			"Équipe plus nombreuse que les joueurs",
+		),
+		z.refine(
+			({ battles, revealedBattles = 1 }) => revealedBattles <= battles.length,
+			"Plus d'affrontements révélés que de tirés",
+		),
+	);
 
 /** Expédition en cours : `null` quand aucune n'est affichée. */
 export const storedExpeditionSchema = z.nullable(storedExpeditionObjectSchema);
@@ -123,11 +152,15 @@ export const toStoredExpedition = (
 		remainingResets: battle.remainingResets,
 		remainingRerolls: battle.remainingRerolls,
 		...(battle.result && { result: battle.result }),
+		...(battle.team && { team: battle.team }),
 	})),
 	marketConfig: expedition.marketConfig,
 	xaxosOutcast: expedition.xaxosOutcast,
 	numPlayers: expedition.numPlayers,
 	story: expedition.story,
+	...(expedition.revealedBattles !== undefined && {
+		revealedBattles: expedition.revealedBattles,
+	}),
 });
 
 /** Les id ont été vérifiés par le schéma : un manque ici est un bug. */
@@ -156,10 +189,14 @@ export const fromStoredExpedition = (stored: StoredExpedition): Expedition => ({
 			remainingResets: battle.remainingResets,
 			remainingRerolls: battle.remainingRerolls,
 			...(battle.result && { result: battle.result }),
+			...(battle.team && { team: battle.team }),
 		}),
 	),
 	marketConfig: stored.marketConfig,
 	xaxosOutcast: stored.xaxosOutcast,
 	numPlayers: stored.numPlayers,
 	story: stored.story,
+	...(stored.revealedBattles !== undefined && {
+		revealedBattles: stored.revealedBattles,
+	}),
 });

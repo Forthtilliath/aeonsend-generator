@@ -93,6 +93,10 @@ export const replayEntry = (
 			remainingResets: entry.limits.marketResets,
 			remainingRerolls: entry.limits.cardRerolls,
 		})),
+		// Pas à pas : on repart du premier affrontement.
+		...(entry.expedition.revealedBattles !== undefined && {
+			revealedBattles: 1,
+		}),
 	},
 });
 

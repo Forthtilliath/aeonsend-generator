@@ -257,6 +257,7 @@ export const buildExpedition = (
 			xaxosOutcast: setup.xaxosOutcast,
 			numPlayers: setup.numPlayers,
 			story: generateStory(battles, setup.numPlayers, random),
+			...(setup.stepByStep && battles.length > 1 && { revealedBattles: 1 }),
 		},
 		warnings,
 	};
