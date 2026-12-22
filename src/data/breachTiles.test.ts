@@ -16,36 +16,43 @@ const box = z.object({
 	text: z.string().min(1),
 });
 
-const tileSchema = z.strictObject({
-	name: z.string().min(1),
-	numeral: z.enum(["I", "II", "III", "IV"]),
-	effect: z.string().min(1).optional(),
-	open: z.strictObject({
-		file: z.string().min(1),
-		panel: z.boolean().optional(),
-		boxes: z.array(box).min(1),
-	}),
-	closed: z
-		.strictObject({
+const tileSchema = z
+	.strictObject({
+		name: z.string().min(1),
+		numeral: z.enum(["I", "II", "III", "IV"]).optional(),
+		effect: z.string().min(1).optional(),
+		open: z.strictObject({
 			file: z.string().min(1),
-			rotate: z.union([
-				z.literal(0),
-				z.literal(90),
-				z.literal(180),
-				z.literal(270),
-			]),
-			template: z.enum(["lucien", "artificial"]).optional(),
-			name: z.string().optional(),
-			effect: z.string().optional(),
-			costs: z.array(z.number().int().min(0)).length(4).optional(),
-			focus: z.number().int().min(0).optional(),
-			open: z.number().int().min(0).optional(),
-			center: z.array(z.number()).length(2).optional(),
-			edges: z.array(z.number()).length(4).optional(),
-			boxes: z.array(box).optional(),
-		})
-		.optional(),
-});
+			// Zone découpée (x, y, largeur, hauteur) quand la brèche est posée sur un plateau.
+			crop: z
+				.tuple([z.number(), z.number(), z.number(), z.number()])
+				.optional(),
+			panel: z.boolean().optional(),
+			boxes: z.array(box).min(1),
+		}),
+		closed: z
+			.strictObject({
+				file: z.string().min(1),
+				rotate: z.union([
+					z.literal(0),
+					z.literal(90),
+					z.literal(180),
+					z.literal(270),
+				]),
+				template: z.enum(["lucien", "artificial"]).optional(),
+				name: z.string().optional(),
+				effect: z.string().optional(),
+				costs: z.array(z.number().int().min(0)).length(4).optional(),
+				focus: z.number().int().min(0).optional(),
+				open: z.number().int().min(0).optional(),
+				center: z.array(z.number()).length(2).optional(),
+				edges: z.array(z.number()).length(4).optional(),
+				boxes: z.array(box).optional(),
+			})
+			.optional(),
+	})
+	// Les coûts imprimés de la face fermée dépendent du numéro.
+	.refine((tile) => !tile.closed || tile.numeral, "numéro requis");
 
 const schema = z.strictObject({
 	tiles: z.record(z.string().regex(/^[a-z0-9-]+$/), tileSchema),

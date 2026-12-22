@@ -28,6 +28,23 @@ public static class TileImage {
 		}
 	}
 
+	/// Zone fixe d'une image plus grande (ex. brèche posée sur un plateau, que le
+	/// détourage automatique ne peut pas isoler), ramenée à 512 px.
+	public static Bitmap Crop(string path, int x, int y, int width, int height) {
+		using (var raw = (Bitmap)Image.FromFile(path))
+		using (var flat = Flatten(raw)) {
+			var box = Rectangle.Intersect(new Rectangle(x, y, width, height), new Rectangle(0, 0, flat.Width, flat.Height));
+			if (box.Width < width || box.Height < height) throw new ArgumentException("Zone de découpe hors de l'image");
+			var dst = new Bitmap(Size, Size, PixelFormat.Format24bppRgb);
+			using (var g = Graphics.FromImage(dst)) {
+				g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+				g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+				g.DrawImage(flat, new Rectangle(0, 0, Size, Size), box, GraphicsUnit.Pixel);
+			}
+			return dst;
+		}
+	}
+
 	/// Pose l'image (éventuellement transparente) sur un fond blanc.
 	static Bitmap Flatten(Bitmap src) {
 		var dst = new Bitmap(src.Width, src.Height, PixelFormat.Format24bppRgb);

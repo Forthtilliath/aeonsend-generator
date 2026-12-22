@@ -8,7 +8,8 @@ import data from "./breachTiles.json";
  */
 export interface BreachTile {
 	name: string;
-	numeral: string;
+	/** Numéro imprimé (coûts de la face fermée) ; absent d'une brèche hors plateau du mage. */
+	numeral?: string;
 	/** Effet de la brèche une fois ouverte, en clair. */
 	effect?: string;
 	/** Absente : tuile à une seule face (toujours ouverte). */
