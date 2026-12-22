@@ -52,6 +52,16 @@ export default defineConfig({
 							test: /[\\/]node_modules[\\/].+\.[cm]?js$/,
 							priority: 1,
 						},
+						// Données du jeu (cartes, mages, Némésis, boîtes) : elles changent
+						// à chaque saisie, le code de l'app à chaque fonctionnalité. À
+						// part, l'un reste en cache quand seul l'autre change. Sauf les
+						// cartes des mages et les tuiles de brèches, chargées avec la
+						// fiche d'un mage : elles ne doivent pas rejoindre le démarrage.
+						{
+							name: "game-data",
+							test: /[\\/]src[\\/]data[\\/](?!mageCards[\\/]|breachTiles)/,
+							priority: 1,
+						},
 					],
 				},
 			},
