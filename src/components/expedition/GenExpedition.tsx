@@ -49,6 +49,9 @@ import { UndoToast } from "./UndoToast";
 const MageModal = lazy(() =>
 	import("./MageModal").then((m) => ({ default: m.MageModal })),
 );
+const HistoryModal = lazy(() =>
+	import("./HistoryModal").then((m) => ({ default: m.HistoryModal })),
+);
 const SettingsModal = lazy(() =>
 	import("./SettingsModal").then((m) => ({ default: m.SettingsModal })),
 );
@@ -95,6 +98,7 @@ const GenExpedition: FC = () => {
 			owned ? [...ALL_EXPANSIONS] : keepOneStandalone(prev),
 		);
 	const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null);
+	const [historyOpen, setHistoryOpen] = useState(false);
 
 	const { value: cardBans, setValue: setCardBans } =
 		usePersistentState<CardBans>(STORAGE_KEYS.cardBans, NO_CARD_BANS, {
@@ -132,11 +136,13 @@ const GenExpedition: FC = () => {
 		undoable,
 		undoLast,
 		dismissUndo,
+		history,
 		...actions
 	} = useExpedition(ownedExpansions, bannedCards);
 
 	// Les relances tirent dans les boîtes et cartes autorisées actuelles : les
-	// changer pendant une expédition l'efface, après confirmation.
+	// changer pendant une expédition la retire de l'écran (elle reste dans
+	// l'historique), après confirmation.
 	const [pendingChange, setPendingChange] = useState<{
 		apply: () => void;
 	} | null>(null);
@@ -180,7 +186,10 @@ const GenExpedition: FC = () => {
 
 	return (
 		<PageShell>
-			<AppHeader onOpenSettings={() => setSettingsTab("boxes")} />
+			<AppHeader
+				onOpenSettings={() => setSettingsTab("boxes")}
+				onOpenHistory={() => setHistoryOpen(true)}
+			/>
 
 			<SettingsSummary
 				ownedCount={ownedExpansions.size}
@@ -216,6 +225,18 @@ const GenExpedition: FC = () => {
 					<MageModal
 						mage={selectedMage}
 						onClose={() => setSelectedMage(null)}
+					/>
+				)}
+			</Suspense>
+			<Suspense fallback={null}>
+				{historyOpen && (
+					<HistoryModal
+						history={history}
+						onClose={() => setHistoryOpen(false)}
+						onShown={() => {
+							setHistoryOpen(false);
+							scrollToResults.current = true;
+						}}
 					/>
 				)}
 			</Suspense>

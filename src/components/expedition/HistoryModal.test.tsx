@@ -1,0 +1,155 @@
+import { describe, expect, mock, spyOn, test } from "bun:test";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { useExpeditionHistory } from "../../hooks/useExpeditionHistory";
+import {
+	HISTORY_FILE_FORMAT,
+	HISTORY_VERSION,
+	type HistoryEntry,
+} from "../../schemas/history";
+import { makeHistoryEntry } from "../../testing/history";
+import { buildHistoryFile } from "../../utils/historyFile";
+import { HistoryModal } from "./HistoryModal";
+
+type History = ReturnType<typeof useExpeditionHistory>;
+
+const makeHistory = (
+	entries: HistoryEntry[],
+	currentId: string | null = null,
+): History => ({
+	entries,
+	currentId,
+	history: { version: HISTORY_VERSION, entries },
+	resume: mock(),
+	replay: mock(),
+	remove: mock(),
+	importEntries: mock(() => ({ added: 1, updated: 0 })),
+});
+
+const renderModal = (history: History) => {
+	const onShown = mock();
+	render(
+		<HistoryModal history={history} onClose={() => {}} onShown={onShown} />,
+	);
+	return { onShown, user: userEvent.setup() };
+};
+
+/** Une entrée par expédition (sans les affrontements de leurs détails). */
+const items = (): HTMLElement[] =>
+	Array.from(
+		screen.getByRole("list", { name: "Expéditions passées" }).children,
+	) as HTMLElement[];
+
+describe("HistoryModal", () => {
+	test("historique vide : invitation à générer, export désactivé", () => {
+		renderModal(makeHistory([]));
+		expect(screen.getByRole("dialog", { name: "Historique" })).toBeTruthy();
+		expect(screen.getByText(/Aucune expédition/)).toBeTruthy();
+		expect(
+			(
+				screen.getByRole("button", {
+					name: "Exporter",
+				}) as HTMLButtonElement
+			).disabled,
+		).toBe(true);
+	});
+
+	test("expédition affichée repérée ; reprendre une autre l'affiche", async () => {
+		const history = makeHistory(
+			[makeHistoryEntry("a"), makeHistoryEntry("b")],
+			"a",
+		);
+		const { onShown, user } = renderModal(history);
+		const [current, other] = items();
+		if (!current || !other) throw new Error("deux expéditions attendues");
+		expect(within(current).getByText("Affichée")).toBeTruthy();
+		expect(
+			(
+				within(current).getByRole("button", {
+					name: "Reprendre",
+				}) as HTMLButtonElement
+			).disabled,
+		).toBe(true);
+		await user.click(within(other).getByRole("button", { name: "Reprendre" }));
+		expect(history.resume).toHaveBeenCalledWith("b");
+		expect(onShown).toHaveBeenCalled();
+		await user.click(within(other).getByRole("button", { name: "Rejouer" }));
+		expect(history.replay).toHaveBeenCalledWith("b");
+	});
+
+	test("détails : boîtes, mages et marché de chaque affrontement", () => {
+		const entry = makeHistoryEntry("a");
+		renderModal(makeHistory([entry]));
+		expect(screen.getByText("Détails")).toBeTruthy();
+		expect(screen.getByText(/Affrontement 1 · palier 1/)).toBeTruthy();
+		expect(screen.getByText(entry.expansions.join(", "))).toBeTruthy();
+	});
+
+	test("supprimer demande confirmation", async () => {
+		const history = makeHistory([makeHistoryEntry("a")], "a");
+		const { user } = renderModal(history);
+		await user.click(screen.getByRole("button", { name: "Supprimer" }));
+		const confirm = screen.getByRole("alertdialog");
+		expect(confirm.textContent).toContain("disparaîtra aussi de l'écran");
+		await user.click(within(confirm).getByRole("button", { name: "Annuler" }));
+		expect(history.remove).not.toHaveBeenCalled();
+		await user.click(screen.getByRole("button", { name: "Supprimer" }));
+		await user.click(
+			within(screen.getByRole("alertdialog")).getByRole("button", {
+				name: "Supprimer",
+			}),
+		);
+		expect(history.remove).toHaveBeenCalledWith("a");
+	});
+
+	test("export : un fichier JSON horodaté", async () => {
+		const createUrl = spyOn(URL, "createObjectURL").mockReturnValue("blob:x");
+		const click = spyOn(
+			HTMLAnchorElement.prototype,
+			"click",
+		).mockImplementation(() => {});
+		const { user } = renderModal(makeHistory([makeHistoryEntry("a")]));
+		await user.click(screen.getByRole("button", { name: "Exporter" }));
+		const anchor = click.mock.contexts[0] as unknown as HTMLAnchorElement;
+		expect(anchor.download).toMatch(/^aeons-end-historique-\d{8}-\d{4}\.json$/);
+		createUrl.mockRestore();
+		click.mockRestore();
+	});
+
+	test("import valide : expéditions ajoutées et message", async () => {
+		const history = makeHistory([]);
+		const { user } = renderModal(history);
+		const entry = makeHistoryEntry("a");
+		const text = buildHistoryFile(
+			{ version: HISTORY_VERSION, entries: [entry] },
+			new Date(),
+		);
+		await user.upload(
+			screen.getByLabelText("Fichier d'historique à importer"),
+			new File([text], "h.json", { type: "application/json" }),
+		);
+		expect(await screen.findByRole("status")).toBeTruthy();
+		expect(screen.getByRole("status").textContent).toBe(
+			"Import réussi : 1 expédition ajoutée.",
+		);
+		expect(history.importEntries).toHaveBeenCalledWith([entry]);
+	});
+
+	test("import invalide : rien n'est appliqué, erreur affichée", async () => {
+		const history = makeHistory([]);
+		const { user } = renderModal(history);
+		const text = JSON.stringify({
+			format: HISTORY_FILE_FORMAT,
+			version: HISTORY_VERSION,
+			entries: [{ ...makeHistoryEntry("a"), limits: null }],
+		});
+		await user.upload(
+			screen.getByLabelText("Fichier d'historique à importer"),
+			new File([text], "h.json", { type: "application/json" }),
+		);
+		expect((await screen.findByRole("alert")).textContent).toContain(
+			"rien n'a été importé",
+		);
+		expect(history.importEntries).not.toHaveBeenCalled();
+	});
+});

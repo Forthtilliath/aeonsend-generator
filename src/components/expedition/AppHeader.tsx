@@ -1,4 +1,4 @@
-import { Library, Settings } from "lucide-react";
+import { History, Library, Settings } from "lucide-react";
 import { BOXES_ROUTE } from "../../hooks/useHashRoute";
 import { BreachSigil } from "../ui/BreachSigil";
 
@@ -7,10 +7,14 @@ const CORNER_BUTTON =
 
 interface AppHeaderProps {
 	onOpenSettings: () => void;
+	onOpenHistory: () => void;
 }
 
 /** En-tête : le sceau des brèches, en emblème au-dessus du titre. */
-export const AppHeader = ({ onOpenSettings }: AppHeaderProps) => (
+export const AppHeader = ({
+	onOpenSettings,
+	onOpenHistory,
+}: AppHeaderProps) => (
 	<header className="relative text-center pt-6 pb-2 md:pt-10">
 		<a
 			href={BOXES_ROUTE}
@@ -20,6 +24,15 @@ export const AppHeader = ({ onOpenSettings }: AppHeaderProps) => (
 		>
 			<Library className="w-6 h-6" />
 		</a>
+		<button
+			type="button"
+			onClick={onOpenHistory}
+			className={`right-11 ${CORNER_BUTTON}`}
+			aria-label="Historique"
+			title="Historique"
+		>
+			<History className="w-6 h-6" />
+		</button>
 		<button
 			type="button"
 			onClick={onOpenSettings}
