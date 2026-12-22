@@ -104,7 +104,7 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 				checked={setup.xaxosOutcast}
 				onChange={(xaxosOutcast) => update({ xaxosOutcast })}
 				label="Xaxos : Paria remplace Gravehold"
-				hint="Les Parias : autorise au marché les cartes qui ne servent qu'avec Xaxos : Paria."
+				hint="Les Parias : autorise au marché les cartes qui ne servent qu'avec Xaxos : Paria, et les rend plus fréquentes."
 			/>
 
 			<Switch

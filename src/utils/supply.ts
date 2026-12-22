@@ -10,7 +10,7 @@ import type {
 import {
 	isExpansionOwned,
 	matchesCondition,
-	pickRandomItem,
+	pickWeightedItem,
 	plural,
 	type Random,
 } from "./helpers";
@@ -34,6 +34,16 @@ export interface DrawOptions {
 	/** Source de hasard, `secureRandom` par défaut. */
 	random?: Random;
 }
+
+/**
+ * Xaxos : Paria remplace Gravehold : ses cartes (`requiresXaxos`) sont tirées
+ * avec ce poids, contre 1 pour les autres. Elles ne sont que quelques-unes
+ * parmi des dizaines : sans coup de pouce, on ne les verrait presque jamais.
+ */
+export const XAXOS_CARD_WEIGHT = 4;
+
+const drawWeight = (card: Card, options: DrawOptions): number =>
+	card.requiresXaxos && options.xaxosOutcast ? XAXOS_CARD_WEIGHT : 1;
 
 /** La carte peut-elle être tirée avec ces contraintes ? */
 export const isCardAllowed = (card: Card, options: DrawOptions): boolean =>
@@ -63,7 +73,11 @@ export const drawCard = (
 			.map((card) => ({ card, type })),
 	);
 	if (candidates.length === 0) return null;
-	const { card, type } = pickRandomItem(candidates, options.random);
+	const { card, type } = pickWeightedItem(
+		candidates,
+		(candidate) => drawWeight(candidate.card, options),
+		options.random,
+	);
 	return { ...card, type, position: 0, criteria: condition };
 };
 

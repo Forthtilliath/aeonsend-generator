@@ -102,6 +102,29 @@ export const pickRandomItem = <T>(
 	return pickRandom(items, random) as T;
 };
 
+/**
+ * Élément tiré au hasard, chacun selon son poids (entier ou non, positif) :
+ * un poids de 4 rend l'élément quatre fois plus probable qu'un poids de 1.
+ * Lève une erreur sur un tableau vide.
+ */
+export const pickWeightedItem = <T>(
+	items: readonly T[],
+	weightOf: (item: T) => number,
+	random: Random = secureRandom,
+): T => {
+	if (items.length === 0) {
+		throw new Error("pickWeightedItem: cannot pick from an empty array");
+	}
+	const weights = items.map((item) => Math.max(0, weightOf(item)));
+	const total = weights.reduce((sum, weight) => sum + weight, 0);
+	let threshold = random() * total;
+	for (const [index, item] of items.entries()) {
+		threshold -= weights[index] ?? 0;
+		if (threshold < 0) return item;
+	}
+	return items.at(-1) as T;
+};
+
 /** Accord en nombre à la française (0 et 1 au singulier). */
 export const plural = createPluralize("fr");
 
