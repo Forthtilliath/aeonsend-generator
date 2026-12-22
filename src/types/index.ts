@@ -278,6 +278,8 @@ export interface SetupConfig {
 	xaxosOutcast: boolean;
 	/** Tire un ami et un ennemi par affrontement (module du Commencement). */
 	friendsFoes: boolean;
+	/** Écarte si possible les Némésis des dernières expéditions de l'historique. */
+	avoidRecentNemeses: boolean;
 }
 
 export interface MarketTemplate {

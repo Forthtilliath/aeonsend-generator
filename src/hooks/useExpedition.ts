@@ -15,6 +15,7 @@ import type {
 	SetupConfig,
 } from "../types";
 import { buildExpedition } from "../utils/expedition";
+import { recentNemesisIds } from "../utils/history";
 import { STORAGE_KEYS } from "../utils/storageKeys";
 import {
 	generateSupply,
@@ -88,12 +89,12 @@ export const useExpedition = (
 	};
 
 	const generate = (setup: SetupConfig, marketConfig: MarketCondition[]) => {
-		const result = buildExpedition(
-			setup,
-			marketConfig,
-			ownedExpansions,
+		const result = buildExpedition(setup, marketConfig, ownedExpansions, {
 			bannedCards,
-		);
+			...(setup.avoidRecentNemeses && {
+				recentNemeses: recentNemesisIds(history.entries),
+			}),
+		});
 		save(result.expedition);
 		setWarnings(result.warnings);
 	};

@@ -8,6 +8,7 @@ import { SETUP_LIMITS } from "../../schemas/storage";
 import type { SetupConfig, Tier } from "../../types";
 import { ALL_TIERS } from "../../utils/expedition";
 import { plural } from "../../utils/helpers";
+import { RECENT_EXPEDITIONS } from "../../utils/history";
 import { Card } from "../ui/Card";
 import { SectionTitle } from "../ui/SectionTitle";
 import { Segmented } from "../ui/Segmented";
@@ -113,6 +114,14 @@ export const SetupForm = ({ setup, onChange }: SetupFormProps) => {
 				onChange={(friendsFoes) => update({ friendsFoes })}
 				label="Amis et ennemis"
 				hint="Tire au hasard un ami et un ennemi par affrontement, parmi les boîtes sélectionnées (Le Commencement, The Caverns, The Abyss, vague 9)."
+			/>
+
+			<Switch
+				className="mt-4"
+				checked={setup.avoidRecentNemeses}
+				onChange={(avoidRecentNemeses) => update({ avoidRecentNemeses })}
+				label="Éviter les Némésis récentes"
+				hint={`Écarte les Némésis des ${RECENT_EXPEDITIONS} dernières expéditions de l'historique, tant qu'il en reste d'autres dans les boîtes sélectionnées.`}
 			/>
 
 			{setup.cardRerolls > 0 && (

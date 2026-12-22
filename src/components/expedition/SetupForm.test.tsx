@@ -15,6 +15,7 @@ const BASE: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
+	avoidRecentNemeses: false,
 };
 
 let latest: SetupConfig = BASE;
@@ -97,5 +98,14 @@ describe("SetupForm", () => {
 		render(<Harness />);
 		await user.click(screen.getByRole("switch", { name: /Amis et ennemis/ }));
 		expect(latest.friendsFoes).toBe(true);
+	});
+
+	test("interrupteur Éviter les Némésis récentes", async () => {
+		const user = userEvent.setup();
+		render(<Harness />);
+		await user.click(
+			screen.getByRole("switch", { name: /Éviter les Némésis récentes/ }),
+		);
+		expect(latest.avoidRecentNemeses).toBe(true);
 	});
 });

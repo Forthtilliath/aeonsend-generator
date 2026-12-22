@@ -17,6 +17,20 @@ export const EMPTY_HISTORY: StoredHistory = {
 	entries: [],
 };
 
+/** Expéditions regardées par « Éviter les Némésis récentes ». */
+export const RECENT_EXPEDITIONS = 5;
+
+/** Némésis des `count` expéditions les plus récentes de l'historique. */
+export const recentNemesisIds = (
+	entries: readonly HistoryEntry[],
+	count = RECENT_EXPEDITIONS,
+): Set<string> =>
+	new Set(
+		entries
+			.slice(0, count)
+			.flatMap(({ expedition }) => expedition.battles.map((b) => b.nemesis)),
+	);
+
 const sameExpedition = (a: StoredExpedition, b: StoredExpedition): boolean =>
 	JSON.stringify(a) === JSON.stringify(b);
 

@@ -36,43 +36,63 @@ export const getTiers = (setup: SetupConfig): Tier[] =>
 	setup.battleCount >= CAMPAIGN_LENGTH ? ALL_TIERS : [setup.tier];
 
 /**
+ * Retire du vivier les Némésis de chaque liste à éviter, dans l'ordre (la plus
+ * importante d'abord) : une liste qui viderait le vivier est ignorée.
+ */
+const withoutAvoided = (
+	pool: readonly Nemesis[],
+	...avoidLists: ReadonlySet<string>[]
+): readonly Nemesis[] =>
+	avoidLists.reduce((kept, avoid) => {
+		const fresh = kept.filter((n) => !avoid.has(n.id));
+		return fresh.length > 0 ? fresh : kept;
+	}, pool);
+
+/**
  * Tire le boss du 5e affrontement parmi les boîtes possédées, en évitant les
- * Némésis déjà affrontées dans la campagne. Sans boss possédé, pioche dans
- * toute la liste et le signale (`fallback`).
+ * Némésis déjà affrontées dans la campagne, puis si possible les récentes.
+ * Sans boss possédé, pioche dans toute la liste et le signale (`fallback`).
  */
 export const pickFifthBattleNemesis = (
 	ownedExpansions: ReadonlySet<Expansion>,
 	alreadyFaced: ReadonlySet<string>,
 	random: Random = secureRandom,
+	recent: ReadonlySet<string> = new Set(),
 ): { nemesis: Nemesis; fallback: boolean } => {
 	const owned = fifthBattleNemeses.filter((n) =>
 		isExpansionOwned(n.expansion, ownedExpansions),
 	);
 	const fallback = owned.length === 0;
 	const pool = fallback ? fifthBattleNemeses : owned;
-	const fresh = pool.filter((n) => !alreadyFaced.has(n.id));
 	return {
-		nemesis: pickRandomItem(fresh.length > 0 ? fresh : pool, random),
+		nemesis: pickRandomItem(withoutAvoided(pool, alreadyFaced, recent), random),
 		fallback,
 	};
 };
 
 /**
- * Tire une némésis du palier parmi les boîtes possédées. S'il n'y en a aucune,
- * pioche dans toutes les boîtes et le signale (`fallback`).
+ * Tire une némésis du palier parmi les boîtes possédées, hors des récentes
+ * s'il en reste. S'il n'y en a aucune possédée, pioche dans toutes les boîtes
+ * et le signale (`fallback`).
  */
 export const pickNemesis = (
 	tier: Tier,
 	ownedExpansions: ReadonlySet<Expansion>,
 	random: Random = secureRandom,
+	recent: ReadonlySet<string> = new Set(),
 ): { nemesis: Nemesis; fallback: boolean } => {
 	const pool = nemeses[tier];
 	const owned = pool.filter((n) =>
 		isExpansionOwned(n.expansion, ownedExpansions),
 	);
-	return owned.length > 0
-		? { nemesis: pickRandomItem(owned, random), fallback: false }
-		: { nemesis: pickRandomItem(pool, random), fallback: true };
+	const fallback = owned.length === 0;
+	return {
+		nemesis: pickRandomItem(
+			withoutAvoided(fallback ? pool : owned, recent),
+			random,
+		),
+		fallback,
+	};
 };
 
 /**
@@ -120,12 +140,23 @@ export const drawFriendFoes = (
 	return { drawn, fallback, repeated: count > source.length };
 };
 
+export interface BuildOptions {
+	/** Cartes exclues du marché. */
+	bannedCards?: ReadonlySet<string>;
+	/** Némésis des dernières expéditions, écartées si possible. */
+	recentNemeses?: ReadonlySet<string>;
+	random?: Random;
+}
+
 export const buildExpedition = (
 	setup: SetupConfig,
 	marketConfig: MarketCondition[],
 	ownedExpansions: ReadonlySet<Expansion>,
-	bannedCards: ReadonlySet<string> = new Set(),
-	random: Random = secureRandom,
+	{
+		bannedCards = new Set(),
+		recentNemeses = new Set(),
+		random = secureRandom,
+	}: BuildOptions = {},
 ): { expedition: Expedition; warnings: string[] } => {
 	const warnings: string[] = [];
 	const missingTiers: Tier[] = [];
@@ -167,7 +198,12 @@ export const buildExpedition = (
 	};
 
 	const battles: Battle[] = tiers.map((tier, index) => {
-		const { nemesis, fallback } = pickNemesis(tier, ownedExpansions, random);
+		const { nemesis, fallback } = pickNemesis(
+			tier,
+			ownedExpansions,
+			random,
+			recentNemeses,
+		);
 		if (fallback) missingTiers.push(tier);
 		return makeBattle(index, tier, nemesis);
 	});
@@ -177,6 +213,7 @@ export const buildExpedition = (
 			ownedExpansions,
 			new Set(battles.map((battle) => battle.nemesis.id)),
 			random,
+			recentNemeses,
 		);
 		if (fallback) {
 			warnings.push(

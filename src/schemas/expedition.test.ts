@@ -22,14 +22,10 @@ const setup: SetupConfig = {
 	xaxosOutcast: false,
 	// Actif : l'aller-retour couvre aussi l'ami et l'ennemi de chaque affrontement.
 	friendsFoes: true,
+	avoidRecentNemeses: false,
 };
 const market = marketTemplates.get("balanced")?.config ?? [];
-const { expedition } = buildExpedition(
-	setup,
-	market,
-	new Set(ALL_EXPANSIONS),
-	new Set(),
-);
+const { expedition } = buildExpedition(setup, market, new Set(ALL_EXPANSIONS));
 const stored = toStoredExpedition(expedition);
 
 /** Copie modifiée de la forme enregistrée, passée par JSON comme le localStorage. */

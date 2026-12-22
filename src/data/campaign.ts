@@ -35,4 +35,5 @@ export const DEFAULT_SETUP: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
+	avoidRecentNemeses: false,
 };

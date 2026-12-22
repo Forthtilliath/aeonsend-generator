@@ -28,6 +28,7 @@ const setup: SetupConfig = {
 	removeExcess: true,
 	xaxosOutcast: false,
 	friendsFoes: false,
+	avoidRecentNemeses: false,
 };
 
 describe("getTiers", () => {
@@ -108,8 +109,7 @@ describe("buildExpedition", () => {
 				{ ...setup, battleCount: 5, friendsFoes: true },
 				market,
 				owned,
-				new Set(),
-				createSeededRandom(seed),
+				{ random: createSeededRandom(seed) },
 			);
 			const [b1, b2, b3, b4, fifth] = expedition.battles;
 			expect([b1, b2, b3, b4].map((b) => b?.tier)).toEqual([1, 2, 3, 4]);
@@ -145,6 +145,50 @@ describe("buildExpedition", () => {
 				pickFifthBattleNemesis(legacy, both).nemesis.id,
 			),
 		).toBe(true);
+	});
+
+	test("pickFifthBattleNemesis : déjà affrontée avant récente", () => {
+		const legacy = new Set(["Legacy"] as const);
+		// Deathmind déjà affronté, Xaxos récent : Xaxos, car il reste le seul neuf.
+		expect(
+			pickFifthBattleNemesis(
+				legacy,
+				new Set(["deathmind"]),
+				() => 0,
+				new Set(["xaxos-ascended"]),
+			).nemesis.id,
+		).toBe("xaxos-ascended");
+		expect(
+			pickFifthBattleNemesis(legacy, new Set(), () => 0, new Set(["deathmind"]))
+				.nemesis.id,
+		).toBe("xaxos-ascended");
+	});
+
+	test("pickNemesis écarte les récentes, sauf s'il n'en reste aucune autre", () => {
+		const pool = allNemeses[1];
+		const allButLast = new Set(pool.slice(0, -1).map((n) => n.id));
+		for (const roll of [0, 0.5, 0.999_999]) {
+			expect(pickNemesis(1, owned, () => roll, allButLast).nemesis).toBe(
+				at(pool, pool.length - 1),
+			);
+		}
+		const everyone = new Set(pool.map((n) => n.id));
+		expect(pickNemesis(1, owned, () => 0, everyone).nemesis).toBe(at(pool, 0));
+	});
+
+	test("campagne sans les Némésis récentes", () => {
+		const recentNemeses = new Set(
+			[1, 2, 3, 4].map((tier) => at(allNemeses[tier as 1], 0).id),
+		);
+		for (let seed = 0; seed < 10; seed++) {
+			const { expedition } = buildExpedition(setup, market, owned, {
+				recentNemeses,
+				random: createSeededRandom(seed),
+			});
+			expect(
+				expedition.battles.some((b) => recentNemeses.has(b.nemesis.id)),
+			).toBe(false);
+		}
 	});
 
 	test("single battle uses the chosen tier", () => {
@@ -209,8 +253,7 @@ describe("tirage reproductible (hasard injecté)", () => {
 			{ ...config, friendsFoes: true },
 			market,
 			owned,
-			new Set(),
-			createSeededRandom(seed),
+			{ random: createSeededRandom(seed) },
 		);
 		// L'id reste unique à chaque tirage : seul le contenu est comparé.
 		const { id: _id, ...content } = expedition;
